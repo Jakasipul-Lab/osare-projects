@@ -511,7 +511,77 @@ export default function OsareAiPage() {
         </section>
       </div>
 
+            <WeeklySummary />
+
       <section className="rounded-xl border border-slate-200 border-l-8 border-slate-700 bg-white p-5 shadow-md">
+        <h2 className="text-lg font-bold text-blue-900">Latest enquiries</h2>
+        <p className="mt-1 text-xs text-slate-500">Status: {byStatus.map((s) => `${s.status} ${s.n}`).join(' · ')}</p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full text-sm">
+                        <thead><tr className="text-left text-slate-500"><th className="py-1">Code</th><th>Date</th><th>Listing</th><th>Vendor</th><th>Name</th><th>Phone</th></tr></thead>
+            <tbody>
+              {recent.map((r) => {
+                const sameNumber = r.traveler_phone ? recent.filter((x) => x.traveler_phone === r.traveler_phone).length : 0
+                return (
+                  <tr key={r.code} className="border-t border-slate-100">
+                    <td className="py-1 font-mono">{r.code}</td>
+                    <td>{fmtDate(r.created_at)}</td>
+                    <td>{r.listing_title}</td>
+                    <td>{r.vendor}</td>
+                    <td>{r.traveler_name || '-'}</td>
+                    <td className="whitespace-nowrap">
+                      {r.traveler_phone || '-'}
+                      {sameNumber > 1 ? <span className="ml-1 rounded bg-amber-100 px-1 text-xs font-semibold text-amber-800">same number x{sameNumber}</span> : null}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    </div>
+  )
+}
+
+function WeeklySummary() {
+  const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+
+  async function run() {
+    setBusy(true)
+    setMsg('')
+    try {
+      const r = await fetch('/api/admin/osare-ai/summary', { method: 'POST', cache: 'no-store' })
+      const j = await r.json()
+      if (!r.ok) throw new Error(j.error || 'Could not create the summary')
+      setText(j.summary)
+    } catch (e) {
+      setMsg(e.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <section className="rounded-xl border border-slate-200 border-l-8 border-violet-600 bg-white p-5 shadow-md">
+      <h2 className="text-lg font-bold text-blue-900">Weekly summary</h2>
+      <p className="mt-1 text-sm text-slate-500">The AI reads your enquiries and visits and writes a short report. No names or phone numbers are sent.</p>
+      <button
+        type="button"
+        onClick={run}
+        disabled={busy}
+        className="mt-3 rounded-md bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 disabled:opacity-60"
+      >
+        {busy ? 'Writing...' : text ? 'Write again' : 'Write summary'}
+      </button>
+      {msg ? <p className="mt-3 text-sm text-red-700">{msg}</p> : null}
+      {text ? <p className="mt-3 whitespace-pre-wrap text-sm text-slate-800">{text}</p> : null}
+    </section>
+  )
+}<section className="rounded-xl border border-slate-200 border-l-8 border-slate-700 bg-white p-5 shadow-md">
         <h2 className="text-lg font-bold text-blue-900">Latest enquiries</h2>
         <p className="mt-1 text-xs text-slate-500">Status: {byStatus.map((s) => `${s.status} ${s.n}`).join(' · ')}</p>
         <div className="mt-3 overflow-x-auto">
