@@ -41,8 +41,9 @@ export async function GET(request) {
                     COALESCE(source, '') AS source,
                     COALESCE(campaign, '') AS campaign,
                     COUNT(*)::int AS n
-             FROM page_visits
-                        GROUP BY 1, 2, 3 ORDER BY 1`).catch(() => ({ rows: [] })),
+                         FROM page_visits
+             WHERE created_at >= NOW() - INTERVAL '90 days' AND event = 'view'
+             GROUP BY 1, 2, 3 ORDER BY 1`).catch(() => ({ rows: [] })),
       query(`SELECT COALESCE(source, '') AS source,
                     COALESCE(campaign, '') AS campaign,
                     COUNT(*) FILTER (WHERE event = 'view')::int AS views,
@@ -54,7 +55,6 @@ export async function GET(request) {
                AND (COALESCE(source, '') <> '' OR COALESCE(campaign, '') <> '')
                AND COALESCE(source, '') <> 'test'
              GROUP BY 1, 2 ORDER BY views DESC LIMIT 25`).catch(() => ({ rows: [] })),
-    ]);
     ]);
 
     const t = totals.rows[0] || {};
