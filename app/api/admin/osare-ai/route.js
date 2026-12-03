@@ -10,7 +10,7 @@ export async function GET(request) {
     return NextResponse.json({ error: 'Admin login required' }, { status: 401 });
   }
   try {
-    const [totals, weekly, byVendor, byStatus, listings, recent, leadDates, visits] = await Promise.all([
+      const [totals, weekly, byVendor, byStatus, listings, recent, leadDates, visits, tags] = await Promise.all([
       query(`SELECT
                COUNT(*)::int AS total,
                COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '7 days')::int AS last7,
@@ -42,8 +42,19 @@ export async function GET(request) {
                     COALESCE(campaign, '') AS campaign,
                     COUNT(*)::int AS n
              FROM page_visits
-             WHERE created_at >= NOW() - INTERVAL '90 days' AND event = 'view'
-             GROUP BY 1, 2, 3 ORDER BY 1`).catch(() => ({ rows: [] })),
+                        GROUP BY 1, 2, 3 ORDER BY 1`).catch(() => ({ rows: [] })),
+      query(`SELECT COALESCE(source, '') AS source,
+                    COALESCE(campaign, '') AS campaign,
+                    COUNT(*) FILTER (WHERE event = 'view')::int AS views,
+                    COUNT(*) FILTER (WHERE event = 'click_request')::int AS request_taps,
+                    COUNT(*) FILTER (WHERE event = 'click_whatsapp')::int AS whatsapp_taps,
+                    MAX(created_at) AS last_at
+             FROM page_visits
+             WHERE created_at >= NOW() - INTERVAL '30 days'
+               AND (COALESCE(source, '') <> '' OR COALESCE(campaign, '') <> '')
+               AND COALESCE(source, '') <> 'test'
+             GROUP BY 1, 2 ORDER BY views DESC LIMIT 25`).catch(() => ({ rows: [] })),
+    ]);
     ]);
 
     const t = totals.rows[0] || {};
