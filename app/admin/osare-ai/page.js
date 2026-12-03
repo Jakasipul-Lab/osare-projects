@@ -548,6 +548,32 @@ export default function OsareAiPage() {
         )}
       </section>
 
+          <section className="rounded-xl border border-slate-200 border-l-8 border-orange-500 bg-white p-5 shadow-md">
+        <h2 className="text-lg font-bold text-blue-900">Results per post tag (last 30 days)</h2>
+        <p className="mt-1 text-xs text-slate-500">Every post link carries a tag, so you can see which post or group brought visitors and who pressed a request or WhatsApp button. Counted by site tracking, your tests left out.</p>
+        {Array.isArray(data.tags) && data.tags.length ? (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead><tr className="text-left text-slate-500"><th className="py-1">Source</th><th>Tag</th><th>Visits</th><th>Request taps</th><th>WhatsApp taps</th><th>Last visit</th></tr></thead>
+              <tbody>
+                {data.tags.map((t) => (
+                  <tr key={`${t.source}|${t.campaign}`} className="border-t border-slate-100">
+                    <td className="py-1">{t.source || '-'}</td>
+                    <td className="font-mono">{t.campaign || '-'}</td>
+                    <td className="font-semibold">{t.views}</td>
+                    <td className={t.request_taps > 0 ? 'font-semibold text-green-700' : ''}>{t.request_taps}</td>
+                    <td className={t.whatsapp_taps > 0 ? 'font-semibold text-green-700' : ''}>{t.whatsapp_taps}</td>
+                    <td>{fmtDate(t.last_at)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="mt-3 text-sm text-slate-600">No tagged visits yet. This fills in after the updated data route is deployed and tagged links are used.</p>
+        )}
+      </section>
+
       <section className="rounded-xl border border-slate-200 border-l-8 border-slate-700 bg-white p-5 shadow-md">
         <h2 className="text-lg font-bold text-blue-900">Latest enquiries</h2>
         <p className="mt-1 text-xs text-slate-500">Status: {byStatus.map((s) => `${s.status} ${s.n}`).join(' · ')}</p>
