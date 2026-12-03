@@ -79,6 +79,7 @@ export async function GET(request) {
       recent: recent.rows,
       leadDates: leadDates.rows,
       visits: visits.rows,
+      tags: tags.rows,
     });
   } catch (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
