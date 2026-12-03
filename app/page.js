@@ -483,6 +483,23 @@ function Home({ go }) {
           </div>
         </div>
       </div>
+      <div className="bg-white py-14">
+        <div className="mx-auto max-w-3xl px-5 text-center">
+          <h2 className="text-2xl font-extrabold text-slate-900">Scan with your phone</h2>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2">
+            <div>
+              <img src="/osare-qr-travellers.png" alt="Scan to send a free safari request" className="mx-auto h-44 w-44" />
+              <p className="mt-3 font-bold text-slate-900">Planning a trip?</p>
+              <p className="text-sm text-slate-500">Scan to send a free request</p>
+            </div>
+            <div>
+              <img src="/osare-qr-join-partners.png" alt="Scan to join OSARE as a vendor" className="mx-auto h-44 w-44" />
+              <p className="mt-3 font-bold text-slate-900">Own a safari business?</p>
+              <p className="text-sm text-slate-500">Scan to join free. We only charge 5% on confirmed bookings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
       {testimonials.length > 0 && (
         <div className="bg-slate-50 py-16">
           <div className="mx-auto max-w-3xl px-5 text-center">
