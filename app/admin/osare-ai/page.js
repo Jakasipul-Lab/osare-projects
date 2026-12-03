@@ -296,7 +296,13 @@ export default function OsareAiPage() {
   if (impressions > 500 && ctr !== null && ctr < 1) {
     recs.push({ level: 'Medium', text: `Google shows your site often but only ${ctr.toFixed(1)}% click. Improve the page titles of the pages that get impressions.` })
   }
-  if (!recs.length) recs.push({ level: 'Info', text: 'Nothing urgent. Keep posting from the Marketing box and update your campaign cards.' })
+   if (!recs.length) recs.push({ level: 'Info', text: 'Nothing urgent. Keep posting from the Marketing box and update your campaign cards.' })
+
+  // Follow-up list: enquiries older than 24 hours with no payment marked yet
+  const followUps = recent
+    .filter((r) => r.commission_status !== 'paid')
+    .map((r) => ({ ...r, ageDays: Math.floor((Date.now() - new Date(r.created_at).getTime()) / 86400000) }))
+    .filter((r) => r.ageDays >= 1 && r.ageDays <= 30)
 
   return (
     <div className="min-h-screen bg-blue-50">
@@ -511,7 +517,36 @@ export default function OsareAiPage() {
         </section>
       </div>
 
-      <WeeklySummary />
+            <WeeklySummary />
+
+      <section className="rounded-xl border border-slate-200 border-l-8 border-rose-500 bg-white p-5 shadow-md">
+        <h2 className="text-lg font-bold text-blue-900">Follow up now</h2>
+        <p className="mt-1 text-xs text-slate-500">Enquiries older than 1 day with no booking marked. Answer fast: the first reply decides most bookings.</p>
+        {followUps.length ? (
+          <ul className="mt-3 space-y-2 text-sm">
+            {followUps.map((r) => (
+              <li key={r.code} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-100 pt-2">
+                <span className="font-mono">{r.code}</span>
+                <span>{r.listing_title}</span>
+                <span className="text-slate-500">{r.vendor}</span>
+                <span className="rounded bg-rose-100 px-1 text-xs font-semibold text-rose-800">{r.ageDays} day{r.ageDays === 1 ? '' : 's'} ago</span>
+                {r.traveler_phone ? (
+                  <a
+                    href={`https://wa.me/${String(r.traveler_phone).replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello${r.traveler_name ? ' ' + r.traveler_name : ''}, this is Osare from OSARE. I am following up on your request ${r.code}. Do you still need help with your trip?`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-green-700 underline"
+                  >
+                    Message on WhatsApp
+                  </a>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 text-sm text-slate-600">Nothing to follow up right now.</p>
+        )}
+      </section>
 
       <section className="rounded-xl border border-slate-200 border-l-8 border-slate-700 bg-white p-5 shadow-md">
         <h2 className="text-lg font-bold text-blue-900">Latest enquiries</h2>
