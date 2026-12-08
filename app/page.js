@@ -483,7 +483,27 @@ function Home({ go }) {
           </div>
         </div>
       </div>
-      <div className="bg-white py-14">
+           <div className="bg-slate-50 py-14">
+        <div className="mx-auto max-w-6xl px-5">
+          <h2 className="text-center text-3xl font-extrabold text-slate-900">Featured operators</h2>
+          <p className="mt-2 text-center text-sm text-slate-500">See their offers and prices. Your request goes straight to the operator on WhatsApp.</p>
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {[
+              { name: 'Click Expedition', place: 'Arusha, Tanzania', text: 'Kilimanjaro and Meru climbs with prices per route.', href: '/vendors/click-expedition' },
+              { name: 'Altezza Travel', place: 'Moshi, Tanzania', text: 'Kilimanjaro climbs and safaris.', href: '/vendors/altezza-travel' },
+              { name: 'Kameraz of Afrika', place: 'Kenya', text: 'Festive packages for Amboseli, Diani, Mombasa, Watamu and more.', href: '/vendors/kameraz-of-afrika' },
+            ].map((v, i) => (
+              <a key={i} href={v.href} className="block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md">
+                <h3 className="text-lg font-bold text-slate-900">{v.name}</h3>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#f97316]">{v.place}</p>
+                <p className="mt-3 text-sm text-slate-600">{v.text}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#1e3a8a]">View offers <ArrowRight className="h-4 w-4" /></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+          <div className="bg-white py-14">
         <div className="mx-auto max-w-3xl px-5 text-center">
           <h2 className="text-2xl font-extrabold text-slate-900">Scan with your phone</h2>
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
