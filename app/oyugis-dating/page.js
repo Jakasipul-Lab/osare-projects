@@ -1,15 +1,13 @@
 import { buildMetadata } from '@/lib/seo'
+import SignupForm from './SignupForm'
 
 export const metadata = buildMetadata({
-  title: 'Oyugis Dating: Join the Waitlist',
+  title: 'Oyugis Dating: Register',
   description:
-    'Oyugis Dating is a planned dating community for Black East Africans, in East Africa and abroad. Join the waitlist on WhatsApp. You must be 18 or older.',
+    'Oyugis Dating is a planned dating community for Black East Africans, in East Africa and abroad. Register your interest. You must be 18 or older.',
   path: '/oyugis-dating',
   noIndex: true,
 })
-
-const JOIN =
-  'https://wa.me/254758378729?text=Hello%2C%20I%20am%2018%20or%20older%20and%20I%20want%20to%20join%20the%20Oyugis%20Dating%20waitlist.%0A%0AName%3A%0ACountry%3A%0AAge%20group%3A'
 
 const css = `
 .od{position:fixed;inset:0;z-index:100;overflow:auto;background:#f7f3f6;color:#24121f;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.6}
@@ -44,14 +42,13 @@ export default function OyugisDatingPage() {
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <header className="hero">
         <div className="wrap">
-          <span className="tag">Waitlist open</span>
+          <span className="tag">Registration open</span>
           <h1>Oyugis Dating</h1>
           <p className="lead">
-            A dating community for Black East Africans, in East Africa and abroad. We are building it now. Join the waitlist and we invite you when it opens.
+            A dating community for Black East Africans, in East Africa and abroad. We are building it now. Register now and we email you when it opens.
           </p>
-          <a className="cta" href={JOIN}>Join the waitlist on WhatsApp</a>
-          <p className="note">Free to join. You must be 18 or older.</p>
-          <p className="note">Button not opening? Send the word JOIN, with your name, country and age group, on WhatsApp to +254 758 378 729. If you are inside Facebook, tap the three dots and choose Open in browser.</p>
+          <SignupForm />
+          <p className="note">Free to register. You must be 18 or older.</p>
         </div>
       </header>
 
@@ -68,13 +65,12 @@ export default function OyugisDatingPage() {
 
       <section className="steps">
         <div className="wrap">
-          <h2>How to join</h2>
+          <h2>How it works</h2>
           <ol>
-            <li><span className="n">1</span><p>Tap the button. WhatsApp opens with a message already written.</p></li>
-            <li><span className="n">2</span><p>Add your name, your country and your age group, then send it.</p></li>
-            <li><span className="n">3</span><p>We invite you when the community opens.</p></li>
+            <li><span className="n">1</span><p>Fill in the short form above with your name and email.</p></li>
+            <li><span className="n">2</span><p>Tick the box to confirm that you are 18 or older, then tap Register.</p></li>
+            <li><span className="n">3</span><p>We email you when the community opens.</p></li>
           </ol>
-          <a className="cta" href={JOIN}>Join the waitlist on WhatsApp</a>
         </div>
       </section>
 
