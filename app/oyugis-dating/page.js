@@ -1,4 +1,3 @@
-
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
@@ -50,8 +49,9 @@ export default function OyugisDatingPage() {
           <p className="lead">
             A dating community for Black East Africans, in East Africa and abroad. We are building it now. Join the waitlist and we invite you when it opens.
           </p>
-          <a className="cta" href={JOIN} target="_blank" rel="noopener noreferrer">Join the waitlist on WhatsApp</a>
+          <a className="cta" href={JOIN}>Join the waitlist on WhatsApp</a>
           <p className="note">Free to join. You must be 18 or older.</p>
+          <p className="note">Button not opening? Send the word JOIN, with your name, country and age group, on WhatsApp to +254 758 378 729. If you are inside Facebook, tap the three dots and choose Open in browser.</p>
         </div>
       </header>
 
@@ -74,7 +74,7 @@ export default function OyugisDatingPage() {
             <li><span className="n">2</span><p>Add your name, your country and your age group, then send it.</p></li>
             <li><span className="n">3</span><p>We invite you when the community opens.</p></li>
           </ol>
-          <a className="cta" href={JOIN} target="_blank" rel="noopener noreferrer">Join the waitlist on WhatsApp</a>
+          <a className="cta" href={JOIN}>Join the waitlist on WhatsApp</a>
         </div>
       </section>
 
