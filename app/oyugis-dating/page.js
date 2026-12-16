@@ -15,7 +15,7 @@ const css = `
 .od .wrap{max-width:720px;margin:0 auto}
 .od h1,.od h2,.od h3{font-family:"Trebuchet MS",system-ui,sans-serif;line-height:1.1;margin:0}
 .od .hero{padding:56px 20px 40px}
-.od .photo{display:block;width:100%;height:300px;object-fit:cover;object-position:50% 20%;border-radius:20px;margin-bottom:24px}
+.od .photo{display:block;width:100%;max-width:420px;aspect-ratio:1/1;object-fit:cover;border-radius:24px;margin:0 0 24px}
 .od .logo{display:block;margin-bottom:22px;border-radius:20px}
 .od .tag{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#b9741a;margin-bottom:18px}
 .od .hero h1{font-size:clamp(40px,9vw,72px);font-weight:800}
@@ -50,7 +50,7 @@ export default function OyugisDatingPage() {
             <path d="M200 130 C214 108 236 96 260 96 C290 96 316 118 316 152 C316 190 290 232 200 292 Z" fill="#e0952a" />
             <text x="200" y="346" textAnchor="middle" fontFamily="Trebuchet MS, Arial, sans-serif" fontWeight="800" fontSize="40" fill="#fff" letterSpacing="1">OYUGIS DATING</text>
           </svg>
-          <img className="photo" src="https://images.unsplash.com/photo-1770283553885-bad1d6f7acd7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHxtYXRhdHUlMjBidXN8ZW58MHx8fHwxNzgzMzgyMDc4fDA&ixlib=rb-4.1.0&q=85&w=1200" alt="Oyugis Dating" loading="eager" />
+          <img className="photo" src="https://images.unsplash.com/photo-1770283553885-bad1d6f7acd7?fit=crop&crop=faces&facepad=3&w=900&h=900&fm=jpg&q=85" alt="Oyugis Dating" loading="eager" />
           <span className="tag">Registration open</span>
           <h1>Oyugis Dating</h1>
           <p className="lead">
