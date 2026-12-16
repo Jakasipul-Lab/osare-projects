@@ -247,7 +247,7 @@ export default function KenyaGuidePage() {
             <GuideCard
               title="Accommodation"
               description="Understand hotels, lodges, camps, guesthouses and other accommodation options."
-              href="/vendors"
+              href="/safari"
               icon="🏨"
             />
 
