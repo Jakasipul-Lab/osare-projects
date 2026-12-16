@@ -59,7 +59,7 @@ export default function KenyaGuidePage() {
               </Link>
 
               <Link
-                href="/vendors"
+                href="/safari"
                 className="rounded-xl border border-white/40 bg-white/10 px-6 py-3 text-center font-semibold text-white backdrop-blur transition hover:bg-white/20"
               >
                 Explore Travel Services
