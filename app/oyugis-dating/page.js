@@ -15,8 +15,7 @@ const css = `
 .od .wrap{max-width:720px;margin:0 auto}
 .od h1,.od h2,.od h3{font-family:"Trebuchet MS",system-ui,sans-serif;line-height:1.1;margin:0}
 .od .hero{padding:56px 20px 40px}
-.od .photo{display:block;width:100%;max-width:420px;aspect-ratio:1/1;object-fit:cover;border-radius:24px;margin:0 0 24px}
-.od .logo{display:block;margin-bottom:22px;border-radius:20px}
+.od .badge{display:block;width:100%;max-width:460px;height:auto;margin:0 0 26px}
 .od .tag{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#b9741a;margin-bottom:18px}
 .od .hero h1{font-size:clamp(40px,9vw,72px);font-weight:800}
 .od .lead{margin:22px 0 0;color:#6a5565;max-width:52ch}
@@ -44,13 +43,7 @@ export default function OyugisDatingPage() {
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <header className="hero">
         <div className="wrap">
-          <svg className="logo" viewBox="0 0 400 400" width="96" height="96" role="img" aria-label="Oyugis Dating logo">
-            <rect width="400" height="400" rx="80" fill="#b3263e" />
-            <path d="M200 292 C110 232 84 190 84 152 C84 118 110 96 140 96 C164 96 186 108 200 130 C214 108 236 96 260 96 C290 96 316 118 316 152 C316 190 290 232 200 292 Z" fill="#fff" />
-            <path d="M200 130 C214 108 236 96 260 96 C290 96 316 118 316 152 C316 190 290 232 200 292 Z" fill="#e0952a" />
-            <text x="200" y="346" textAnchor="middle" fontFamily="Trebuchet MS, Arial, sans-serif" fontWeight="800" fontSize="40" fill="#fff" letterSpacing="1">OYUGIS DATING</text>
-          </svg>
-          <img className="photo" src="https://images.unsplash.com/photo-1770283553885-bad1d6f7acd7?fit=crop&crop=faces&facepad=3&w=900&h=900&fm=jpg&q=85" alt="Oyugis Dating" loading="eager" />
+          <img className="badge" src="/oyugis-dating-badge.webp" alt="Oyugis Dating, Meet, Chat, Travel Together" width="460" height="443" loading="eager" />
           <span className="tag">Registration open</span>
           <h1>Oyugis Dating</h1>
           <p className="lead">
