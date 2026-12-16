@@ -341,7 +341,7 @@ export default function KenyaGuidePage() {
                 </Link>
 
                 <Link
-                  href="/vendors"
+                  href="/safari"
                   className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
                 >
                   Find Travel Providers
