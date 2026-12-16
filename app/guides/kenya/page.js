@@ -409,7 +409,7 @@ export default function KenyaGuidePage() {
             </p>
 
             <Link
-              href="/vendors"
+              href="/safari"
               className="mt-7 inline-block rounded-xl bg-green-900 px-7 py-3 font-bold text-white hover:bg-green-800"
             >
               Explore Kenya Travel Services
