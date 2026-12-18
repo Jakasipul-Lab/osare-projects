@@ -1,5 +1,4 @@
 import { buildMetadata } from '@/lib/seo'
-import SignupForm from './SignupForm'
 
 export const metadata = buildMetadata({
   title: 'Oyugis Dating: Register',
@@ -47,9 +46,9 @@ export default function OyugisDatingPage() {
           <span className="tag">Registration open</span>
           <h1>Oyugis Dating</h1>
           <p className="lead">
-            A dating community for Black East Africans, in East Africa and abroad. We are building it now. Register now and we email you when it opens.
+            A dating community for Black East Africans, in East Africa and abroad. We are building it now. Create your free account now and be among the first members.
           </p>
-          <SignupForm />
+          <a className="cta" href="/oyugis-dating/member">Join free or log in</a>
           <p className="note">Free to register. You must be 18 or older.</p>
         </div>
       </header>
@@ -69,9 +68,9 @@ export default function OyugisDatingPage() {
         <div className="wrap">
           <h2>How it works</h2>
           <ol>
-            <li><span className="n">1</span><p>Fill in the short form above with your name and email.</p></li>
-            <li><span className="n">2</span><p>Tick the box to confirm that you are 18 or older, then tap Register.</p></li>
-            <li><span className="n">3</span><p>We email you when the community opens.</p></li>
+            <li><span className="n">1</span><p>Tap the button and create your free account with your email and a password.</p></li>
+            <li><span className="n">2</span><p>Add your name, age and a few lines about you.</p></li>
+            <li><span className="n">3</span><p>Members can then meet each other. We tell you as soon as that opens.</p></li>
           </ol>
         </div>
       </section>
