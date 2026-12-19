@@ -54,6 +54,8 @@ export default function MemberPage() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [saved, setSaved] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const [uploadError, setUploadError] = useState('')
 
   useEffect(() => {
     call('/api/dating/me', 'GET').then((d) => {
@@ -91,6 +93,51 @@ export default function MemberPage() {
     } else {
       setError(d.error || 'Something went wrong. Please try again.')
     }
+  }
+
+  function resizeToJpeg(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image()
+      const url = URL.createObjectURL(file)
+      img.onload = () => {
+        const max = 1000
+        const scale = Math.min(1, max / Math.max(img.width, img.height))
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.round(img.width * scale)
+        canvas.height = Math.round(img.height * scale)
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
+        URL.revokeObjectURL(url)
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('resize'))), 'image/jpeg', 0.85)
+      }
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('load')) }
+      img.src = url
+    })
+  }
+
+  async function uploadPhoto(e) {
+    const file = e.target.files && e.target.files[0]
+    e.target.value = ''
+    if (!file) return
+    setUploadError('')
+    setUploading(true)
+    try {
+      const blob = await resizeToJpeg(file)
+      const res = await fetch('/api/dating/photo', {
+        method: 'POST',
+        headers: { 'Content-Type': 'image/jpeg' },
+        body: blob,
+      })
+      const d = await res.json()
+      if (d.success) {
+        setForm((f) => ({ ...f, photoUrl: d.photoUrl }))
+        setMember((m) => ({ ...m, photoUrl: d.photoUrl }))
+      } else {
+        setUploadError(d.error || 'The photo could not be saved.')
+      }
+    } catch {
+      setUploadError('Please choose a photo from your phone or computer.')
+    }
+    setUploading(false)
   }
 
   async function logout() {
@@ -142,9 +189,16 @@ export default function MemberPage() {
       <label htmlFor="m-about">About you</label>
       <textarea id="m-about" maxLength={600} placeholder="A few lines about you and who you hope to meet" value={form.about} onChange={set('about')} />
 
-      <label htmlFor="m-photo">Photo link (optional)</label>
-      <input id="m-photo" type="text" placeholder="https://..." value={form.photoUrl} onChange={set('photoUrl')} />
-      <p className="hint">Photo upload is coming soon. For now you can paste a link to your photo.</p>
+      {member ? (
+        <>
+          <label htmlFor="m-photo">Your photo</label>
+          <input id="m-photo" type="file" accept="image/*" onChange={uploadPhoto} disabled={uploading} />
+          <p className="hint">{uploading ? 'Uploading your photo...' : 'Choose a clear photo of your face. It saves right away.'}</p>
+          {uploadError ? <p className="err">{uploadError}</p> : null}
+        </>
+      ) : (
+        <p className="hint">You can add your photo right after you join.</p>
+      )}
     </>
   )
 
