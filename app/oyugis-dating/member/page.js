@@ -24,6 +24,9 @@ const css = `
 .om .err{margin-top:14px;color:#b3263e;font-size:15px}
 .om .ok{margin-top:14px;color:#1d7a3e;font-size:15px}
 .om .hint{font-size:13px;color:#6a5565;margin-top:4px}
+.om .quick{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.om .quick a{display:inline-block;padding:11px 20px;border-radius:999px;background:#b3263e;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.om .quick a.alt{background:#fff;color:#b3263e;border:1px solid #b3263e}
 .om .photo{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 0 14px;background:#e6dbe2}
 `
 
@@ -161,6 +164,10 @@ export default function MemberPage() {
         <div className="wrap">
           <h1>My profile</h1>
           <p className="sub">Hello {member.displayName}. Keep your profile up to date.</p>
+          <div className="quick">
+            <a href="/oyugis-dating/browse">Meet people</a>
+            <a className="alt" href="/oyugis-dating/messages">Messages</a>
+          </div>
           <form className="card" onSubmit={submit}>
             {member.photoUrl ? <img className="photo" src={member.photoUrl} alt="Your photo" /> : null}
             <p className="hint">Logged in as {member.email}</p>
