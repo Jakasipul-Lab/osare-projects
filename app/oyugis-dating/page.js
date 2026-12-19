@@ -1,9 +1,9 @@
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: 'Oyugis Dating: Register',
+  title: 'Oyugis Dating: Meet Your Match',
   description:
-    'Oyugis Dating is a planned dating community for Black East Africans, in East Africa and abroad. Register your interest. You must be 18 or older.',
+    'Oyugis Dating brings Black East Africans together, at home and abroad, to find love and lasting partnerships. Create your profile today. You must be 18 or older.',
   path: '/oyugis-dating',
   noIndex: true,
 })
@@ -43,34 +43,34 @@ export default function OyugisDatingPage() {
       <header className="hero">
         <div className="wrap">
           <img className="badge" src="https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/oyugis-dating-badge.webp" alt="Oyugis Dating, Meet, Chat, Travel Together" width="460" height="443" loading="eager" />
-          <span className="tag">Registration open</span>
+          <span className="tag">Find your person</span>
           <h1>Oyugis Dating</h1>
           <p className="lead">
-            A dating community for Black East Africans, in East Africa and abroad. We are building it now. Create your free account now and be among the first members.
+            Where Black East Africans meet, fall in love and build something real, at home and across the diaspora. Your person is out there. Be one of the first to be found.
           </p>
-          <a className="cta" href="/oyugis-dating/member">Join free or log in</a>
-          <p className="note">Free to register. You must be 18 or older.</p>
+          <a className="cta" href="/oyugis-dating/member">Find my match</a>
+          <p className="note">Takes two minutes. Early members get seen first. You must be 18 or older.</p>
         </div>
       </header>
 
       <section className="plan">
         <div className="wrap">
-          <h2>What we are building</h2>
+          <h2>Why Oyugis Dating</h2>
           <div className="cards">
-            <div className="card"><h3>Real people</h3><p>Profiles are checked, and fake accounts and scammers are removed.</p></div>
-            <div className="card"><h3>Your community</h3><p>Meet Black East Africans in Kenya, Tanzania, Uganda and across the diaspora.</p></div>
-            <div className="card"><h3>Free to start</h3><p>Joining is free. Paid extras may come later, and we will say so before you pay anything.</p></div>
+            <div className="card"><h3>Real connections</h3><p>One to one, no crowds. Meet people who want what you want: love, partnership, marriage.</p></div>
+            <div className="card"><h3>People who get you</h3><p>Kenya, Tanzania, Uganda and the diaspora. Same roots, same culture, same dreams.</p></div>
+            <div className="card"><h3>Start for free</h3><p>Create your profile and be seen. Premium extras may come later, and you will always know before you pay.</p></div>
           </div>
         </div>
       </section>
 
       <section className="steps">
         <div className="wrap">
-          <h2>How it works</h2>
+          <h2>Three steps to love</h2>
           <ol>
-            <li><span className="n">1</span><p>Tap the button and create your free account with your email and a password.</p></li>
-            <li><span className="n">2</span><p>Add your name, age and a few lines about you.</p></li>
-            <li><span className="n">3</span><p>Members can then meet each other. We tell you as soon as that opens.</p></li>
+            <li><span className="n">1</span><p>Create your profile in two minutes.</p></li>
+            <li><span className="n">2</span><p>Tell us who you are and who you want to meet.</p></li>
+            <li><span className="n">3</span><p>Get introduced to people who are looking for someone like you.</p></li>
           </ol>
         </div>
       </section>
