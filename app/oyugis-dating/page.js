@@ -42,7 +42,7 @@ export default function OyugisDatingPage() {
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <header className="hero">
         <div className="wrap">
-          <img className="badge" src="https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/oyugis-dating-badge.webp" alt="Oyugis Dating, Meet, Chat, Travel Together" width="460" height="443" loading="eager" />
+          <img className="badge" src="https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/oyugis-dating-badge-2026.png" alt="Oyugis Dating, Meet, Chat, Travel Together" width="460" height="443" loading="eager" />
           <span className="tag">Find your person</span>
           <h1>Oyugis Dating</h1>
           <p className="lead">
