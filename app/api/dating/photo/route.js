@@ -62,11 +62,11 @@ export async function POST(request) {
     const id = memberIdFrom(request)
     if (!id) return fail('Please log in.', 401)
 
-    const endpoint = process.env.R2_ENDPOINT
-    const bucket = process.env.R2_BUCKET
-    const accessKeyId = process.env.R2_ACCESS_KEY_ID
-    const secretAccessKey = process.env.R2_SECRET_ACCESS_KEY
-    const publicUrl = String(process.env.R2_PUBLIC_URL || '').replace(/\/+$/, '')
+    const endpoint = String(process.env.R2_ENDPOINT || '').trim()
+    const bucket = String(process.env.R2_BUCKET || '').trim()
+    const accessKeyId = String(process.env.R2_ACCESS_KEY_ID || '').trim()
+    const secretAccessKey = String(process.env.R2_SECRET_ACCESS_KEY || '').trim()
+    const publicUrl = String(process.env.R2_PUBLIC_URL || '').trim().replace(/\/+$/, '')
     if (!endpoint || !bucket || !accessKeyId || !secretAccessKey || !publicUrl) {
       return fail('Photo upload is not set up yet.', 500)
     }
