@@ -14,7 +14,7 @@ const css = `
 .od .wrap{max-width:720px;margin:0 auto}
 .od h1,.od h2,.od h3{font-family:"Trebuchet MS",system-ui,sans-serif;line-height:1.1;margin:0}
 .od .hero{padding:56px 20px 40px}
-.od .badge{display:block;width:100%;max-width:230px;height:auto;margin:0 0 26px}
+.od .badge{display:block;width:100%;max-width:460px;height:auto;margin:0 0 26px}
 .od .tag{display:inline-block;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#b9741a;margin-bottom:18px}
 .od .hero h1{font-size:clamp(40px,9vw,72px);font-weight:800}
 .od .lead{margin:22px 0 0;color:#6a5565;max-width:52ch}
@@ -42,7 +42,7 @@ export default function OyugisDatingPage() {
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <header className="hero">
         <div className="wrap">
-          <img className="badge" src="https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/oyugis-dating-badge-2026.png" alt="Oyugis Dating, Meet, Chat, Travel Together" width="230" height="221" loading="eager" />
+          <img className="badge" src="https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/oyugis-dating-badge-2026.png" alt="Oyugis Dating, Meet, Chat, Travel Together" width="460" height="443" loading="eager" />
           <span className="tag">Find your person</span>
           <h1>Oyugis Dating</h1>
           <p className="lead">
