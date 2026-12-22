@@ -3,9 +3,9 @@ import { buildMetadata } from '@/lib/seo'
 import GuideTripCta from '../GuideTripCta'
 
 export const metadata = buildMetadata({
-  title: 'Kenya Travel Guide 2026: Safari, Coast, Costs & Safety | OSARE',
+  title: 'Kenya Travel Guide 2026: Safari, Costs, Best Time & Visa',
   description:
-    'Plan your Kenya trip for 2026: Nairobi, Maasai Mara, Amboseli, Tsavo and the coast, plus safari advice, transport, money, safety and where to stay. Free guide.',
+    'Plan your Kenya trip: Maasai Mara, Amboseli and the coast, what it costs, best time to go, visa rules, safety and where to stay. Free guide for 2026.',
   path: '/guides/kenya',
 })
 
