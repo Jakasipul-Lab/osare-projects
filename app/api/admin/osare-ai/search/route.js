@@ -1,19 +1,19 @@
 import { NextResponse } from 'next/server'
 import { isAdminRequest } from '@/lib/auth'
-import { readKey, searchAnalytics, dateRange, findOpportunities } from '@/lib/searchConsole'
+import { readKey, keyProblem, searchAnalytics, dateRange, findOpportunities } from '@/lib/searchConsole'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 // OSARE AI: Search Console opportunities. Admin only. Reads numbers, writes nothing.
-const SITE = String(process.env.GOOGLE_SC_SITE || 'http://www.easafariroutes.com/').trim()
+const SITE = String(process.env.GOOGLE_SC_SITE || 'https://www.easafariroutes.com/').trim()
 
 export async function GET(request) {
   if (!isAdminRequest(request)) {
     return NextResponse.json({ error: 'Admin login required' }, { status: 401 })
   }
   if (!readKey()) {
-    return NextResponse.json({ error: 'The Search Console key is not set on the server yet.' }, { status: 503 })
+    return NextResponse.json({ error: keyProblem() || 'The Search Console key is not set on the server yet.' }, { status: 503 })
   }
   try {
     const range = dateRange(28, 3)
