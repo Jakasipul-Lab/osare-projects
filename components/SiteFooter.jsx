@@ -52,6 +52,15 @@ export default function SiteFooter() {
           </ul>
         </div>
         <div>
+          <h4 className="font-semibold text-white">Popular searches</h4>
+          <ul className="mt-3 space-y-2 text-sm">
+            <li><Link href="/kilimanjaro-climbing-companies" className="hover:text-white">Kilimanjaro Climbing Companies</Link></li>
+            <li><Link href="/maasai-mara-safari-operators" className="hover:text-white">Maasai Mara Safari Operators</Link></li>
+            <li><Link href="/mombasa-transport-services" className="hover:text-white">Mombasa Transport Services</Link></li>
+            <li><Link href="/safari" className="hover:text-white">All Safari Operators</Link></li>
+          </ul>
+        </div>
+        <div>
           <h4 className="font-semibold text-white">Legal</h4>
           <ul className="mt-3 space-y-2 text-sm">
             <li><Link href="/vendor-agreement" className="hover:text-white">Vendor Agreement</Link></li>
