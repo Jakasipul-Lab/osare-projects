@@ -156,8 +156,8 @@ export default function BrowsePage() {
 
         {shown && people.length === 0 && !filtered ? (
           <div className="empty">
-            <h2>You are early</h2>
-            <p>No matching profiles yet. New members join every day, so come back soon. Make sure your profile has a photo and a few lines about you, so you are noticed first.</p>
+            <h2>Your matches will appear here</h2>
+            <p>Your profile is live. A clear photo and a few lines about yourself help you get noticed first.</p>
             <a className="btn" href="/oyugis-dating/member">Complete my profile</a>
           </div>
         ) : null}
