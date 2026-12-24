@@ -195,10 +195,11 @@ export default function KilimanjaroGuidePage() {
             text="Offered by Click Expedition from Moshi. Hotel nights, transfers, park fees, crew and meals included."
           />
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+             <div className="mt-8 grid gap-5 md:grid-cols-2">
                                {[
               { name: 'Marangu Route — 8 days', note: 'Sleeping huts, acclimatisation day at Horombo', href: '/guides/tanzania/kilimanjaro/marangu', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/12-horombo-hut-bikes.jpg', price: 'USD 2,600', per: 'per person, private' },
               { name: 'Machame Route — 9 days', note: 'Camping, the most popular scenic route', href: '/guides/tanzania/kilimanjaro/machame', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/15-tents-sunrise.jpg', price: 'USD 2,550', per: 'per person' },
+              { name: 'Lemosho Route — 10 days', note: 'Camping, quiet western start and the best acclimatisation', href: '/guides/tanzania/kilimanjaro/lemosho', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/20-trekking-line.jpg', price: 'USD 2,800', per: 'per person, private' },
             ].map((c) => (
               <Link
                 key={c.name}
