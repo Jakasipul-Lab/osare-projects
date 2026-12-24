@@ -490,7 +490,7 @@ function AnimalCard({ animal, name }) {
   )
 }
 
-function DestinationCard({ icon, title, description }) {
+function DestinationCard({ icon, title, description, href }) {
   return (
     <article className="rounded-2xl border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-green-300 hover:shadow-md">
       <div className="text-4xl">{icon}</div>
@@ -503,9 +503,18 @@ function DestinationCard({ icon, title, description }) {
         {description}
       </p>
 
-      <p className="mt-4 text-sm font-semibold text-green-700">
-        Guide coming soon
-      </p>
+      {href ? (
+        <Link
+          href={href}
+          className="mt-4 inline-block text-sm font-semibold text-green-700 hover:underline"
+        >
+          Read the {title} guide →
+        </Link>
+      ) : (
+        <p className="mt-4 text-sm font-semibold text-green-700">
+          Guide coming soon
+        </p>
+      )}
     </article>
   )
 }
