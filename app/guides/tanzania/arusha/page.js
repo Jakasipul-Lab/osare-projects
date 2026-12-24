@@ -153,6 +153,19 @@ export default async function ArushaGuide() {
               </ul>
             </div>
           </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-3">
+            {[
+              { src: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/20-trekking-line.jpg', alt: 'A line of trekkers on the Kilimanjaro trail', cap: 'Kilimanjaro climbs start from Arusha' },
+              { src: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/15-tents-sunrise.jpg', alt: 'Tents at sunrise above the clouds on Kilimanjaro', cap: 'Sunrise above the clouds' },
+              { src: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/16-summit-sign-couple.jpg', alt: 'Climbers at the Uhuru Peak sign on Kilimanjaro', cap: 'Summit day at Uhuru Peak' },
+            ].map((p) => (
+              <figure key={p.src} className="overflow-hidden rounded-2xl bg-white shadow-md">
+                <img src={p.src} alt={p.alt} loading="lazy" className="h-64 w-full object-cover" />
+                <figcaption className="px-4 py-3 text-sm font-semibold text-slate-700">{p.cap}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
