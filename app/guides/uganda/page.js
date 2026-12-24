@@ -14,7 +14,15 @@ export default function UgandaGuidePage() {
     <main className="min-h-screen bg-stone-50">
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+        <div className="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1672932238132-3cf53963c73c?q=80&w=1600&auto=format&fit=crop"
+            alt="Mountain gorilla in Bwindi Impenetrable Forest, Uganda"
+            className="h-full w-full object-cover opacity-30"
+          />
+        </div>
+
+        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <div className="max-w-4xl">
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
               East Africa Travel Guide
@@ -40,10 +48,6 @@ export default function UgandaGuidePage() {
               <span title="Birdlife">🦅</span>
             </div>
           </div>
-        </div>
-
-        <div className="absolute -right-10 -bottom-16 hidden text-[180px] opacity-10 lg:block">
-          🦍
         </div>
       </section>
 
@@ -98,6 +102,33 @@ export default function UgandaGuidePage() {
               icon="🌿"
               title="Forests & Nature"
               text="From rainforest ecosystems to lakes and rivers, Uganda offers diverse natural environments."
+            />
+          </div>
+        </section>
+
+        {/* Photo gallery */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="📸"
+            title="Uganda in Pictures"
+            description="A glimpse of what awaits."
+          />
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+            <PhotoCard
+              src="https://images.unsplash.com/photo-1672932238132-3cf53963c73c?q=80&w=800&auto=format&fit=crop"
+              alt="Mountain gorilla resting in the shade in Bwindi Impenetrable Forest"
+              caption="Mountain gorilla, Bwindi"
+            />
+            <PhotoCard
+              src="https://images.unsplash.com/photo-1663498798455-8ce6d44d4505?q=80&w=800&auto=format&fit=crop"
+              alt="The Nile at Murchison Falls in northern Uganda"
+              caption="Murchison Falls on the Nile"
+            />
+            <PhotoCard
+              src="https://images.unsplash.com/photo-1665081661649-8656335a6cbb?q=80&w=800&auto=format&fit=crop"
+              alt="Giraffes crossing a road in Murchison Falls National Park"
+              caption="Giraffes, Murchison Falls National Park"
             />
           </div>
         </section>
@@ -273,166 +304,3 @@ export default function UgandaGuidePage() {
               </p>
             </div>
           </div>
-
-          <div className="mt-7 grid gap-4 sm:grid-cols-3">
-            <SourceCard title="Visa" value="visas.immigration.go.ug" />
-            <SourceCard title="Gorilla permits" value="Uganda Wildlife Authority" />
-            <SourceCard title="Prices shown" value="2026 rates" />
-          </div>
-        </section>
-
-        <GuideTripCta
-          country="Uganda"
-          links={[
-            { label: 'Uganda Tourism Board', href: 'https://www.visituganda.com' },
-            { label: 'Uganda e-Visa (Immigration)', href: 'https://visas.immigration.go.ug' },
-            { label: 'Uganda Wildlife Authority', href: 'https://www.ugandawildlife.org' },
-          ]}
-        />
-
-        {/* Navigation */}
-        <section className="border-t pt-8">
-          <Link
-            href="/guides"
-            className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
-          >
-            ← Back to Travel Guides
-          </Link>
-        </section>
-      </div>
-    </main>
-  )
-}
-
-function SectionHeading({ icon, title, description }) {
-  return (
-    <div>
-      <div className="flex items-center gap-3">
-        <span className="text-3xl">{icon}</span>
-
-        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-          {title}
-        </h2>
-      </div>
-
-      <p className="mt-3 max-w-3xl leading-7 text-gray-600">
-        {description}
-      </p>
-    </div>
-  )
-}
-
-function FactCard({ icon, title, value }) {
-  return (
-    <div className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <div className="text-3xl">{icon}</div>
-
-      <h3 className="mt-4 font-semibold text-gray-900">
-        {title}
-      </h3>
-
-      <p className="mt-2 text-gray-600">
-        {value}
-      </p>
-    </div>
-  )
-}
-
-function FeatureCard({ icon, title, text }) {
-  return (
-    <article className="rounded-2xl border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <div className="text-4xl">{icon}</div>
-
-      <h3 className="mt-4 text-xl font-bold text-gray-900">
-        {title}
-      </h3>
-
-      <p className="mt-3 leading-7 text-gray-600">
-        {text}
-      </p>
-    </article>
-  )
-}
-
-function GuideCard({ icon, title, description, color }) {
-  const colors = {
-    green: 'border-green-200 bg-green-50',
-    amber: 'border-amber-200 bg-amber-50',
-    blue: 'border-sky-200 bg-sky-50',
-    red: 'border-red-200 bg-red-50',
-    purple: 'border-purple-200 bg-purple-50',
-  }
-
-  return (
-    <article
-      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${
-        colors[color] || colors.green
-      }`}
-    >
-      <div className="text-3xl">{icon}</div>
-
-      <h3 className="mt-4 text-xl font-bold text-gray-900">
-        {title}
-      </h3>
-
-      <p className="mt-3 leading-7 text-gray-700">
-        {description}
-      </p>
-    </article>
-  )
-}
-
-function AnimalCard({ animal, name }) {
-  return (
-    <div className="rounded-2xl border border-white/10 bg-white/10 p-5 text-center backdrop-blur-sm transition hover:bg-white/20">
-      <div className="text-5xl">{animal}</div>
-
-      <p className="mt-3 font-semibold text-white">
-        {name}
-      </p>
-    </div>
-  )
-}
-
-function DestinationCard({ icon, title, description, href }) {
-  return (
-    <article className="rounded-2xl border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-green-300 hover:shadow-md">
-      <div className="text-4xl">{icon}</div>
-
-      <h3 className="mt-4 text-xl font-bold text-gray-900">
-        {title}
-      </h3>
-
-      <p className="mt-3 leading-7 text-gray-600">
-        {description}
-      </p>
-
-      {href ? (
-        <Link
-          href={href}
-          className="mt-4 inline-block text-sm font-semibold text-green-700 hover:underline"
-        >
-          Read the {title} guide →
-        </Link>
-      ) : (
-        <p className="mt-4 text-sm font-semibold text-green-700">
-          Guide coming soon
-        </p>
-      )}
-    </article>
-  )
-}
-
-function SourceCard({ title, value }) {
-  return (
-    <div className="rounded-2xl border border-amber-200 bg-white p-5">
-      <p className="text-sm font-semibold text-gray-600">
-        {title}
-      </p>
-
-      <p className="mt-2 font-semibold text-gray-900">
-        {value}
-      </p>
-    </div>
-  )
-}
