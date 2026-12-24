@@ -55,7 +55,7 @@ const FAQS = [
   },
 ]
 
-export default function MaasaiMaraGuide() {
+export default async function MaasaiMaraGuide() {
   const faqSchema = buildFAQSchema(FAQS)
 
   return (
