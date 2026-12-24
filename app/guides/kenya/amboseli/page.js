@@ -60,7 +60,9 @@ export default async function AmboseliGuide() {
             ))}
           </div>
         </div>
-      </section>
+            </section>
+
+      <GuidePhotos keywords={['amboseli']} title="Amboseli trips on OSARE" />
 
       {/* QUICK NAVIGATION */}
       <section className="border-b border-slate-200 bg-white">
