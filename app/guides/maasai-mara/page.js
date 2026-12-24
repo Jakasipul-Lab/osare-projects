@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { buildMetadata, buildFAQSchema } from '@/lib/seo'
 import GuideTripCta from '../GuideTripCta'
+import GuidePhotos from '../GuidePhotos'
+export const dynamic = 'force-dynamic'
 import MaraBestTime from '@/components/MaraBestTime'
 
 export const metadata = buildMetadata({
