@@ -275,7 +275,7 @@ export default function UgandaGuidePage() {
             description="Destination guides will be expanded as verified information becomes available."
           />
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <DestinationCard
               icon="🏙️"
               title="Kampala"
