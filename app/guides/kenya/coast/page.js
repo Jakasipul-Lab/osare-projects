@@ -12,7 +12,7 @@ export const metadata = buildMetadata({
   path: '/guides/kenya/coast',
 })
 
-export default function KenyanCoastGuide() {
+export default async function KenyanCoastGuide() {
   return (
     <main className="min-h-screen bg-[#f4faf9] text-slate-800">
 
