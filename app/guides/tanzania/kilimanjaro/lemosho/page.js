@@ -155,6 +155,21 @@ export default async function LemoshoPage() {
         </section>
 
         <section className="mb-16">
+          <div className="grid gap-4 sm:grid-cols-3">
+            {[
+              { src: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/15-tents-sunrise.jpg', alt: 'Tents at sunrise above the clouds on Kilimanjaro', cap: 'Camp above the clouds' },
+              { src: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/16-summit-sign-couple.jpg', alt: 'Climbers at the Uhuru Peak sign on Kilimanjaro', cap: 'Summit day at Uhuru Peak' },
+              { src: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/18-hiker-woman-kili.jpg', alt: 'A hiker on the trail with Kilimanjaro behind', cap: 'On the trail' },
+            ].map((p) => (
+              <figure key={p.src} className="overflow-hidden rounded-2xl bg-white shadow-sm">
+                <img src={p.src} alt={p.alt} loading="lazy" className="h-64 w-full object-cover" />
+                <figcaption className="px-4 py-3 text-sm font-semibold text-gray-700">{p.cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-16">
           <h2 className="text-3xl font-extrabold text-gray-900">Typical day by day plan</h2>
           <p className="mt-3 max-w-3xl leading-7 text-gray-600">
             This is the usual Lemosho schedule for a 10 day package with hotel nights in Moshi. The
@@ -239,7 +254,14 @@ export default async function LemoshoPage() {
           </div>
         </section>
 
-        <section className="mb-16 rounded-3xl bg-white p-8 shadow-sm sm:p-10">
+        <section className="mb-16 grid gap-8 rounded-3xl bg-white p-8 shadow-sm sm:p-10 md:grid-cols-[0.8fr_1.2fr]">
+          <img
+            src="https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/14-hiker-red-backpack.jpg"
+            alt="A hiker with a red backpack on Kilimanjaro"
+            loading="lazy"
+            className="h-72 w-full rounded-2xl object-cover md:h-full"
+          />
+          <div>
           <h2 className="text-2xl font-extrabold text-gray-900">Is Lemosho right for you?</h2>
           <p className="mt-4 max-w-3xl leading-7 text-gray-600">
             Lemosho suits climbers who want the best chance of reaching the summit and prefer a quieter
@@ -248,6 +270,7 @@ export default async function LemoshoPage() {
             guide at once about headache, nausea or dizziness. Check with a doctor before you climb and
             take out travel insurance that covers high-altitude trekking.
           </p>
+          </div>
         </section>
 
         <section className="mb-16">
