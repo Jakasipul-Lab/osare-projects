@@ -16,15 +16,18 @@ export async function GET(request) {
                COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '7 days')::int AS last7,
                COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '30 days')::int AS last30,
                MAX(created_at) AS last_at
-             FROM leads`),
+             FROM leads
+             WHERE COALESCE(commission_status, '') <> 'test'`),
       query(`SELECT date_trunc('week', created_at) AS week, COUNT(*)::int AS n
              FROM leads
              WHERE created_at >= NOW() - INTERVAL '12 weeks'
+               AND COALESCE(commission_status, '') <> 'test'
              GROUP BY 1 ORDER BY 1`),
       query(`SELECT COALESCE(vendor, 'unknown') AS vendor,
                     COUNT(*)::int AS total,
                     COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '30 days')::int AS last30
              FROM leads
+             WHERE COALESCE(commission_status, '') <> 'test'
              GROUP BY 1 ORDER BY total DESC`),
       query(`SELECT COALESCE(commission_status, 'unknown') AS status, COUNT(*)::int AS n
              FROM leads GROUP BY 1 ORDER BY n DESC`),
@@ -34,9 +37,11 @@ export async function GET(request) {
              FROM listings
              GROUP BY 1 ORDER BY total DESC`),
             query(`SELECT code, listing_title, vendor, traveler_name, traveler_phone, commission_status, created_at
-             FROM leads ORDER BY created_at DESC LIMIT 10`),
+             FROM leads ORDER BY created_at DESC LIMIT 30`),
       query(`SELECT created_at, vendor, traveler_name
-             FROM leads ORDER BY created_at DESC LIMIT 1000`),
+             FROM leads
+             WHERE COALESCE(commission_status, '') <> 'test'
+             ORDER BY created_at DESC LIMIT 1000`),
       query(`SELECT to_char(created_at AT TIME ZONE 'Europe/Berlin', 'YYYY-MM-DD') AS day,
                     COALESCE(source, '') AS source,
                     COALESCE(campaign, '') AS campaign,
