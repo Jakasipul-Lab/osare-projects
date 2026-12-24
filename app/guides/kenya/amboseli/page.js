@@ -19,7 +19,7 @@ const STATS = [
   ['🚙', '4 hrs', 'Drive from Nairobi'],
 ]
 
-export default function AmboseliGuide() {
+export default async function AmboseliGuide() {
   return (
     <main className="min-h-screen bg-[#faf6f0] text-slate-800">
 
