@@ -300,7 +300,7 @@ export default function OsareAiPage() {
 
   // Follow-up list: enquiries older than 24 hours with no payment marked yet
   const followUps = recent
-    .filter((r) => r.commission_status !== 'paid')
+    .filter((r) => !['paid', 'test', 'booked', 'no_reply'].includes(r.commission_status))
     .map((r) => ({ ...r, ageDays: Math.floor((Date.now() - new Date(r.created_at).getTime()) / 86400000) }))
     .filter((r) => r.ageDays >= 1 && r.ageDays <= 30)
 
@@ -324,7 +324,7 @@ export default function OsareAiPage() {
       )}
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <Card accent="border-blue-600" label="Enquiries, all time" value={leads.total} note="includes your own tests" />
+        <Card accent="border-blue-600" label="Enquiries, all time" value={leads.total} note="enquiries you mark as Test are not counted" />
         <Card accent="border-emerald-600" label="Last 7 days" value={leads.last7} />
         <Card accent="border-amber-500" label="Last 30 days" value={leads.last30} />
         <Card accent="border-purple-600" label="Days since last" value={leads.daysSinceLast === null ? '-' : leads.daysSinceLast} note={fmtDate(leads.lastAt)} />
@@ -576,10 +576,10 @@ export default function OsareAiPage() {
 
       <section className="rounded-xl border border-slate-200 border-l-8 border-slate-700 bg-white p-5 shadow-md">
         <h2 className="text-lg font-bold text-blue-900">Latest enquiries</h2>
-        <p className="mt-1 text-xs text-slate-500">Status: {byStatus.map((s) => `${s.status} ${s.n}`).join(' · ')}</p>
+        <p className="mt-1 text-xs text-slate-500">Mark what happened to each enquiry, so the numbers above show real results. Choose Test for your own tests. Status: {byStatus.map((s) => `${s.status} ${s.n}`).join(' · ')}</p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-sm">
-                        <thead><tr className="text-left text-slate-500"><th className="py-1">Code</th><th>Date</th><th>Listing</th><th>Vendor</th><th>Name</th><th>Phone</th></tr></thead>
+                        <thead><tr className="text-left text-slate-500"><th className="py-1">Code</th><th>Date</th><th>Listing</th><th>Vendor</th><th>Name</th><th>Phone</th><th>What happened</th></tr></thead>
             <tbody>
               {recent.map((r) => {
                 const sameNumber = r.traveler_phone ? recent.filter((x) => x.traveler_phone === r.traveler_phone).length : 0
@@ -594,6 +594,7 @@ export default function OsareAiPage() {
                       {r.traveler_phone || '-'}
                       {sameNumber > 1 ? <span className="ml-1 rounded bg-amber-100 px-1 text-xs font-semibold text-amber-800">same number x{sameNumber}</span> : null}
                     </td>
+                    <td><LeadStatus code={r.code} current={r.commission_status} /></td>
                   </tr>
                 )
               })}
@@ -641,5 +642,61 @@ function WeeklySummary() {
       {msg ? <p className="mt-3 text-sm text-red-700">{msg}</p> : null}
       {text ? <p className="mt-3 whitespace-pre-wrap text-sm text-slate-800">{text}</p> : null}
     </section>
+  )
+}
+
+const LEAD_OPTIONS = [
+  { value: 'pending', label: 'New' },
+  { value: 'replied', label: 'Vendor replied' },
+  { value: 'booked', label: 'Booked' },
+  { value: 'no_reply', label: 'No reply' },
+  { value: 'test', label: 'Test' },
+]
+
+function LeadStatus({ code, current }) {
+  const known = LEAD_OPTIONS.some((o) => o.value === current)
+  const [value, setValue] = useState(known ? current : 'pending')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  if (current === 'paid') {
+    return <span className="rounded bg-emerald-100 px-2 py-1 text-xs font-semibold text-emerald-800">Paid</span>
+  }
+
+  async function change(next) {
+    const before = value
+    setValue(next)
+    setBusy(true)
+    setError('')
+    try {
+      const r = await fetch('/api/admin/osare-ai/lead-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code, status: next }),
+      })
+      const j = await r.json()
+      if (!r.ok || !j.success) throw new Error(j.error || 'Could not save')
+    } catch (e) {
+      setValue(before)
+      setError(e.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div>
+      <select
+        value={value}
+        disabled={busy}
+        onChange={(e) => change(e.target.value)}
+        className="rounded border border-slate-300 bg-white px-2 py-1 text-xs"
+      >
+        {LEAD_OPTIONS.map((o) => (
+          <option key={o.value} value={o.value}>{o.label}</option>
+        ))}
+      </select>
+      {error ? <p className="mt-1 text-xs text-red-700">{error}</p> : null}
+    </div>
   )
 }
