@@ -1146,6 +1146,7 @@ export default function TanzaniaGuidePage() {
             {[
               { href: '/guides/tanzania/serengeti', icon: '🦁', title: 'Serengeti Travel Guide', text: 'The Great Migration, when to go and where to stay.' },
               { href: '/guides/tanzania/ngorongoro', icon: '🦏', title: 'Ngorongoro Crater Guide', text: 'Best time, rim or Karatu, and how to combine it with the Serengeti.' },
+              { href: '/guides/tanzania/arusha', icon: '🏙️', title: 'Arusha Guide', text: 'The gateway to the northern circuit: airports, how long to stay, what to do.' },
               { href: '/guides/tanzania/kilimanjaro', icon: '🏔️', title: 'Kilimanjaro Guide', text: 'Routes, costs, best time and how to choose an operator.' },
               { href: '/guides/tanzania/kilimanjaro/machame', icon: '⛰️', title: 'Machame Route', text: 'The scenic Whiskey route, day by day.' },
               { href: '/guides/tanzania/kilimanjaro/marangu', icon: '🥾', title: 'Marangu Route', text: 'The hut route, day by day.' },
