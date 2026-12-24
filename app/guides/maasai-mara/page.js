@@ -116,6 +116,8 @@ export default async function MaasaiMaraGuide() {
         </div>
       </section>
 
+           <GuidePhotos keywords={['mara']} title="Maasai Mara trips on OSARE" />
+
       {/* QUICK NAVIGATION */}
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-wrap gap-3 px-6 py-5 lg:px-8">
