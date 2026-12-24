@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo'
 import GuideTripCta from '../../GuideTripCta'
+import GuidePhotos from '../../GuidePhotos'
+export const dynamic = 'force-dynamic'
 
 export const metadata = buildMetadata({
   title:
