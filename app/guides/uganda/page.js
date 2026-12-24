@@ -25,8 +25,9 @@ export default function UgandaGuidePage() {
             </h1>
 
             <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50 sm:text-xl">
-              Discover Uganda's wildlife, forests, mountains, rivers, cities
-              and unforgettable safari experiences.
+              Uganda is one of the best places in the world to see mountain
+              gorillas. Learn how gorilla permits work, what they cost, how to
+              get your visa and how to plan the rest of your trip.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3 text-3xl">
@@ -50,10 +51,9 @@ export default function UgandaGuidePage() {
         {/* Information Status */}
         <div className="mb-12 rounded-2xl border border-green-200 bg-green-50 p-6">
           <p className="text-sm leading-6 text-green-900">
-            <strong>Information status:</strong> This guide is being developed
-            using information from relevant official and recognized tourism
-            authorities. Always verify time-sensitive requirements with the
-            relevant authority before travelling.
+            <strong>Information status:</strong> Prices on this page are 2026
+            rates. Permit prices and entry rules can change, so confirm them
+            with your operator and the official authorities before you travel.
           </p>
         </div>
 
@@ -66,29 +66,10 @@ export default function UgandaGuidePage() {
           />
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <FactCard
-              icon="🏛️"
-              title="Capital"
-              value="Kampala"
-            />
-
-            <FactCard
-              icon="🌍"
-              title="Region"
-              value="East Africa"
-            />
-
-            <FactCard
-              icon="💰"
-              title="Currency"
-              value="Ugandan Shilling (UGX)"
-            />
-
-            <FactCard
-              icon="🗣️"
-              title="Main Language"
-              value="English and Kiswahili"
-            />
+            <FactCard icon="🏛️" title="Capital" value="Kampala" />
+            <FactCard icon="🌍" title="Region" value="East Africa" />
+            <FactCard icon="💰" title="Currency" value="Ugandan Shilling (UGX)" />
+            <FactCard icon="🗣️" title="Main Language" value="English and Kiswahili" />
           </div>
         </section>
 
@@ -121,117 +102,79 @@ export default function UgandaGuidePage() {
           </div>
         </section>
 
+        {/* Gorilla permits */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🎟️"
+            title="Gorilla Permit Prices (2026)"
+            description="A gorilla trekking permit is issued by the Uganda Wildlife Authority and gives you one hour with a habituated gorilla family in Bwindi or Mgahinga."
+          />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <FactCard icon="🦍" title="Foreign non-resident" value="USD 800" />
+            <FactCard icon="🦍" title="Foreign resident" value="USD 700" />
+            <FactCard icon="🦍" title="Other African citizens" value="USD 500" />
+            <FactCard icon="🦍" title="East African citizens" value="UGX 300,000" />
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-6">
+            <p className="leading-7 text-amber-950">
+              The price for foreign non-residents is announced to rise to USD
+              1,000 from 1 January 2027. Ask your operator which price applies
+              to your travel date. The permit does not include lodging, meals,
+              transport, tips for rangers and porters, or visa fees.
+            </p>
+          </div>
+        </section>
+
         {/* Main Guide */}
         <section className="mb-14">
           <SectionHeading
             icon="🧭"
-            title="Plan Your Trip to Uganda"
+            title="Good to Know Before You Book"
             description="Practical information for planning your journey."
           />
 
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             <GuideCard
+              icon="📅"
+              title="Book Early"
+              description="Permits sell out months ahead, especially in June to August and December to February. Plan on booking 3 to 6 months before you travel."
+              color="amber"
+            />
+
+            <GuideCard
+              icon="🥾"
+              title="Who Can Trek"
+              description="Trekkers must be at least 15 years old and in reasonable health. The trek can be gentle or steep, depending on where the gorilla family is that day."
+              color="green"
+            />
+
+            <GuideCard
               icon="🛂"
-              title="Entry & Visa"
-              description="Information about passports, visas, entry requirements and travel documentation."
+              title="E-Visa Only"
+              description="Uganda has no visa on arrival. Apply online in advance, ideally about 30 days before you travel, and only on the official site: visas.immigration.go.ug. Other sites may charge extra or be scams."
               color="amber"
             />
 
             <GuideCard
-              icon="☀️"
-              title="When to Visit"
-              description="Seasonal travel information, weather considerations and wildlife viewing periods."
-              color="green"
-            />
-
-            <GuideCard
-              icon="🌦️"
-              title="Weather & Climate"
-              description="General climate information for Uganda's cities, wildlife areas, forests and mountains."
+              icon="🌍"
+              title="East Africa Tourist Visa"
+              description="A standard single-entry Uganda tourist visa costs USD 50. If you also visit Kenya or Rwanda, the East Africa Tourist Visa costs USD 100 and covers all three countries."
               color="blue"
-            />
-
-            <GuideCard
-              icon="🦁"
-              title="National Parks & Wildlife"
-              description="Information about Uganda's national parks, wildlife areas, conservation and nature."
-              color="green"
-            />
-
-            <GuideCard
-              icon="📍"
-              title="Major Destinations"
-              description="Explore Uganda's major cities, parks, forests, lakes, rivers and tourism destinations."
-              color="amber"
-            />
-
-            <GuideCard
-              icon="🚙"
-              title="Safari Information"
-              description="Information about safari regions, wildlife experiences, parks and responsible safari travel."
-              color="green"
-            />
-
-            <GuideCard
-              icon="🏨"
-              title="Accommodation"
-              description="Information to help travelers understand accommodation options across Uganda."
-              color="blue"
-            />
-
-            <GuideCard
-              icon="🚌"
-              title="Transport & Getting Around"
-              description="Information about roads, buses, domestic flights and other ways of travelling around Uganda."
-              color="amber"
-            />
-
-            <GuideCard
-              icon="🚐"
-              title="Local & Intercity Transport"
-              description="Practical information about local transport and connections between Uganda's cities and destinations."
-              color="green"
-            />
-
-            <GuideCard
-              icon="💰"
-              title="Money & Costs"
-              description="Currency, payment methods, travel costs and practical money information."
-              color="amber"
             />
 
             <GuideCard
               icon="🩺"
-              title="Health & Safety"
-              description="General travel health, safety, emergency and visitor information."
+              title="Health"
+              description="Carry your yellow fever vaccination certificate. Entry rules can change, so confirm them with your operator or the embassy before you travel."
               color="red"
             />
 
             <GuideCard
-              icon="🤝"
-              title="Culture & Etiquette"
-              description="Useful information about Ugandan culture, customs, languages and respectful travel."
-              color="purple"
-            />
-
-            <GuideCard
-              icon="👨‍👩‍👧‍👦"
-              title="Travel With Children"
-              description="Practical considerations for families travelling around Uganda."
-              color="blue"
-            />
-
-            <GuideCard
-              icon="📱"
-              title="Connectivity & Internet"
-              description="Information about mobile connectivity, SIM cards, internet access and communication."
-              color="green"
-            />
-
-            <GuideCard
-              icon="🌱"
-              title="Responsible Tourism"
-              description="Information about conservation, wildlife protection, communities and responsible travel."
+              icon="🦍"
+              title="Uganda or Rwanda?"
+              description="Uganda has the lower permit price. Rwanda is closer to Kigali, and its permit costs around USD 1,500. Many travellers combine both countries on one East Africa Tourist Visa."
               color="green"
             />
           </div>
@@ -250,8 +193,8 @@ export default function UgandaGuidePage() {
 
             <p className="mt-4 max-w-3xl leading-7 text-green-100">
               Uganda's protected areas offer opportunities to experience
-              wildlife and diverse natural landscapes. Destination information
-              will be developed using verified tourism and conservation sources.
+              wildlife and diverse natural landscapes, from rainforest
+              primates to savannah wildlife.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -275,7 +218,7 @@ export default function UgandaGuidePage() {
             description="Destination guides will be expanded as verified information becomes available."
           />
 
-             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <DestinationCard
               icon="🏙️"
               title="Kampala"
@@ -314,66 +257,27 @@ export default function UgandaGuidePage() {
           </div>
         </section>
 
-        {/* Official Information */}
+        {/* Official sources */}
         <section className="mb-10 rounded-3xl border border-amber-200 bg-amber-50 p-8">
           <div className="flex items-start gap-4">
             <div className="text-3xl">📋</div>
 
             <div>
               <h2 className="text-2xl font-bold text-amber-950">
-                Accredited / Official Tourism Information
+                Official Sources
               </h2>
 
               <p className="mt-3 max-w-3xl leading-7 text-amber-900">
-                Country information on this page will be developed from
-                relevant government authorities, official tourism organizations
-                and other recognized sources. Time-sensitive information should
-                always be checked against the current official source.
+                Always check time-sensitive information against the current
+                official source before you pay or travel.
               </p>
             </div>
           </div>
 
           <div className="mt-7 grid gap-4 sm:grid-cols-3">
-            <SourceCard
-              title="Tourism Authority"
-              value="To be added"
-            />
-
-            <SourceCard
-              title="Official Source"
-              value="To be added"
-            />
-
-            <SourceCard
-              title="Last Reviewed"
-              value="To be added"
-            />
-          </div>
-        </section>
-
-        {/* Useful Contacts */}
-        <section className="mb-12 rounded-3xl border bg-white p-8 shadow-sm">
-          <SectionHeading
-            icon="☎️"
-            title="Useful Contacts & Official Links"
-            description="Official contact information will be added after verification."
-          />
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            <ContactCard
-              title="Tourism Authority"
-              value="To be added"
-            />
-
-            <ContactCard
-              title="Immigration Authority"
-              value="To be added"
-            />
-
-            <ContactCard
-              title="Emergency Information"
-              value="To be added"
-            />
+            <SourceCard title="Visa" value="visas.immigration.go.ug" />
+            <SourceCard title="Gorilla permits" value="Uganda Wildlife Authority" />
+            <SourceCard title="Prices shown" value="2026 rates" />
           </div>
         </section>
 
@@ -527,20 +431,6 @@ function SourceCard({ title, value }) {
       </p>
 
       <p className="mt-2 font-semibold text-gray-900">
-        {value}
-      </p>
-    </div>
-  )
-}
-
-function ContactCard({ title, value }) {
-  return (
-    <div className="rounded-2xl border p-5">
-      <h3 className="font-semibold text-gray-900">
-        {title}
-      </h3>
-
-      <p className="mt-2 text-sm text-gray-600">
         {value}
       </p>
     </div>
