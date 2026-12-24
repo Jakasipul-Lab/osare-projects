@@ -49,6 +49,7 @@ export default async function sitemap() {
     { url: `${baseUrl}/guides/tanzania/kilimanjaro`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/guides/tanzania/kilimanjaro/machame`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/guides/tanzania/kilimanjaro/marangu`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/guides/tanzania/kilimanjaro/lemosho`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/verified`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/kilimanjaro`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/kilimanjaro-climbing-companies`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
