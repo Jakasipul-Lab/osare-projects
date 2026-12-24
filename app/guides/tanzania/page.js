@@ -1134,6 +1134,37 @@ export default function TanzaniaGuidePage() {
           ]}
         />
 
+        {/* DESTINATION GUIDES */}
+        <section className="mb-14">
+          <SectionHeading
+            eyebrow="Destination Guides"
+            title="Explore Tanzania in Detail"
+            description="Go deeper into the places travellers ask about most."
+          />
+
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { href: '/guides/tanzania/serengeti', icon: '🦁', title: 'Serengeti Travel Guide', text: 'The Great Migration, when to go and where to stay.' },
+              { href: '/guides/tanzania/ngorongoro', icon: '🦏', title: 'Ngorongoro Crater Guide', text: 'Best time, rim or Karatu, and how to combine it with the Serengeti.' },
+              { href: '/guides/tanzania/kilimanjaro', icon: '🏔️', title: 'Kilimanjaro Guide', text: 'Routes, costs, best time and how to choose an operator.' },
+              { href: '/guides/tanzania/kilimanjaro/machame', icon: '⛰️', title: 'Machame Route', text: 'The scenic Whiskey route, day by day.' },
+              { href: '/guides/tanzania/kilimanjaro/marangu', icon: '🥾', title: 'Marangu Route', text: 'The hut route, day by day.' },
+              { href: '/guides/tanzania/zanzibar', icon: '🏝️', title: 'Zanzibar Guide', text: 'Beaches, Stone Town and spice islands.' },
+              { href: '/guides/tanzania/dar-es-salaam', icon: '🏙️', title: 'Dar es Salaam Guide', text: 'Tanzania\'s largest city and coastal gateway.' },
+            ].map((g) => (
+              <Link
+                key={g.href}
+                href={g.href}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="text-3xl">{g.icon}</div>
+                <h3 className="mt-3 text-lg font-bold text-gray-900">{g.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{g.text}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* NAVIGATION */}
         <section className="border-t pt-8">
           <div className="flex flex-wrap gap-5">
@@ -1152,6 +1183,7 @@ export default function TanzaniaGuidePage() {
             </Link>
           </div>
         </section>
+
       </div>
     </main>
   )
