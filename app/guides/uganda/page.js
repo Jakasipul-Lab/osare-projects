@@ -304,3 +304,183 @@ export default function UgandaGuidePage() {
               </p>
             </div>
           </div>
+
+          <div className="mt-7 grid gap-4 sm:grid-cols-3">
+            <SourceCard title="Visa" value="visas.immigration.go.ug" />
+            <SourceCard title="Gorilla permits" value="Uganda Wildlife Authority" />
+            <SourceCard title="Prices shown" value="2026 rates" />
+          </div>
+        </section>
+
+        <GuideTripCta
+          country="Uganda"
+          links={[
+            { label: 'Uganda Tourism Board', href: 'https://www.visituganda.com' },
+            { label: 'Uganda e-Visa (Immigration)', href: 'https://visas.immigration.go.ug' },
+            { label: 'Uganda Wildlife Authority', href: 'https://www.ugandawildlife.org' },
+          ]}
+        />
+
+        {/* Navigation */}
+        <section className="border-t pt-8">
+          <Link
+            href="/guides"
+            className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
+          >
+            ← Back to Travel Guides
+          </Link>
+        </section>
+      </div>
+    </main>
+  )
+}
+
+function SectionHeading({ icon, title, description }) {
+  return (
+    <div>
+      <div className="flex items-center gap-3">
+        <span className="text-3xl">{icon}</span>
+
+        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+          {title}
+        </h2>
+      </div>
+
+      <p className="mt-3 max-w-3xl leading-7 text-gray-600">
+        {description}
+      </p>
+    </div>
+  )
+}
+
+function FactCard({ icon, title, value }) {
+  return (
+    <div className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <div className="text-3xl">{icon}</div>
+
+      <h3 className="mt-4 font-semibold text-gray-900">
+        {title}
+      </h3>
+
+      <p className="mt-2 text-gray-600">
+        {value}
+      </p>
+    </div>
+  )
+}
+
+function FeatureCard({ icon, title, text }) {
+  return (
+    <article className="rounded-2xl border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <div className="text-4xl">{icon}</div>
+
+      <h3 className="mt-4 text-xl font-bold text-gray-900">
+        {title}
+      </h3>
+
+      <p className="mt-3 leading-7 text-gray-600">
+        {text}
+      </p>
+    </article>
+  )
+}
+
+function GuideCard({ icon, title, description, color }) {
+  const colors = {
+    green: 'border-green-200 bg-green-50',
+    amber: 'border-amber-200 bg-amber-50',
+    blue: 'border-sky-200 bg-sky-50',
+    red: 'border-red-200 bg-red-50',
+    purple: 'border-purple-200 bg-purple-50',
+  }
+
+  return (
+    <article
+      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${
+        colors[color] || colors.green
+      }`}
+    >
+      <div className="text-3xl">{icon}</div>
+
+      <h3 className="mt-4 text-xl font-bold text-gray-900">
+        {title}
+      </h3>
+
+      <p className="mt-3 leading-7 text-gray-700">
+        {description}
+      </p>
+    </article>
+  )
+}
+
+function PhotoCard({ src, alt, caption }) {
+  return (
+    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="aspect-[4/3] overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+      </div>
+      <p className="p-3 text-sm font-semibold text-green-950">
+        {caption}
+      </p>
+    </div>
+  )
+}
+
+function AnimalCard({ animal, name }) {
+  return (
+    <div className="rounded-2xl border border-white/10 bg-white/10 p-5 text-center backdrop-blur-sm transition hover:bg-white/20">
+      <div className="text-5xl">{animal}</div>
+
+      <p className="mt-3 font-semibold text-white">
+        {name}
+      </p>
+    </div>
+  )
+}
+
+function DestinationCard({ icon, title, description, href }) {
+  return (
+    <article className="rounded-2xl border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-green-300 hover:shadow-md">
+      <div className="text-4xl">{icon}</div>
+
+      <h3 className="mt-4 text-xl font-bold text-gray-900">
+        {title}
+      </h3>
+
+      <p className="mt-3 leading-7 text-gray-600">
+        {description}
+      </p>
+
+      {href ? (
+        <Link
+          href={href}
+          className="mt-4 inline-block text-sm font-semibold text-green-700 hover:underline"
+        >
+          Read the {title} guide →
+        </Link>
+      ) : (
+        <p className="mt-4 text-sm font-semibold text-green-700">
+          Guide coming soon
+        </p>
+      )}
+    </article>
+  )
+}
+
+function SourceCard({ title, value }) {
+  return (
+    <div className="rounded-2xl border border-amber-200 bg-white p-5">
+      <p className="text-sm font-semibold text-gray-600">
+        {title}
+      </p>
+
+      <p className="mt-2 font-semibold text-gray-900">
+        {value}
+      </p>
+    </div>
+  )
+}
