@@ -2,6 +2,13 @@ import Link from 'next/link'
 import GuideTripCta from '../GuideTripCta'
 
 export default function DestinationGuide({ d }) {
+  const country = d.country || 'Uganda'
+  const guideHref = d.guideHref || '/guides/uganda'
+  const guideName = d.guideName || 'Uganda Travel Guide'
+  const ctaNote =
+    d.ctaNote ||
+    'For visas, gorilla permit prices and general entry rules, see the main Uganda guide.'
+
   return (
     <main className="min-h-screen bg-stone-50">
       {/* Hero */}
@@ -19,10 +26,10 @@ export default function DestinationGuide({ d }) {
         <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-20">
           <div className="max-w-4xl">
             <Link
-              href="/guides/uganda"
+              href={guideHref}
               className="text-sm font-semibold text-amber-300 hover:underline"
             >
-              ← Uganda Travel Guide
+              ← {guideName}
             </Link>
 
             <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
@@ -46,7 +53,7 @@ export default function DestinationGuide({ d }) {
           <p className="text-sm leading-6 text-green-900">
             <strong>Information status:</strong> Fees, opening arrangements and
             entry rules can change. Confirm current details with your operator
-            and the Uganda Wildlife Authority before you travel.
+            and the national park authority before you travel.
           </p>
         </div>
 
@@ -144,9 +151,7 @@ export default function DestinationGuide({ d }) {
           </h2>
 
           <p className="mt-4 max-w-3xl leading-7 text-green-100">
-            Compare tourism businesses and send an enquiry on WhatsApp. For
-            visas, gorilla permit prices and general entry rules, see the main
-            Uganda guide.
+            Compare tourism businesses and send an enquiry on WhatsApp. {ctaNote}
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -158,23 +163,23 @@ export default function DestinationGuide({ d }) {
             </Link>
 
             <Link
-              href="/guides/uganda"
+              href={guideHref}
               className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
             >
-              Uganda Travel Guide
+              {guideName}
             </Link>
           </div>
         </section>
 
-        <GuideTripCta country="Uganda" links={d.links} />
+        <GuideTripCta country={country} links={d.links} />
 
         {/* Navigation */}
         <section className="border-t pt-8">
           <Link
-            href="/guides/uganda"
+            href={guideHref}
             className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
           >
-            ← Back to the Uganda Travel Guide
+            ← Back to {guideName}
           </Link>
         </section>
       </div>
