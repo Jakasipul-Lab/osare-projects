@@ -235,6 +235,20 @@ export default function KenyaGuidePage() {
             description="Red elephants, the Galana River and an easy coast safari add-on."
             icon="🐘"
           />
+
+          <DestinationCard
+            title="Aberdare National Park"
+            href="/guides/kenya/aberdare"
+            description="Misty mountains, tall waterfalls and famous tree-top lodges."
+            icon="🌲"
+          />
+
+          <DestinationCard
+            title="Diani Beach"
+            href="/guides/kenya/diani-beach"
+            description="White sand, coral reef, dolphin trips and kitesurfing on the south coast."
+            icon="🏖️"
+          />
         </div>
       </section>
 
