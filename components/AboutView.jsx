@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { toast } from 'sonner'
 
 function XIcon({ className }) {
@@ -21,6 +21,24 @@ function ThreadsIcon({ className }) {
     <svg viewBox="0 0 24 24" className={className} fill="currentColor">
       <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.68 1.293 2.858 3.13 3.502 5.462l-2.4.664c-1.02-3.687-3.4-5.573-7.06-5.607-2.85.02-5.014.919-6.437 2.672-1.339 1.65-2.031 4.031-2.058 7.075.027 3.044.72 5.425 2.058 7.075 1.423 1.753 3.587 2.653 6.437 2.673 2.573-.018 4.293-.629 5.75-2.045 1.65-1.605 1.616-3.583 1.097-4.797-.307-.72-.865-1.32-1.618-1.756-.192 1.352-.628 2.437-1.302 3.24-.897 1.07-2.174 1.653-3.799 1.688-1.213.026-2.373-.264-3.271-.816-1.061-.652-1.68-1.633-1.742-2.762-.06-1.1.371-2.117 1.216-2.868.808-.72 1.965-1.136 3.348-1.204.996-.05 1.928.005 2.79.163-.114-.687-.35-1.24-.71-1.647-.5-.567-1.281-.857-2.324-.865h-.03c-.837 0-1.964.23-2.685 1.324l-2.038-1.383c.966-1.466 2.567-2.274 4.507-2.274h.038c3.288.023 5.246 2.032 5.44 5.53.11.05.22.1.327.155 1.526.78 2.643 1.965 3.229 3.428.813 2.03.888 5.338-1.86 7.995-1.876 1.816-4.15 2.635-7.373 2.658z"/>
     </svg>
+  )
+}
+
+// Manual AdSense units. Leave a slot as '' and nothing is shown; paste the unit's slot number to switch it on.
+const AD_CLIENT = 'ca-pub-5760405093106435'
+const AD_SLOT_MID = ''
+const AD_SLOT_BOTTOM = ''
+
+function AdSlot({ slot }) {
+  useEffect(() => {
+    if (!slot) return
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}) } catch (e) {}
+  }, [slot])
+  if (!slot) return null
+  return (
+    <div className="mx-auto my-14 max-w-5xl overflow-hidden text-center">
+      <ins className="adsbygoogle" style={{ display: 'block' }} data-ad-client={AD_CLIENT} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true" />
+    </div>
   )
 }
 
@@ -132,13 +150,15 @@ export default function AboutView() {
     }
   }
 
+  const offices = [BRANCHES[3], ...BRANCHES.slice(0, 3)]
   return (
     <div>
-      {/* HERO — leads with the real number */}
+      {/* HERO + INTRO (no ads) */}
       <div className="relative overflow-hidden bg-gradient-to-br from-[#1e3a8a] via-[#1e3a8a] to-[#f97316] px-5 py-24 text-center text-white">
         <div className="relative mx-auto max-w-4xl">
-         <h1 className="text-4xl md:text-5xl font-black tracking-tight">Connecting Travelers to Tourism Operators Across East Africa</h1>
+          <h1 className="text-4xl md:text-5xl font-black tracking-tight">Connecting Travelers to Tourism Operators Across East Africa</h1>
           <p className="mt-4 text-lg text-white/90">Kenya · Tanzania · Uganda</p>
+          <p className="mx-auto mt-6 max-w-2xl text-white/90 leading-relaxed">OSARE was founded by Osare Nakinson to make it easier for travellers to find and contact tourism and transport operators across East Africa, in one place and with clear information.</p>
         </div>
       </div>
 
@@ -159,29 +179,7 @@ export default function AboutView() {
           </div>
         </div>
 
-        {/* FOUNDER */}
-        <div className="mt-20 rounded-3xl bg-gradient-to-br from-[#1e3a8a]/5 to-[#f97316]/10 p-8 border border-[#1e3a8a]/10">
-          <h2 className="text-3xl font-black text-slate-900">Founder &amp; Lead Developer</h2>
-          <p className="mt-5 text-slate-600 leading-relaxed">Osare Nakinson founded OSARE to make it easier for travellers to find and contact tourism and transport operators across East Africa, in one place and with clear information.</p>
-        </div>
-
-        {/* HEAD OFFICE TEAM */}
-        <div className="mt-20">
-          <h2 className="text-3xl font-black text-slate-900">Kisumu Operations Office, Kenya</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-            {HEAD_OFFICE_TEAM.map((p, i) => <TeamCard key={i} person={p} />)}
-          </div>
-        </div>
-
-        {/* BRANCHES */}
-        <div className="mt-20">
-          <h2 className="text-3xl font-black text-slate-900">Regional Branches</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-            {BRANCHES.map((b, i) => <TeamCard key={i} person={b} />)}
-          </div>
-        </div>
-
-         {/* HOW OSARE WORKS */}
+        {/* HOW OSARE WORKS */}
         <div className="mt-20">
           <h2 className="text-3xl font-black text-slate-900">How OSARE Works</h2>
           <p className="mt-3 max-w-3xl text-slate-600">Enquiries go straight to the operator, so you deal directly with the business. This is how OSARE earns its income:</p>
@@ -199,34 +197,40 @@ export default function AboutView() {
               <p className="mt-3 text-slate-600">OSARE earns a 5% commission only when an enquiry sent through the platform turns into a confirmed booking.</p>
             </div>
           </div>
-          <p className="mt-6 text-sm text-slate-500">More details on the <a href="/how-it-works" className="underline text-[#1e3a8a]">How It Works</a> page.</p>
+          <a href="/how-it-works" className="mt-8 inline-block rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white shadow transition-opacity hover:opacity-90">See the full How It Works page</a>
         </div>
-        {/* MILESTONES — real, specific */}
-        <div className="mt-24">
-          <h2 className="text-3xl font-black text-slate-900">Milestones</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
-            {MILESTONES.map((m, i) => (
-              <div key={i} className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
-                <span className="text-orange-600 font-bold text-lg">{m.year}</span>
-                  <p className="mt-2 text-slate-700 font-medium">{m.text}{m.href ? <> <a href={m.href} className="underline text-[#1e3a8a]">What this means</a></> : null}</p>
-              </div>
-            ))}
+
+        <AdSlot slot={AD_SLOT_MID} />
+
+        {/* TEAM & OFFICES */}
+        <div className="mt-20">
+          <h2 className="text-3xl font-black text-slate-900">Team &amp; Offices</h2>
+          <h3 className="mt-8 text-xl font-bold text-[#1e3a8a]">Kisumu Operations Office, Kenya</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
+            {HEAD_OFFICE_TEAM.map((p, i) => <TeamCard key={i} person={p} />)}
+          </div>
+          <h3 className="mt-12 text-xl font-bold text-[#1e3a8a]">Offices in Germany, Kenya, Uganda &amp; Tanzania</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
+            {offices.map((b, i) => <TeamCard key={i} person={b} />)}
           </div>
         </div>
 
-        {/* PARTNER / LEGAL — replaces Investor Relations, Careers, Newsletter, Feedback */}
-        <div className="mt-24 rounded-3xl bg-slate-900 p-8 text-white">
-          <h2 className="text-2xl font-black">Interested in Partnering, Investing, or Joining Our Team?</h2>
-          <p className="mt-3 text-slate-300">Reach out directly — we'd love to hear from you.</p>
-          <a href="mailto:info@easafariroutes.com" className="mt-4 inline-block font-bold text-orange-400 underline">info@easafariroutes.com</a>
-          <p className="mt-6 text-sm text-slate-400">
-            Registered as SafariRoutes EA (Kleingewerbe, Germany) ·{' '}
-            <a href="/impressum" className="underline hover:text-white">View our Impressum</a>
-          </p>
+        {/* DUAL CTA */}
+        <div className="mt-20 grid gap-6 md:grid-cols-2">
+          <div className="rounded-3xl bg-gradient-to-br from-[#1e3a8a] to-[#3b82f6] p-8 text-white shadow-md">
+            <h2 className="text-2xl font-black">Planning a trip?</h2>
+            <p className="mt-3 text-white/90">Browse tours and safaris from East African operators and send your enquiry directly.</p>
+            <a href="/safari" className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-bold text-[#1e3a8a] shadow transition-opacity hover:opacity-90">Browse Tours</a>
+          </div>
+          <div className="rounded-3xl bg-gradient-to-br from-[#f97316] to-[#fb923c] p-8 text-white shadow-md">
+            <h2 className="text-2xl font-black">Run a tourism business?</h2>
+            <p className="mt-3 text-white/90">Get listed for free. OSARE only earns 5% when an enquiry becomes a confirmed booking.</p>
+            <a href="mailto:info@easafariroutes.com?subject=List%20my%20company%20on%20OSARE" className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-bold text-[#c2410c] shadow transition-opacity hover:opacity-90">List Your Company</a>
+          </div>
         </div>
 
         {/* CONTACT FORM */}
-        <div className="mt-24 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="mt-20 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
           <h2 className="text-2xl font-black text-slate-900">Contact Us</h2>
           <div className="grid gap-4 mt-6">
             <input value={contact.name} onChange={(e) => setContactField('name', e.target.value)} className="border border-slate-200 rounded-2xl p-4 focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]" placeholder="Full Name" />
@@ -237,7 +241,13 @@ export default function AboutView() {
           <button onClick={sendContact} disabled={sendingContact} className="mt-6 rounded-xl bg-gradient-to-r from-[#1e3a8a] to-[#f97316] px-6 py-3 font-bold text-white shadow transition-opacity hover:opacity-90 disabled:opacity-60">
             {sendingContact ? 'Sending…' : 'Send Inquiry'}
           </button>
+          <p className="mt-6 text-sm text-slate-500">
+            Registered as SafariRoutes EA (Kleingewerbe, Germany) ·{' '}
+            <a href="/impressum" className="underline text-[#1e3a8a]">View our Impressum</a>
+          </p>
         </div>
+
+        <AdSlot slot={AD_SLOT_BOTTOM} />
 
       </section>
 
