@@ -200,6 +200,41 @@ export default function KenyaGuidePage() {
             description="Mombasa, Diani, Watamu, Malindi and the Indian Ocean coast."
             icon="🌊"
           />
+
+          <DestinationCard
+            title="Mount Kenya"
+            href="/guides/kenya/mount-kenya"
+            description="Africa's second highest mountain, with treks to Point Lenana."
+            icon="⛰️"
+          />
+
+          <DestinationCard
+            title="Lamu"
+            href="/guides/kenya/lamu"
+            description="A UNESCO Old Town, dhow trips and quiet Swahili beaches."
+            icon="⛵"
+          />
+
+          <DestinationCard
+            title="Lake Naivasha"
+            href="/guides/kenya/lake-naivasha"
+            description="Hell's Gate cycling, boat rides with hippos and giraffe walks."
+            icon="🦛"
+          />
+
+          <DestinationCard
+            title="Samburu"
+            href="/guides/kenya/samburu"
+            description="Rare northern species, elephants and the Ewaso Ng'iro River."
+            icon="🦓"
+          />
+
+          <DestinationCard
+            title="Tsavo East"
+            href="/guides/kenya/tsavo-east"
+            description="Red elephants, the Galana River and an easy coast safari add-on."
+            icon="🐘"
+          />
         </div>
       </section>
 
