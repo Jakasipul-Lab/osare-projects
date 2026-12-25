@@ -260,6 +260,30 @@ const GUIDES = [
   blurb: "Flamingos beneath an active volcano in northern Tanzania.",
   img: 'https://images.unsplash.com/photo-1519659528534-7fd733a832a0?q=80&w=800&auto=format&fit=crop',
 },
+{
+  href: '/guides/burundi/bujumbura',
+  title: "Bujumbura & Lake Tanganyika",
+  blurb: "Beaches, lake fish and the Living Museum in Burundi’s lakeside capital.",
+  img: 'https://images.unsplash.com/photo-1614046058536-2f0ded689015?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/burundi/kibira',
+  title: "Kibira National Park Guide",
+  blurb: "Montane rainforest, colobus monkeys and chimpanzees in northern Burundi.",
+  img: 'https://images.unsplash.com/photo-1672575659699-33e02d8a51a5?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/burundi/rusizi',
+  title: "Rusizi National Park Guide",
+  blurb: "Hippos, crocodiles and waterbirds 15 km from Bujumbura.",
+  img: 'https://images.unsplash.com/photo-1680200023508-5289ae3de157?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/burundi/gitega',
+  title: "Gitega & Source of the Nile",
+  blurb: "Royal drummers of Gishora and the Nile pyramid at Rutovu.",
+  img: 'https://images.unsplash.com/photo-1672575659057-a2061f9a576b?q=80&w=800&auto=format&fit=crop',
+},
 ]
 
 export default function GuidesIndex() {
