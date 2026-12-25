@@ -249,6 +249,20 @@ export default function KenyaGuidePage() {
             description="White sand, coral reef, dolphin trips and kitesurfing on the south coast."
             icon="🏖️"
           />
+
+          <DestinationCard
+            title="Hell's Gate"
+            href="/guides/kenya/hells-gate"
+            description="Cycle and walk among zebras and giraffes beneath red cliffs."
+            icon="🚲"
+          />
+
+          <DestinationCard
+            title="Nairobi National Park"
+            href="/guides/kenya/nairobi-national-park"
+            description="Lions, black rhinos and giraffes with the city skyline behind them."
+            icon="🦏"
+          />
         </div>
       </section>
 
