@@ -60,7 +60,7 @@ const BRANCHES = [
   { name: 'Kenya Branch Office', person: 'Kenneth Oketch', position: 'Kenya Branch Representative', photo: '/team/kenneth-oketch.jpg', responsibilities: 'Managing regional operations, enterprise onboarding, and local vendor relations within Kenya.', email: 'tourism@easafariroutes.com', phone: '+254 710 428 814' },
   { name: 'Uganda Branch Office', person: 'Lydia Awuor Abuya', position: 'Uganda Branch Representative', photo: '/team/lydia-abuya.jpg', responsibilities: 'Overseeing regional network expansion, enterprise support, and partnerships across Uganda.', email: 'tourism@easafariroutes.com', phone: '+254 713 131 351' },
   { name: 'Tanzania Branch Office', person: 'Johnson Yongo', position: 'Tanzania Branch Representative', photo: '/team/johnson-yongo.jpg', responsibilities: 'Directing local enterprise development, vendor coordination, and operations within Tanzania.', email: 'tourism@easafariroutes.com', phone: '+255 765 715 053' },
-  { name: 'Germany Liaison Office', person: 'Brunnenstraße 48, 34537 Bad Wildungen', position: 'European Coordination', photo: '/logo.png', responsibilities: 'Germany Liaison Office & European Coordination.', email: 'germany@easafariroutes.com', phone: '', isLogo: true },
+  { name: 'Germany Registered Office', person: 'Brunnenstraße 48, 34537 Bad Wildungen', position: 'European Coordination', photo: '/logo.png', responsibilities: 'Registered Office & European Coordination.', email: 'germany@easafariroutes.com', phone: '', isLogo: true },
 ]
 
 const MILESTONES = [
@@ -168,7 +168,7 @@ export default function AboutView() {
 
         {/* HEAD OFFICE TEAM */}
         <div className="mt-20">
-          <h2 className="text-3xl font-black text-slate-900">Kisumu Headquarters, Kenya</h2>
+          <h2 className="text-3xl font-black text-slate-900">Kisumu Operations Office, Kenya</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
             {HEAD_OFFICE_TEAM.map((p, i) => <TeamCard key={i} person={p} />)}
           </div>
