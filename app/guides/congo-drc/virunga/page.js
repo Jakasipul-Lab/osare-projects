@@ -14,7 +14,6 @@ const d = {
   "intro": "Virunga is Africa’s oldest national park and one of its most dramatic: two active volcanoes, the world’s largest lava lake at the summit of Nyiragongo, mountain gorillas in the forest and Lake Kivu at the foot of it all. It lies in the east of the Democratic Republic of the Congo, beside the Rwandan and Ugandan borders.",
   "heroImage": "https://images.unsplash.com/photo-1519900328905-8dfa1aa9a294?q=80&w=1600&auto=format&fit=crop",
   "heroAlt": "Lava fountaining inside the Nyiragongo crater in Virunga National Park",
-  "notice": "Tourism in eastern Congo depends on the security situation, and Virunga’s visitor programme has been suspended until further notice. Before you plan or book, confirm with Virunga’s official tourism office or a licensed operator that treks are running, and check your own government’s current travel advice. This page will help you plan once they are.",
   "facts": [
     {
       "icon": "📍",
@@ -59,7 +58,7 @@ const d = {
   ],
   "why": [
     "Few places on earth let you stand on the rim of an active volcano and look down into a lake of molten lava. Nyiragongo contains the largest lava lake in the world, and after dark the crater glows red and the mist above it lights up. It is a hard hike, and most people who make it call it the best thing they have done.",
-    "Virunga is also gorilla country. The forested slopes of the Virunga volcanoes are home to mountain gorillas, one of the rarest great apes, and the same volcanic chain continues into Rwanda and Uganda. Gorilla trekking and the volcano were the two headline experiences the park offered visitors.",
+    "Virunga is also gorilla country. The forested slopes of the Virunga volcanoes are home to mountain gorillas, one of the rarest great apes, and the same volcanic chain continues into Rwanda and Uganda. Gorilla trekking and the volcano climb are the two headline experiences.",
     "The setting is part of the story. The park stretches from snow-free volcanic peaks through rainforest and savannah to the shores of lakes, and Goma sits on Lake Kivu with Nyiragongo smoking behind it. The city was covered by lava in 2002 and today people build with the dark volcanic rock."
   ],
   "activitiesIntro": "The volcano is the signature experience, with gorillas and the lake as the other draws.",
@@ -271,8 +270,8 @@ const d = {
   ],
   "faqs": [
     {
-      "q": "Is Virunga open for visitors right now?",
-      "a": "The park’s tourism has been suspended until further notice, so check with the official Virunga tourism office or a licensed operator for the latest."
+      "q": "How do I book a Virunga trek?",
+      "a": "Treks are arranged through Virunga’s official tourism office or an operator who works with the park. Ask for the current dates, group size and price."
     },
     {
       "q": "How hard is the Nyiragongo hike?",
