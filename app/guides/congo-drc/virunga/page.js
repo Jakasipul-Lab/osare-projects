@@ -342,10 +342,10 @@ export default function Page() {
         <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
           <div className="max-w-4xl">
             <Link
-              href="/safari"
+              href="/guides/congo-drc"
               className="text-sm font-semibold text-amber-300 hover:underline"
             >
-              ← Safari Packages
+              ← Congo (DRC) Travel Guide
             </Link>
 
             <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
@@ -640,10 +640,10 @@ export default function Page() {
             </Link>
 
             <Link
-              href="/safari"
+              href="/guides/congo-drc"
               className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
             >
-              Safari Packages
+              Congo (DRC) Travel Guide
             </Link>
           </div>
         </section>
@@ -670,10 +670,10 @@ export default function Page() {
 
         <section className="border-t pt-8">
           <Link
-            href="/safari"
+            href="/guides/congo-drc"
             className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
           >
-            ← Back to Safari Packages
+            ← Back to Congo (DRC) Travel Guide
           </Link>
         </section>
       </div>
