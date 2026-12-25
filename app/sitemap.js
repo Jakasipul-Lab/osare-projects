@@ -46,6 +46,8 @@ export default async function sitemap() {
     { url: `${baseUrl}/guides/kenya/lake-naivasha`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/guides/kenya/samburu`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/guides/kenya/tsavo-east`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/guides/kenya/aberdare`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/guides/kenya/diani-beach`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/guides/tanzania/serengeti`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/guides/tanzania/ngorongoro`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/guides/tanzania/arusha`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
