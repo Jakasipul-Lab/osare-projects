@@ -99,7 +99,16 @@ function TeamCard({ person }) {
     <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm hover:shadow-md transition-shadow h-full flex flex-col justify-between">
       <div>
         <div className="flex items-start gap-4">
-          {showPhoto ? (
+          {person.isLogo ? (
+            <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e3a8a] to-[#f97316] shadow-md">
+              <svg viewBox="0 0 24 24" className="h-12 w-12 text-white" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 21h18" />
+                <path d="M5 21V8l7-5 7 5v13" />
+                <path d="M9 21v-6h6v6" />
+                <path d="M9 11h.01M12 11h.01M15 11h.01" />
+              </svg>
+            </div>
+          ) : showPhoto ? (
             <img src={person.photo} alt={person.name || person.person} onError={() => setImgError(true)} className="h-24 w-24 shrink-0 rounded-full object-cover border-2 border-orange-500 shadow-md" />
           ) : (
             <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#1e3a8a] to-[#f97316] text-xl font-bold text-white shadow-md">
@@ -225,7 +234,7 @@ export default function AboutView() {
           <div className="rounded-3xl bg-gradient-to-br from-[#f97316] to-[#fb923c] p-8 text-white shadow-md">
             <h2 className="text-2xl font-black">Run a tourism business?</h2>
             <p className="mt-3 text-white/90">Get listed for free. OSARE only earns 5% when an enquiry becomes a confirmed booking.</p>
-            <a href="mailto:info@easafariroutes.com?subject=List%20my%20company%20on%20OSARE" className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-bold text-[#c2410c] shadow transition-opacity hover:opacity-90">List Your Company</a>
+            <a href="/list-your-business" className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-bold text-[#c2410c] shadow transition-opacity hover:opacity-90">List Your Company</a>
           </div>
         </div>
 
