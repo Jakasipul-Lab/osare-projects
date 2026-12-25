@@ -9,6 +9,23 @@ export const metadata = buildMetadata({
 })
 
 const d = {
+  "vendors": [
+    {
+      "name": "Umurage Eco Safaris",
+      "text": "Gorilla trekking and day tours in Rwanda.",
+      "href": "/safari/umurage-eco-safaris-rwanda-gorilla-trekking-and-day-tours-309ea479"
+    },
+    {
+      "name": "Gorilla Encounters",
+      "text": "Gorilla trekking trips.",
+      "href": "/safari/gorilla-encounters-gorilla-trekking-761c65ea"
+    },
+    {
+      "name": "Brovad Tours and Travel",
+      "text": "Uganda gorilla tours.",
+      "href": "/safari/brovad-tours-and-travel-uganda-gorilla-tours-822eff45"
+    }
+  ],
   "name": "Volcanoes National Park, Rwanda",
   "shortName": "Volcanoes National Park",
   "intro": "Volcanoes National Park is where Rwanda’s mountain gorillas live, on the forested slopes of the Virunga volcanoes close to the Congolese and Ugandan borders. It is the country’s top attraction and one of the best places in the world to see mountain gorillas.",
@@ -648,6 +665,31 @@ export default function Page() {
             ))}
           </div>
         </section>
+
+        {d.vendors && d.vendors.length > 0 && (
+          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
+            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
+              Book this trek with a vendor on OSARE
+            </h2>
+            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
+              These vendors list this kind of trip. Open a listing to see the
+              details and send an enquiry.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {d.vendors.map((v) => (
+                <Link
+                  key={v.href}
+                  href={v.href}
+                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h3 className="font-bold text-gray-900">{v.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
+                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         <GuideTripCta country="Rwanda" links={d.links} />
 
