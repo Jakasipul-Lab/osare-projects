@@ -42,7 +42,6 @@ const HEAD_OFFICE_TEAM = [
     name: "Ms Violet Achieng' Omollo",
     position: 'Personal & Office Administration',
     photo: '/team/violet-omollo.jpg',
-    responsibilities: 'Personal & office administration.',
     email: 'personal@easafariroutes.com',
     phone: '+254 707 618 213',
   },
