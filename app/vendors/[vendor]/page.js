@@ -25,13 +25,24 @@ function uniq(list) {
   return [...new Set(list.filter(Boolean))]
 }
 
+// The place that appears most often across the offers, as a one-item list.
+function topPlace(items) {
+  const counts = {}
+  items.forEach((i) => {
+    const p = String(i.location || '').split(',')[0].trim()
+    if (p) counts[p] = (counts[p] || 0) + 1
+  })
+  const best = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0]
+  return best ? [best] : []
+}
+
 export async function generateMetadata({ params }) {
   const { vendor } = await params
   const items = await getVendorListings(vendor)
   if (!items.length) return { title: 'Operator not found | OSARE' }
 
   const name = String(items[0].vendor || '').trim()
-  const places = uniq(items.map((i) => String(i.location || '').split(',')[0].trim())).slice(0, 3)
+  const places = topPlace(items)
 
   let title = `${name} – Tours, Prices & Free Enquiry | OSARE`
   if (title.length > 65) title = `${name} – Tours & Prices | OSARE`
@@ -58,7 +69,7 @@ export default async function VendorOverviewPage({ params }) {
   const name = String(items[0].vendor || '').trim()
   const verified = items.some((i) => i.isVerified)
   const categories = uniq(items.map((i) => String(i.category || '').trim())).slice(0, 4)
-  const places = uniq(items.map((i) => String(i.location || '').split(',')[0].trim())).slice(0, 4)
+  const places = topPlace(items)
 
   const jsonLd = {
     '@context': 'https://schema.org',
