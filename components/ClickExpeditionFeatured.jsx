@@ -43,7 +43,7 @@ export default function ClickExpeditionFeatured() {
               Click Expedition: Kilimanjaro climbs and Tanzania safaris
             </h2>
             <p className="mt-1 max-w-2xl text-slate-600">
-              Packages from a Moshi-based operator. {showOffer ? 'Black Friday, Christmas and New Year offers for departures from November 2026 to January 2027. ' : ''}
+              Tanzania safaris start from Arusha and Kilimanjaro climbs start from Moshi. {showOffer ? 'Black Friday, Christmas and New Year offers for departures from November 2026 to January 2027. ' : ''}
               Prices are per person, and Click Expedition confirms the final price.
             </p>
           </div>
@@ -54,29 +54,38 @@ export default function ClickExpeditionFeatured() {
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
-            <Link
+            <div
               key={item.id}
-              href={`/safari/${item.slug}`}
               className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
             >
-              <div className="relative h-44 w-full overflow-hidden bg-slate-100">
-                <img
-                  src={item.image || FALLBACK_IMG}
-                  alt={item.title}
-                  loading="lazy"
-                  onError={(e) => { e.target.onerror = null; e.target.src = FALLBACK_IMG }}
-                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="absolute left-3 top-3 rounded-full bg-[#f97316] px-2.5 py-0.5 text-[11px] font-bold text-white shadow">
-                  {item.category}
-                </span>
+              <Link href={`/safari/${item.slug}`} className="flex flex-1 flex-col">
+                <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={item.image || FALLBACK_IMG}
+                    alt={item.title}
+                    loading="lazy"
+                    onError={(e) => { e.target.onerror = null; e.target.src = FALLBACK_IMG }}
+                    className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-[#f97316] px-2.5 py-0.5 text-[11px] font-bold text-white shadow">
+                    {item.category}
+                  </span>
+                </div>
+                <div className="flex flex-1 flex-col p-4 pb-2">
+                  <h3 className="line-clamp-3 text-sm font-bold leading-snug text-slate-900">{item.title}</h3>
+                  <p className="mt-auto pt-3 text-sm font-extrabold text-emerald-600">{item.priceLabel}</p>
+                  <span className="mt-2 text-xs font-bold text-[#c2410c]">View package details →</span>
+                </div>
+              </Link>
+              <div className="px-4 pb-4 pt-2">
+                <Link
+                  href={`/safari/${item.slug}#enquire`}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#25d366] py-3 text-sm font-bold text-white hover:bg-[#1ebe5b]"
+                >
+                  <span aria-hidden="true">💬</span> Enquire on WhatsApp
+                </Link>
               </div>
-              <div className="flex flex-1 flex-col p-4">
-                <h3 className="line-clamp-3 text-sm font-bold leading-snug text-slate-900">{item.title}</h3>
-                <p className="mt-auto pt-3 text-sm font-extrabold text-emerald-600">{item.priceLabel}</p>
-                <span className="mt-2 text-xs font-bold text-[#c2410c]">View package and enquire →</span>
-              </div>
-            </Link>
+            </div>
           ))}
         </div>
       </div>
