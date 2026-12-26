@@ -9,9 +9,47 @@ export const metadata = buildMetadata({
   path: '/guides/kenya',
 })
 
+
+const FAQS = [
+  {
+    q: 'Do I need a visa for Kenya?',
+    a: 'Most visitors no longer need a traditional visa. Instead, almost all foreign visitors must have an approved Electronic Travel Authorisation (eTA) before they travel. You apply online on the official website, etakenya.go.ke, and the fee starts at about USD 30. Processing usually takes up to 3 days, so apply early. Kenyan citizens and some African nationals are exempt.',
+  },
+  {
+    q: 'When is the best time to visit Kenya?',
+    a: 'The long dry season from June to October is the most popular time for safari, and the Great Migration is usually in the Maasai Mara from about July to October. January and February are a second good, drier period. The long rains fall from March to May and the short rains in November and December, when the landscape is green and there are fewer visitors.',
+  },
+  {
+    q: 'How much does a safari in Kenya cost?',
+    a: 'It depends on the style of trip. Budget camping and shared-vehicle safaris often cost roughly USD 250 to 450 per person per day, mid-range lodges roughly USD 500 to 900, and luxury camps much more. Park fees are charged per person per day and are higher in the busy season, so ask the operator what is included in the price.',
+  },
+  {
+    q: 'How do I get around Kenya?',
+    a: 'Most visitors combine road transfers, domestic flights to the parks and coast, buses, and the train between Nairobi and Mombasa. For safaris, a tour operator usually arranges the vehicle and driver-guide. You can compare routes with the OSARE route search.',
+  },
+  {
+    q: 'Which Kenyan destinations should I start with?',
+    a: 'First-time visitors usually start with the Maasai Mara for wildlife, add Amboseli for views of Mount Kilimanjaro or Lake Nakuru and Lake Naivasha for a different landscape, and finish on the coast at Diani, Watamu or Lamu. Nairobi National Park is an easy half-day trip from the capital.',
+  },
+]
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+}
+
 export default function KenyaGuidePage() {
   return (
     <main className="bg-white text-gray-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
            {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-900 to-amber-900 text-white">
         <div className="absolute inset-0">
@@ -116,6 +154,49 @@ export default function KenyaGuidePage() {
             understand the country before choosing where to go and how to
             travel between destinations.
           </p>
+        </div>
+      </section>
+
+
+      {/* KENYA AT A GLANCE */}
+      <section className="mx-auto max-w-7xl px-6 pb-14">
+        <p className="text-sm font-bold uppercase tracking-wider text-green-700">
+          Kenya at a glance
+        </p>
+
+        <h2 className="mt-2 text-3xl font-bold text-green-950">
+          Quick answers before you plan
+        </h2>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <AnswerCard
+            icon="🛂"
+            title="Entry: eTA instead of a visa"
+            text="Almost all foreign visitors need an approved Electronic Travel Authorisation before they fly. Apply online only on etakenya.go.ke. The fee starts at about USD 30 and processing usually takes up to 3 days."
+            href="/guides/visa-entry-requirements"
+            link="Entry requirements"
+          />
+          <AnswerCard
+            icon="☀️"
+            title="Best time: June to October"
+            text="The long dry season is the classic safari time, with the Great Migration in the Maasai Mara from about July to October. January and February are also dry. Rains: March to May and November to December."
+            href="/guides/packing-best-time"
+            link="Best time and packing"
+          />
+          <AnswerCard
+            icon="💳"
+            title="Costs: budget to luxury"
+            text="Budget safaris often cost roughly USD 250 to 450 per person per day, mid-range roughly USD 500 to 900. Park fees are charged per person per day and are higher in the busy season, so check what your price includes."
+            href="/guides/money-costs-tipping"
+            link="Money, costs and tipping"
+          />
+          <AnswerCard
+            icon="🚌"
+            title="Getting around: road, rail and air"
+            text="Combine road transfers, domestic flights, buses and the train between Nairobi and Mombasa. On a safari, your operator usually arranges the vehicle and a driver-guide."
+            href="/search"
+            link="Search a route"
+          />
         </div>
       </section>
 
@@ -481,6 +562,23 @@ export default function KenyaGuidePage() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section className="mx-auto max-w-4xl px-6 pb-16">
+        <p className="text-sm font-bold uppercase tracking-wider text-green-700">
+          Kenya travel questions
+        </p>
+
+        <h2 className="mt-2 text-3xl font-bold text-green-950">
+          Frequently asked questions
+        </h2>
+
+        <div className="mt-7 space-y-3">
+          {FAQS.map((f) => (
+            <FaqItem key={f.q} q={f.q} a={f.a} />
+          ))}
+        </div>
+      </section>
+
             {/* EMERGENCY CONTACTS */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
         <div className="rounded-3xl border border-red-200 bg-red-50 p-8 lg:p-10">
@@ -719,5 +817,41 @@ function LinkCard({ title, href }) {
     >
       {title}
     </Link>
+  )
+}
+
+function AnswerCard({ icon, title, text, href, link }) {
+  return (
+    <div className="rounded-2xl border border-green-100 bg-green-50/60 p-6">
+      <div className="text-3xl">{icon}</div>
+
+      <h3 className="mt-3 text-lg font-bold text-green-950">
+        {title}
+      </h3>
+
+      <p className="mt-2 leading-7 text-gray-700">
+        {text}
+      </p>
+
+      <Link
+        href={href}
+        className="mt-4 inline-block text-sm font-bold text-green-700 hover:text-green-900"
+      >
+        {link} →
+      </Link>
+    </div>
+  )
+}
+
+function FaqItem({ q, a }) {
+  return (
+    <details className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+      <summary className="cursor-pointer list-none font-bold text-green-950">
+        {q}
+      </summary>
+      <p className="mt-3 leading-7 text-gray-700">
+        {a}
+      </p>
+    </details>
   )
 }
