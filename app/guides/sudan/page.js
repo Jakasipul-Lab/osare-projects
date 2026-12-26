@@ -83,11 +83,12 @@ const data = {
     { q: 'What else can I combine with Sudan?', a: 'Egypt’s Nile valley pairs well for ancient history, and our East Africa guides cover wildlife.' },
   ],
   related: [
-    { label: 'Kenya Travel Guide', href: '/guides/kenya' },
-    { label: 'Uganda Travel Guide', href: '/guides/uganda' },
+    { label: 'Meroë Pyramids', href: '/guides/sudan/meroe' },
+    { label: 'Jebel Barkal and Karima', href: '/guides/sudan/jebel-barkal' },
+    { label: 'Khartoum and Omdurman', href: '/guides/sudan/khartoum' },
+    { label: 'Red Sea and Port Sudan', href: '/guides/sudan/red-sea' },
     { label: 'DR Congo Travel Guide', href: '/guides/congo-drc' },
     { label: 'Visa and entry requirements', href: '/guides/visa-entry-requirements' },
-    { label: 'Health and safety', href: '/guides/health-safety' },
   ],
   links: [
     { label: 'UNESCO: Island of Meroe', href: 'https://whc.unesco.org/en/list/1336' },
