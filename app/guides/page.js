@@ -171,6 +171,11 @@ const GUIDES = [
   img: 'https://images.unsplash.com/photo-1796321566193-fd3ffd8f235e?q=80&w=800&auto=format&fit=crop',
 },
 {
+  href: '/guides/sudan',
+  title: "Sudan Travel Guide",
+  blurb: "The Nubian pyramids of Meroë, the Nile and Red Sea diving: planning basics for Sudan.",
+},
+{
   href: '/guides/rwanda/volcanoes',
   title: "Volcanoes National Park, Rwanda",
   blurb: "Gorilla trekking in Rwanda: permits, how to get there and what to expect.",
@@ -309,7 +314,11 @@ export default function GuidesIndex() {
             href={g.href}
             style={{ display: 'block', borderRadius: 16, overflow: 'hidden', border: '1px solid #e2e8f0', textDecoration: 'none', color: 'inherit' }}
           >
-            <img src={g.img} alt={g.title} style={{ width: '100%', height: 170, objectFit: 'cover', display: 'block' }} />
+            {g.img ? (
+              <img src={g.img} alt={g.title} style={{ width: '100%', height: 170, objectFit: 'cover', display: 'block' }} />
+            ) : (
+              <div style={{ width: '100%', height: 170, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 56, background: 'linear-gradient(135deg, #fde68a, #f59e0b)' }}>🔺</div>
+            )}
             <div style={{ padding: 18 }}>
               <h3 style={{ fontSize: 18, fontWeight: 800, color: '#1e3a8a' }}>{g.title}</h3>
               <p style={{ marginTop: 8, fontSize: 14, color: '#64748b', lineHeight: 1.6 }}>{g.blurb}</p>
