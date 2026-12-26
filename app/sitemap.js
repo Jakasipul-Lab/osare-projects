@@ -67,6 +67,7 @@ export default async function sitemap() {
     { url: `${baseUrl}/guides/tanzania/lake-natron`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/guides/uganda/bwindi`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/guides/uganda/queen-elizabeth`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/guides/sudan`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/guides/uganda/kibale`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/guides/uganda/murchison-falls`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/guides/uganda/jinja`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
