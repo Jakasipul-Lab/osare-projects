@@ -127,7 +127,8 @@ export default async function ArushaGuide() {
                 Arusha is a busy highland city at the foot of Mount Meru, in
                 northern Tanzania. For most visitors it is not the
                 destination but the starting point: nearly every northern
-                circuit safari and Kilimanjaro climb begins or ends here.
+                circuit safari begins or ends here. Kilimanjaro climbs start
+                from Moshi, about 80 km to the east.
               </p>
               <p className="mt-4 text-lg leading-8 text-slate-700">
                 The city is worth a night or two. It has markets, coffee
@@ -156,13 +157,28 @@ export default async function ArushaGuide() {
 
           <div className="mt-12 grid gap-4 sm:grid-cols-3">
             {[
-              { src: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/20-trekking-line.jpg', alt: 'A line of trekkers on the Kilimanjaro trail', cap: 'Kilimanjaro climbs start from Arusha' },
+              { src: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/20-trekking-line.jpg', alt: 'A line of trekkers on the Kilimanjaro trail', cap: 'Kilimanjaro climbs start from Moshi' },
               { src: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/15-tents-sunrise.jpg', alt: 'Tents at sunrise above the clouds on Kilimanjaro', cap: 'Sunrise above the clouds' },
               { src: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/16-summit-sign-couple.jpg', alt: 'Climbers at the Uhuru Peak sign on Kilimanjaro', cap: 'Summit day at Uhuru Peak' },
             ].map((p) => (
               <figure key={p.src} className="overflow-hidden rounded-2xl bg-white shadow-md">
-                <img src={p.src} alt={p.alt} loading="lazy" className="h-64 w-full object-cover" />
-                <figcaption className="px-4 py-3 text-sm font-semibold text-slate-700">{p.cap}</figcaption>
+                <Link href="/kilimanjaro" aria-label="See Kilimanjaro climbs on OSARE">
+                  <img src={p.src} alt={p.alt} loading="lazy" className="h-64 w-full object-cover" />
+                </Link>
+                <figcaption className="px-4 pt-3 text-sm font-semibold text-slate-700">{p.cap}</figcaption>
+                <div className="flex flex-col gap-2 px-4 pb-4 pt-3">
+                  <Link href="/kilimanjaro" className="text-sm font-bold text-[#c2410c] hover:underline">
+                    See Kilimanjaro climbs →
+                  </Link>
+                  <a
+                    href={`https://wa.me/254758378729?text=${encodeURIComponent('Hello OSARE, I would like to enquire about a Kilimanjaro climb (starting from Moshi). I saw it on the Arusha guide.')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#25d366] py-3 text-sm font-bold text-white hover:bg-[#1ebe5b]"
+                  >
+                    <span aria-hidden="true">💬</span> Enquire on WhatsApp
+                  </a>
+                </div>
               </figure>
             ))}
           </div>
