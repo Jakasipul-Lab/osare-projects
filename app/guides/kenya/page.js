@@ -160,11 +160,11 @@ export default function KenyaGuidePage() {
 
       {/* KENYA AT A GLANCE */}
       <section className="mx-auto max-w-7xl px-6 pb-14">
-        <p className="text-base font-bold uppercase tracking-wider text-green-700">
+        <p className="text-3xl font-extrabold uppercase tracking-wide text-green-800 sm:text-4xl">
           Kenya at a glance
         </p>
 
-        <h2 className="mt-2 text-4xl font-extrabold text-green-950 sm:text-5xl">
+        <h2 className="mt-3 text-xl font-semibold text-gray-700 sm:text-2xl">
           Quick answers before you plan
         </h2>
 
@@ -564,11 +564,11 @@ export default function KenyaGuidePage() {
 
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-6 pb-16">
-        <p className="text-base font-bold uppercase tracking-wider text-green-700">
+        <p className="text-3xl font-extrabold uppercase tracking-wide text-green-800 sm:text-4xl">
           Kenya travel questions
         </p>
 
-        <h2 className="mt-2 text-4xl font-extrabold text-green-950 sm:text-5xl">
+        <h2 className="mt-3 text-xl font-semibold text-gray-700 sm:text-2xl">
           Frequently asked questions
         </h2>
 
@@ -825,7 +825,7 @@ function AnswerCard({ icon, title, text, href, link }) {
     <div className="rounded-2xl border border-green-100 bg-green-50/60 p-6">
       <div className="text-3xl">{icon}</div>
 
-      <h3 className="mt-3 text-2xl font-bold text-green-950">
+      <h3 className="mt-3 text-xl font-bold text-green-950">
         {title}
       </h3>
 
