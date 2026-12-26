@@ -171,11 +171,6 @@ const GUIDES = [
   img: 'https://images.unsplash.com/photo-1796321566193-fd3ffd8f235e?q=80&w=800&auto=format&fit=crop',
 },
 {
-  href: '/guides/sudan',
-  title: "Sudan Travel Guide",
-  blurb: "The Nubian pyramids of Meroë, the Nile and Red Sea diving: planning basics for Sudan.",
-},
-{
   href: '/guides/rwanda/volcanoes',
   title: "Volcanoes National Park, Rwanda",
   blurb: "Gorilla trekking in Rwanda: permits, how to get there and what to expect.",
@@ -289,6 +284,36 @@ const GUIDES = [
   blurb: "Royal drummers of Gishora and the Nile pyramid at Rutovu.",
   img: 'https://images.unsplash.com/photo-1672575659057-a2061f9a576b?q=80&w=800&auto=format&fit=crop',
 },
+{
+  href: '/guides/sudan',
+  title: "Sudan Travel Guide",
+  blurb: "Nubian pyramids, the Nile and the Red Sea in a country with more pyramids than Egypt.",
+  img: 'https://images.unsplash.com/photo-1685677821127-169deb7fb349?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/sudan/meroe-pyramids',
+  title: "Meroë Pyramids Guide",
+  blurb: "More than 200 Kushite pyramids in the desert, with few other visitors.",
+  img: 'https://images.unsplash.com/photo-1572797014531-848668d68478?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/sudan/jebel-barkal-karima',
+  title: "Jebel Barkal & Karima",
+  blurb: "A sacred mountain, royal pyramids and temples beside the Nile.",
+  img: 'https://images.unsplash.com/photo-1764685761992-a6bfb9f241ef?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/sudan/khartoum-nile-confluence',
+  title: "Khartoum & the Nile",
+  blurb: "Where the Blue and White Nile meet, plus museums and markets.",
+  img: 'https://images.unsplash.com/photo-1620487792776-a257eb0c5f2c?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/sudan/red-sea-diving-port-sudan',
+  title: "Red Sea & Port Sudan",
+  blurb: "Sanganeb Atoll, coral reefs and the old port of Suakin.",
+  img: 'https://images.unsplash.com/photo-1581011277401-9f2953225051?q=80&w=800&auto=format&fit=crop',
+},
 ]
 
 export default function GuidesIndex() {
@@ -314,11 +339,7 @@ export default function GuidesIndex() {
             href={g.href}
             style={{ display: 'block', borderRadius: 16, overflow: 'hidden', border: '1px solid #e2e8f0', textDecoration: 'none', color: 'inherit' }}
           >
-            {g.img ? (
-              <img src={g.img} alt={g.title} style={{ width: '100%', height: 170, objectFit: 'cover', display: 'block' }} />
-            ) : (
-              <div style={{ width: '100%', height: 170, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 56, background: 'linear-gradient(135deg, #fde68a, #f59e0b)' }}>🔺</div>
-            )}
+            <img src={g.img} alt={g.title} style={{ width: '100%', height: 170, objectFit: 'cover', display: 'block' }} />
             <div style={{ padding: 18 }}>
               <h3 style={{ fontSize: 18, fontWeight: 800, color: '#1e3a8a' }}>{g.title}</h3>
               <p style={{ marginTop: 8, fontSize: 14, color: '#64748b', lineHeight: 1.6 }}>{g.blurb}</p>
