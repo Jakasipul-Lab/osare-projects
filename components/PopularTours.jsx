@@ -92,11 +92,11 @@ export default function PopularTours() {
       <p className="mt-1 text-slate-600">Real routes and real prices in USD, from our partners.</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {TOURS.map((t) => (
-          <Link
+          <div
             key={t.href}
-            href={t.href}
             className="group overflow-hidden rounded-2xl bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl"
           >
+            <Link href={t.href} className="block">
             <div className="relative h-48 overflow-hidden bg-slate-100">
               <TourImage src={t.image} alt={t.route} />
               {VERIFIED_VENDORS.has(t.vendor) ? (
@@ -117,7 +117,16 @@ export default function PopularTours() {
                 <span className="text-sm font-semibold text-emerald-700">View details →</span>
               </div>
             </div>
-          </Link>
+            </Link>
+            <div className="px-4 pb-4">
+              <Link
+                href={`${t.href}#enquire`}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#25d366] py-3 text-sm font-bold text-white hover:bg-[#1ebe5b]"
+              >
+                <span aria-hidden="true">💬</span> Enquire on WhatsApp
+              </Link>
+            </div>
+          </div>
         ))}
       </div>
     </section>
