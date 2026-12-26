@@ -160,11 +160,11 @@ export default function KenyaGuidePage() {
 
       {/* KENYA AT A GLANCE */}
       <section className="mx-auto max-w-7xl px-6 pb-14">
-        <p className="text-sm font-bold uppercase tracking-wider text-green-700">
+        <p className="text-base font-bold uppercase tracking-wider text-green-700">
           Kenya at a glance
         </p>
 
-        <h2 className="mt-2 text-3xl font-bold text-green-950">
+        <h2 className="mt-2 text-4xl font-extrabold text-green-950 sm:text-5xl">
           Quick answers before you plan
         </h2>
 
@@ -564,11 +564,11 @@ export default function KenyaGuidePage() {
 
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-6 pb-16">
-        <p className="text-sm font-bold uppercase tracking-wider text-green-700">
+        <p className="text-base font-bold uppercase tracking-wider text-green-700">
           Kenya travel questions
         </p>
 
-        <h2 className="mt-2 text-3xl font-bold text-green-950">
+        <h2 className="mt-2 text-4xl font-extrabold text-green-950 sm:text-5xl">
           Frequently asked questions
         </h2>
 
@@ -825,7 +825,7 @@ function AnswerCard({ icon, title, text, href, link }) {
     <div className="rounded-2xl border border-green-100 bg-green-50/60 p-6">
       <div className="text-3xl">{icon}</div>
 
-      <h3 className="mt-3 text-lg font-bold text-green-950">
+      <h3 className="mt-3 text-2xl font-bold text-green-950">
         {title}
       </h3>
 
@@ -846,7 +846,7 @@ function AnswerCard({ icon, title, text, href, link }) {
 function FaqItem({ q, a }) {
   return (
     <details className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-      <summary className="cursor-pointer list-none font-bold text-green-950">
+      <summary className="cursor-pointer list-none text-lg font-bold text-green-950">
         {q}
       </summary>
       <p className="mt-3 leading-7 text-gray-700">
