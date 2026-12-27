@@ -111,6 +111,12 @@ const GUIDES = [
   img: 'https://images.unsplash.com/photo-1518521901256-c90d4db6f85c?q=80&w=800&auto=format&fit=crop',
 },
 {
+  href: '/guides/ethiopia',
+  title: "Ethiopia Travel Guide",
+  blurb: "Lalibela, the Simien Mountains, the Danakil Depression, Aksum, Lake Tana and practical travel information for Ethiopia.",
+  img: 'https://images.unsplash.com/photo-1580320209809-a0c51e645872?q=80&w=800&auto=format&fit=crop',
+},
+{
   href: '/guides/botswana/chobe-national-park',
   title: "Chobe National Park Guide",
   blurb: "Elephant herds and river safaris on the Chobe River.",
