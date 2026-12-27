@@ -171,6 +171,36 @@ const GUIDES = [
   img: 'https://images.unsplash.com/photo-1595761033910-f8993636082d?q=80&w=800&auto=format&fit=crop',
 },
 {
+  href: '/guides/mozambique/bazaruto-archipelago',
+  title: "Bazaruto Archipelago Guide",
+  blurb: "Five islands, coral reefs and dhow cruises off Vilankulo.",
+  img: 'https://images.unsplash.com/photo-1551523577-51f7c17957cc?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/mozambique/gorongosa-national-park',
+  title: "Gorongosa National Park Guide",
+  blurb: "One of Africa’s great wildlife recovery stories.",
+  img: 'https://images.unsplash.com/photo-1488158302608-a31885ac02ff?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/mozambique/ilha-de-mocambique',
+  title: "Ilha de Moçambique Guide",
+  blurb: "A UNESCO island of forts, churches and old streets.",
+  img: 'https://images.unsplash.com/photo-1757421392145-11edc7759684?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/mozambique/tofo-inhambane',
+  title: "Tofo & Inhambane Guide",
+  blurb: "Whale sharks, manta rays and long beaches.",
+  img: 'https://images.unsplash.com/photo-1639309527384-02fec9eff92a?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/mozambique/quirimbas-archipelago',
+  title: "Quirimbas Archipelago Guide",
+  blurb: "Remote northern islands and the old town of Ibo.",
+  img: 'https://images.unsplash.com/photo-1706788477561-aebc58c132a4?q=80&w=800&auto=format&fit=crop',
+},
+{
   href: '/guides/burundi',
   title: "Burundi Travel Guide",
   blurb: "Wildlife, Lake Tanganyika, and culture — practical travel information for Burundi.",
