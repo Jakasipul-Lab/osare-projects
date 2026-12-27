@@ -1,834 +1,775 @@
 import Link from 'next/link'
-import { buildMetadata } from '@/lib/seo'
 import GuideTripCta from '../GuideTripCta'
+import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: 'Mozambique Travel Guide: Beaches, Islands & Safari | OSARE',
-  description:
-    'Planning travel to Mozambique? Beaches, islands, wildlife parks, entry requirements, transport and costs in one practical guide.',
+  title: "Mozambique Travel Guide: Bazaruto, Gorongosa, Tofo & Ilha de Mo\u00e7ambique | OSARE",
+  description: "Plan a trip to Mozambique: Bazaruto Archipelago, Gorongosa National Park, whale sharks at Tofo, Ilha de Mo\u00e7ambique and the Quirimbas, with best time, entry and itineraries.",
   path: '/guides/mozambique',
 })
 
-export default function MozambiqueGuidePage() {
+const d = {
+  "name": "Mozambique",
+  "shortName": "Mozambique",
+  "intro": "Mozambique has one of Africa’s longest coastlines, with warm Indian Ocean waters, island archipelagos, coral reefs and whale sharks. Inland, Gorongosa National Park is one of Africa’s great wildlife recovery stories, and the old Swahili and Portuguese towns on the northern coast are full of history.",
+  "heroImage": "https://images.unsplash.com/photo-1544298903-35eee5a95b4d?q=80&w=1600&auto=format&fit=crop",
+  "heroAlt": "A beach beside coconut palm trees in Mozambique",
+  "facts": [
+    {
+      "icon": "📍",
+      "title": "Location",
+      "value": "South-eastern Africa, on the Indian Ocean"
+    },
+    {
+      "icon": "🏙️",
+      "title": "Capital",
+      "value": "Maputo"
+    },
+    {
+      "icon": "🏝️",
+      "title": "Islands",
+      "value": "Bazaruto, Quirimbas and Ilha de Moçambique"
+    },
+    {
+      "icon": "🦈",
+      "title": "Marine life",
+      "value": "Whale sharks, manta rays, dugongs and humpback whales"
+    },
+    {
+      "icon": "🦁",
+      "title": "Wildlife",
+      "value": "Gorongosa National Park, restored since 2004"
+    },
+    {
+      "icon": "🏛️",
+      "title": "UNESCO",
+      "value": "Island of Mozambique, a World Heritage site since 1991"
+    },
+    {
+      "icon": "🛂",
+      "title": "Entry",
+      "value": "Online e-visa or eTA for many nationalities"
+    },
+    {
+      "icon": "☀️",
+      "title": "Best months",
+      "value": "May to October"
+    }
+  ],
+  "why": [
+    "Mozambique is a beach and ocean destination with real variety. The Bazaruto Archipelago has white dunes and turquoise water, Tofo has year-round whale sharks and manta rays, and the Quirimbas Islands in the north are remote and quiet.",
+    "It also has wildlife and history. Gorongosa National Park in the centre has recovered strongly with a long-term restoration project, and Ilha de Moçambique is a small UNESCO island with a Portuguese fort and centuries of Indian Ocean trade.",
+    "Many travellers combine a short safari in South Africa or Gorongosa with a beach stay in Bazaruto or Tofo."
+  ],
+  "activitiesIntro": "Most trips combine beach, ocean and one wildlife or culture stop.",
+  "activities": [
+    {
+      "icon": "🤿",
+      "title": "Diving and snorkelling",
+      "text": "Explore coral reefs at Bazaruto and the Quirimbas.",
+      "color": "blue"
+    },
+    {
+      "icon": "🦈",
+      "title": "Swim with whale sharks",
+      "text": "Join a marine safari from Tofo.",
+      "color": "blue"
+    },
+    {
+      "icon": "⛵",
+      "title": "Dhow cruise",
+      "text": "Sail between islands on a traditional dhow.",
+      "color": "amber"
+    },
+    {
+      "icon": "🦁",
+      "title": "Gorongosa safari",
+      "text": "Look for lions, elephants and waterbucks on the floodplains.",
+      "color": "green"
+    },
+    {
+      "icon": "🏛️",
+      "title": "Old island town",
+      "text": "Walk the streets and fort of Ilha de Moçambique.",
+      "color": "amber"
+    },
+    {
+      "icon": "🏖️",
+      "title": "Beach time",
+      "text": "Relax on quiet beaches along the coast.",
+      "color": "green"
+    }
+  ],
+  "photos": [
+    {
+      "src": "https://images.unsplash.com/photo-1544298903-35eee5a95b4d?q=80&w=800&auto=format&fit=crop",
+      "alt": "A beach beside a coconut palm in Mozambique",
+      "caption": "A Mozambique beach"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1551523577-51f7c17957cc?q=80&w=800&auto=format&fit=crop",
+      "alt": "A boat sailing on calm water",
+      "caption": "Boats on calm water, Mozambique"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1639309527384-02fec9eff92a?q=80&w=800&auto=format&fit=crop",
+      "alt": "An aerial view of a small town on a beach",
+      "caption": "A coastal town in Mozambique"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1517584623449-78bf7667d0f6?q=80&w=800&auto=format&fit=crop",
+      "alt": "Dolphins in calm water",
+      "caption": "Dolphins in Mozambique’s waters"
+    }
+  ],
+  "highlightsTitle": "Top Places",
+  "highlightsIntro": "The destinations most visitors include.",
+  "highlights": [
+    {
+      "icon": "🏝️",
+      "title": "Bazaruto Archipelago",
+      "text": "Islands, reefs and dugongs."
+    },
+    {
+      "icon": "🦁",
+      "title": "Gorongosa",
+      "text": "Wildlife restored."
+    },
+    {
+      "icon": "🏛️",
+      "title": "Ilha de Moçambique",
+      "text": "UNESCO island."
+    },
+    {
+      "icon": "🦈",
+      "title": "Tofo and Inhambane",
+      "text": "Whale sharks and mantas."
+    },
+    {
+      "icon": "🌴",
+      "title": "Quirimbas",
+      "text": "Remote islands in the north."
+    },
+    {
+      "icon": "🏙️",
+      "title": "Maputo",
+      "text": "The capital and gateway."
+    }
+  ],
+  "seasonsIntro": "The dry months from May to October are best for most trips.",
+  "seasons": [
+    {
+      "months": "May to October",
+      "title": "Dry season",
+      "text": "The best time overall: sunny, dry and cooler, with good wildlife viewing and diving."
+    },
+    {
+      "months": "November to April",
+      "title": "Hot and wet",
+      "text": "Hot, humid and rainy, with fewer visitors and lower prices. Some roads and camps are hard to reach."
+    },
+    {
+      "months": "June to September",
+      "title": "Humpback whales",
+      "text": "Humpback whales pass along the coast, and diving conditions are very good."
+    },
+    {
+      "months": "October to March",
+      "title": "Whale sharks",
+      "text": "Peak season for whale sharks around Tofo."
+    }
+  ],
+  "gettingIntro": "Most visitors fly into Maputo, or reach the south by road from South Africa.",
+  "getting": [
+    {
+      "icon": "✈️",
+      "title": "By air",
+      "text": "Maputo is the main gateway. Flights also serve Vilankulo, Inhambane, Beira, Pemba and Nampula."
+    },
+    {
+      "icon": "🛂",
+      "title": "Entry",
+      "text": "Many nationalities need an e-visa or an electronic travel authorisation (eTA). Apply only on the official portal at evisa.gov.mz and check what applies to your passport."
+    },
+    {
+      "icon": "🚗",
+      "title": "By road",
+      "text": "Roads link the south with South Africa, but distances are long. Many visitors fly between regions."
+    },
+    {
+      "icon": "⛵",
+      "title": "Islands",
+      "text": "Boats and dhows reach the islands."
+    }
+  ],
+  "itineraries": [
+    {
+      "title": "Beach Escape",
+      "sub": "5 days",
+      "days": [
+        "Fly to Vilankulo.",
+        "Boat to Bazaruto.",
+        "Snorkelling and diving.",
+        "Dhow cruise.",
+        "Return and depart."
+      ]
+    },
+    {
+      "title": "Coast and Marine Life",
+      "sub": "7 days",
+      "days": [
+        "Fly to Inhambane.",
+        "Tofo beach.",
+        "Whale shark or manta dive.",
+        "Inhambane town.",
+        "Beach day.",
+        "Transfer.",
+        "Depart."
+      ]
+    },
+    {
+      "title": "Mozambique Highlights",
+      "sub": "10 days",
+      "days": [
+        "Arrive in Maputo.",
+        "Fly to Beira and drive to Gorongosa.",
+        "Gorongosa game drives.",
+        "Gorongosa walk.",
+        "Fly to Vilankulo.",
+        "Bazaruto.",
+        "Bazaruto.",
+        "Fly to Inhambane.",
+        "Tofo.",
+        "Depart."
+      ]
+    }
+  ],
+  "stayIntro": "Mozambique has everything from beach lodges to island camps.",
+  "stay": [
+    {
+      "icon": "🏝️",
+      "title": "Island lodges",
+      "text": "Lodges on the Bazaruto islands."
+    },
+    {
+      "icon": "🏨",
+      "title": "Beach hotels",
+      "text": "Hotels in Tofo and Vilankulo."
+    },
+    {
+      "icon": "⛺",
+      "title": "Safari camps",
+      "text": "Tented camps in Gorongosa."
+    }
+  ],
+  "prep": [
+    "Apply for your e-visa or eTA early.",
+    "Bring sunscreen and reef-safe products.",
+    "Ask your doctor about malaria prevention.",
+    "Carry some cash in meticais.",
+    "Pack light for small aircraft and boats.",
+    "Book islands early for July to October."
+  ],
+  "faqs": [
+    {
+      "q": "When is the best time to visit Mozambique?",
+      "a": "May to October for dry, sunny weather. Whale sharks peak from October to March and humpbacks pass from June to September."
+    },
+    {
+      "q": "Do I need a visa?",
+      "a": "Many nationalities need an e-visa or an electronic travel authorisation (eTA). Apply only on the official portal at evisa.gov.mz and check what applies to your passport."
+    },
+    {
+      "q": "What is Mozambique best known for?",
+      "a": "Beaches, diving, whale sharks, island archipelagos and Gorongosa National Park."
+    },
+    {
+      "q": "How many days do I need?",
+      "a": "A week covers one beach area. Ten days or more can add Gorongosa or the north."
+    },
+    {
+      "q": "What currency is used?",
+      "a": "The metical. Carry some cash for small purchases, especially outside the cities."
+    },
+    {
+      "q": "Should I check current conditions before booking?",
+      "a": "It is sensible to check with your operator for the latest on travel routes, roads and flights before you go."
+    }
+  ],
+  "related": [
+    {
+      "href": "/guides/mozambique/bazaruto-archipelago",
+      "label": "Bazaruto Archipelago",
+      "text": "Five islands, reefs and dugongs."
+    },
+    {
+      "href": "/guides/mozambique/gorongosa-national-park",
+      "label": "Gorongosa National Park",
+      "text": "One of Africa’s great wildlife recovery stories."
+    },
+    {
+      "href": "/guides/mozambique/ilha-de-mocambique",
+      "label": "Ilha de Moçambique",
+      "text": "A UNESCO island of forts and old streets."
+    },
+    {
+      "href": "/guides/mozambique/tofo-inhambane",
+      "label": "Tofo and Inhambane",
+      "text": "Whale sharks, mantas and beaches."
+    }
+  ],
+  "links": []
+}
+
+export default function Page() {
   return (
     <main className="min-h-screen bg-stone-50">
-      {/* HERO */}
-      <header className="bg-gradient-to-br from-green-800 via-emerald-700 to-teal-700 px-6 py-16 text-white">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-amber-200">
-            Southern & East African Travel Guide
-          </p>
-
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-            Mozambique Travel Guide
-          </h1>
-
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-green-50">
-            Explore Mozambique&apos;s Indian Ocean coastline, tropical islands,
-            marine life, national parks, historic towns, culture and wildlife.
-            This guide brings together practical information for planning a
-            journey through Mozambique.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-4 text-4xl">
-            <span>🐘</span>
-            <span>🦁</span>
-            <span>🐊</span>
-            <span>🐢</span>
-            <span>🐬</span>
-            <span>🐋</span>
-            <span>🦈</span>
-            <span>🌴</span>
-            <span>🏝️</span>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
+        {d.heroImage && (
+          <div className="absolute inset-0">
+            <img
+              src={d.heroImage}
+              alt={d.heroAlt}
+              className="h-full w-full object-cover opacity-40"
+            />
           </div>
+        )}
 
-          <div className="mt-8 max-w-3xl rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-            <p className="text-sm leading-6 text-green-50">
-              <strong className="text-white">Information status:</strong>{' '}
-              Mozambique travel conditions, entry requirements and regional
-              safety information can change. Travelers should verify
-              time-sensitive information with official authorities before
-              departure.
+        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
+          <div className="max-w-4xl">
+            <Link
+              href="/guides"
+              className="text-sm font-semibold text-amber-300 hover:underline"
+            >
+              ← Travel Guides
+            </Link>
+
+            <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+              Mozambique Travel Guide
             </p>
+
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+              {d.name}
+            </h1>
+
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50 sm:text-xl">
+              {d.intro}
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#plan"
+                className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
+              >
+                Plan this trip
+              </a>
+              <a
+                href="#faq"
+                className="rounded-xl border border-white/30 px-6 py-3 font-semibold hover:bg-white/10"
+              >
+                Common questions
+              </a>
+            </div>
           </div>
         </div>
-      </header>
+      </section>
 
       <div className="mx-auto max-w-6xl px-6 py-12">
-        {/* QUICK FACTS */}
+        {/* Information status */}
+        <div className="mb-12 rounded-2xl border border-green-200 bg-green-50 p-6">
+          <p className="text-sm leading-6 text-green-900">
+            <strong>Information status:</strong> Fees, flight schedules, camp
+            openings and access conditions change. Use this page for planning,
+            and confirm current details with your operator and the park
+            authority before you travel.
+          </p>
+        </div>
+
+        {d.notice && (
+          <div className="mb-12 rounded-2xl border border-amber-300 bg-amber-50 p-6">
+            <h2 className="text-lg font-bold text-amber-900">
+              Check current conditions before you plan
+            </h2>
+            <p className="mt-2 leading-7 text-amber-900">{d.notice}</p>
+          </div>
+        )}
+
+        {/* At a glance */}
         <section className="mb-14">
-          <SectionHeading
-            eyebrow="Quick Facts"
-            title="Mozambique at a Glance"
-            description="A quick introduction to the country before planning your journey."
-          />
+          <SectionHeading icon="📌" title={`${d.name} at a Glance`} />
 
-          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <FactCard
-              icon="🏙️"
-              title="Capital"
-              value="Maputo"
-              color="bg-emerald-50 border-emerald-200"
-            />
-
-            <FactCard
-              icon="🌍"
-              title="Region"
-              value="Southeastern Africa"
-              color="bg-sky-50 border-sky-200"
-            />
-
-            <FactCard
-              icon="💰"
-              title="Currency"
-              value="Mozambican Metical (MZN)"
-              color="bg-amber-50 border-amber-200"
-            />
-
-            <FactCard
-              icon="🗣️"
-              title="Official Language"
-              value="Portuguese"
-              color="bg-purple-50 border-purple-200"
-            />
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.facts.map((f) => (
+              <FactCard key={f.title} icon={f.icon} title={f.title} value={f.value} />
+            ))}
           </div>
         </section>
 
-        {/* WHY VISIT */}
+        {/* Why visit */}
         <section className="mb-14">
-          <SectionHeading
-            eyebrow="Discover Mozambique"
-            title="Why Visit Mozambique?"
-            description="Mozambique combines long Indian Ocean beaches, islands, marine wildlife, culture and inland safari experiences."
-          />
+          <SectionHeading icon="🌍" title={`Why Visit ${d.shortName}`} />
 
-          <div className="mt-7 grid gap-6 md:grid-cols-3">
-            <FeatureCard
-              icon="🏝️"
-              title="Beaches & Islands"
-              text="Discover long beaches, coral reefs, tropical islands and coastal landscapes along the Indian Ocean."
-              color="from-cyan-500 to-blue-600"
-            />
-
-            <FeatureCard
-              icon="🐬"
-              title="Marine Wildlife"
-              text="Mozambique's waters support dolphins, turtles, whales, rays, sharks and other marine species."
-              color="from-teal-500 to-emerald-600"
-            />
-
-            <FeatureCard
-              icon="🦁"
-              title="Safari & Wildlife"
-              text="National parks and protected areas provide opportunities to experience elephants, lions, hippos, buffalo and many other species."
-              color="from-amber-500 to-orange-600"
-            />
+          <div className="mt-6 space-y-5 text-lg leading-8 text-gray-700">
+            {d.why.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
           </div>
         </section>
 
-        {/* PLANNING GUIDE */}
+        {/* What to do */}
         <section className="mb-14">
           <SectionHeading
-            eyebrow="Plan Your Trip"
-            title="Mozambique Travel Information"
-            description="Use these sections to prepare for different parts of your journey."
+            icon="🧭"
+            title="What to Do"
+            description={d.activitiesIntro}
           />
 
-          <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <GuideCard
-              icon="🛂"
-              title="Entry & Visa"
-              text="Travel documents, entry requirements, electronic travel authorization and border procedures."
-              color="bg-blue-50 border-blue-200"
-            />
-
-            <GuideCard
-              icon="☀️"
-              title="When to Visit"
-              text="Seasonal conditions, coastal travel, wildlife experiences and weather considerations."
-              color="bg-amber-50 border-amber-200"
-            />
-
-            <GuideCard
-              icon="🌦️"
-              title="Weather & Climate"
-              text="Understand Mozambique's coastal, tropical and seasonal weather patterns."
-              color="bg-sky-50 border-sky-200"
-            />
-
-            <GuideCard
-              icon="🦁"
-              title="National Parks & Wildlife"
-              text="Explore protected areas, wildlife regions and safari opportunities."
-              color="bg-green-50 border-green-200"
-            />
-
-            <GuideCard
-              icon="📍"
-              title="Major Destinations"
-              text="Maputo, Vilanculos, Tofo, Pemba, Ilha de Moçambique and other destinations."
-              color="bg-purple-50 border-purple-200"
-            />
-
-            <GuideCard
-              icon="🚙"
-              title="Safari Information"
-              text="Learn about inland wildlife destinations and safari planning."
-              color="bg-orange-50 border-orange-200"
-            />
-
-            <GuideCard
-              icon="🏨"
-              title="Accommodation"
-              text="Hotels, lodges, guesthouses, island resorts, safari camps and coastal accommodation."
-              color="bg-pink-50 border-pink-200"
-            />
-
-            <GuideCard
-              icon="🚌"
-              title="Transport & Getting Around"
-              text="Domestic flights, roads, buses, boats and other ways to travel around Mozambique."
-              color="bg-indigo-50 border-indigo-200"
-            />
-
-            <GuideCard
-              icon="🚐"
-              title="Local & Intercity Transport"
-              text="Practical information about local transport and connections between destinations."
-              color="bg-teal-50 border-teal-200"
-            />
-
-            <GuideCard
-              icon="💳"
-              title="Money & Costs"
-              text="Currency, payments, budgeting and practical travel-cost considerations."
-              color="bg-yellow-50 border-yellow-200"
-            />
-
-            <GuideCard
-              icon="🩺"
-              title="Health & Safety"
-              text="General health, safety, emergency and travel-preparation information."
-              color="bg-red-50 border-red-200"
-            />
-
-            <GuideCard
-              icon="🤝"
-              title="Culture & Etiquette"
-              text="Learn about language, traditions, food, communities and respectful travel."
-              color="bg-violet-50 border-violet-200"
-            />
-
-            <GuideCard
-              icon="👨‍👩‍👧‍👦"
-              title="Travel With Children"
-              text="Planning considerations for families travelling around Mozambique."
-              color="bg-lime-50 border-lime-200"
-            />
-
-            <GuideCard
-              icon="📱"
-              title="Connectivity & Internet"
-              text="Mobile connectivity, SIM cards, internet access and communication."
-              color="bg-cyan-50 border-cyan-200"
-            />
-
-            <GuideCard
-              icon="🌱"
-              title="Responsible Tourism"
-              text="Ways travelers can support conservation, local communities and responsible tourism."
-              color="bg-green-50 border-green-200"
-            />
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {d.activities.map((a) => (
+              <InfoCard
+                key={a.title}
+                icon={a.icon}
+                title={a.title}
+                text={a.text}
+                color={a.color}
+              />
+            ))}
           </div>
         </section>
 
-        {/* MARINE LIFE */}
-        <section className="mb-14 rounded-3xl bg-gradient-to-br from-cyan-700 to-blue-800 p-8 text-white shadow-lg sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-widest text-cyan-200">
-            Indian Ocean
+        {/* Photos */}
+        {d.photos.length > 0 && (
+          <section className="mb-14">
+            <SectionHeading icon="📸" title={`${d.shortName} in Pictures`} />
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {d.photos.map((p) => (
+                <PhotoCard key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Highlights */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🦁"
+            title={d.highlightsTitle}
+            description={d.highlightsIntro}
+          />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {d.highlights.map((h) => (
+              <div
+                key={h.title}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <div className="text-2xl">{h.icon}</div>
+                <h3 className="mt-3 font-bold text-gray-900">{h.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{h.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Seasons */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗓️"
+            title="Best Time to Visit"
+            description={d.seasonsIntro}
+          />
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {d.seasons.map((s) => (
+              <div
+                key={s.months}
+                className="rounded-2xl border border-amber-200 bg-amber-50 p-5"
+              >
+                <p className="text-sm font-bold uppercase tracking-wide text-amber-800">
+                  {s.months}
+                </p>
+                <h3 className="mt-1 text-lg font-bold text-gray-900">{s.title}</h3>
+                <p className="mt-2 leading-7 text-gray-700">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Getting there */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🚙"
+            title="How to Get There"
+            description={d.gettingIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {d.getting.map((g) => (
+              <InfoCard
+                key={g.title}
+                icon={g.icon}
+                title={g.title}
+                text={g.text}
+                color="blue"
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Itineraries */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗺️"
+            title="Sample Itineraries"
+            description="Ideas to adapt with your operator. Flight days and weather can change the order."
+          />
+
+          <div className="mt-6 grid gap-5 lg:grid-cols-3">
+            {d.itineraries.map((it) => (
+              <div
+                key={it.title}
+                className="rounded-2xl border border-green-200 bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-xl font-bold text-gray-900">{it.title}</h3>
+                <p className="mt-1 text-sm text-gray-500">{it.sub}</p>
+                <ol className="mt-4 space-y-3">
+                  {it.days.map((day, i) => (
+                    <li key={day} className="flex gap-3 text-sm leading-6 text-gray-700">
+                      <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-green-700 text-xs font-bold text-white">
+                        {i + 1}
+                      </span>
+                      <span>{day}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Where to stay */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🏕️"
+            title="Where to Stay"
+            description={d.stayIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {d.stay.map((s) => (
+              <InfoCard
+                key={s.title}
+                icon={s.icon}
+                title={s.title}
+                text={s.text}
+                color="green"
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Health and packing */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🎒"
+            title="Health, Safety and Packing"
+            description="Simple preparation that makes the trip easier."
+          />
+
+          <div className="mt-6 rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
+            <ul className="space-y-3">
+              {d.prep.map((t) => (
+                <li key={t} className="flex gap-3 leading-7 text-gray-700">
+                  <span className="text-green-700">✔</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mb-14">
+          <SectionHeading icon="❓" title="Common Questions" />
+
+          <div className="mt-6 space-y-3">
+            {d.faqs.map((f) => (
+              <details
+                key={f.q}
+                className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <summary className="cursor-pointer list-none font-semibold text-gray-900">
+                  {f.q}
+                </summary>
+                <p className="mt-3 leading-7 text-gray-700">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* Plan CTA */}
+        <section
+          id="plan"
+          className="mb-14 rounded-3xl bg-green-950 p-8 text-white sm:p-10"
+        >
+          <p className="text-sm font-bold uppercase tracking-widest text-amber-300">
+            Plan your trip
           </p>
 
           <h2 className="mt-2 text-3xl font-bold">
-            Marine & Coastal Wildlife
+            Ready to plan {d.shortName}?
           </h2>
 
-          <p className="mt-4 max-w-3xl leading-7 text-cyan-50">
-            Mozambique&apos;s coastline and islands are known for coral reefs,
-            beaches and marine ecosystems. Depending on the destination and
-            season, travelers may encounter dolphins, sea turtles, whales,
-            rays, sharks and other marine life.
+          <p className="mt-4 max-w-3xl leading-7 text-green-100">
+            Compare tourism businesses on OSARE and send an enquiry on
+            WhatsApp. Tell them your dates and how many days you have, and ask
+            for current park fees and transfer prices.
           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <AnimalCard emoji="🐬" title="Dolphins" />
-            <AnimalCard emoji="🐢" title="Sea Turtles" />
-            <AnimalCard emoji="🐋" title="Whales" />
-            <AnimalCard emoji="🦈" title="Sharks & Rays" />
-          </div>
-        </section>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/safari"
+              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
+            >
+              Find Travel Providers
+            </Link>
 
-        {/* NATIONAL PARKS */}
-        <section className="mb-14">
-          <SectionHeading
-            eyebrow="Wildlife"
-            title="National Parks & Protected Areas"
-            description="Mozambique offers both coastal and inland protected areas with different landscapes and wildlife experiences."
-          />
-
-          <div className="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <DestinationCard
-              icon="🦁"
-              title="Gorongosa National Park"
-              text="A major wildlife destination in central Mozambique with diverse ecosystems and an ongoing conservation and restoration story."
-            />
-
-            <DestinationCard
-              icon="🐘"
-              title="Limpopo National Park"
-              text="Part of the Great Limpopo Transfrontier Conservation Area and connected to a wider regional conservation landscape."
-            />
-
-            <DestinationCard
-              icon="🏝️"
-              title="Bazaruto Archipelago"
-              text="A protected marine environment known for islands, coral reefs and rich marine biodiversity."
-            />
-
-            <DestinationCard
-              icon="🌳"
-              title="Niassa Reserve"
-              text="A large protected wilderness area in northern Mozambique with important woodland and wildlife habitats."
-            />
-
-            <DestinationCard
-              icon="🐊"
-              title="Zinave National Park"
-              text="A protected area associated with the Great Limpopo conservation landscape."
-            />
-
-            <DestinationCard
-              icon="🌿"
-              title="Other Protected Areas"
-              text="Mozambique has additional parks, reserves and conservation areas across different provinces."
-            />
-          </div>
-        </section>
-
-        {/* DESTINATIONS */}
-        <section className="mb-14">
-          <SectionHeading
-            eyebrow="Explore"
-            title="Major Mozambique Destinations"
-            description="Different parts of Mozambique offer very different travel experiences."
-          />
-
-          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <DestinationCard
-              icon="🏙️"
-              title="Maputo"
-              text="The national capital, with architecture, markets, restaurants, cultural attractions and access to southern coastal destinations."
-            />
-
-            <DestinationCard
-              icon="🏝️"
-              title="Vilanculos"
-              text="A major gateway to the Bazaruto Archipelago and a popular base for coastal and marine activities."
-            />
-
-            <DestinationCard
-              icon="🤿"
-              title="Tofo"
-              text="A coastal destination associated with beaches, diving, marine life and relaxed Indian Ocean travel."
-            />
-
-            <DestinationCard
-              icon="🌊"
-              title="Pemba"
-              text="A northern coastal city and gateway to destinations around northern Mozambique."
-            />
-
-            <DestinationCard
-              icon="🏛️"
-              title="Ilha de Moçambique"
-              text="A historic island with Portuguese-era architecture, cultural heritage and Indian Ocean scenery."
-            />
-
-            <DestinationCard
-              icon="🌴"
-              title="Bazaruto Archipelago"
-              text="An island destination known for beaches, marine wildlife, diving, snorkeling and water-based experiences."
-            />
-
-            <DestinationCard
-              icon="🐘"
-              title="Gorongosa"
-              text="A gateway for exploring Gorongosa National Park and its wildlife and conservation landscapes."
-            />
-
-            <DestinationCard
-              icon="🌅"
-              title="Inhambane"
-              text="A historic coastal region with access to beaches, marine activities and nearby destinations."
-            />
-
-            <DestinationCard
-              icon="🏖️"
-              title="Ponta do Ouro"
-              text="A southern coastal destination known for beaches and marine activities."
-            />
-          </div>
-        </section>
-
-        {/* BAZARUTO */}
-        <section className="mb-14 rounded-3xl border border-blue-200 bg-blue-50 p-8 sm:p-10">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-4xl">🏝️</span>
-            <span className="text-4xl">🐢</span>
-            <span className="text-4xl">🐬</span>
-            <span className="text-4xl">🤿</span>
-          </div>
-
-          <h2 className="mt-5 text-3xl font-bold text-blue-950">
-            Bazaruto Archipelago
-          </h2>
-
-          <p className="mt-4 max-w-4xl leading-7 text-blue-900">
-            The Bazaruto Archipelago is one of Mozambique&apos;s best-known
-            island destinations. Its marine environment supports a variety of
-            wildlife and provides opportunities for activities such as
-            snorkeling, diving, boating and beach exploration.
-          </p>
-
-          <p className="mt-4 max-w-4xl text-sm leading-6 text-blue-800">
-            Marine conditions, wildlife encounters and available activities
-            vary by season and location. Travelers should use licensed local
-            operators and follow conservation rules.
-          </p>
-        </section>
-
-        {/* GORONGOSA */}
-        <section className="mb-14 rounded-3xl border border-green-200 bg-green-50 p-8 sm:p-10">
-          <div className="text-5xl">🦁 🐘 🦓</div>
-
-          <h2 className="mt-5 text-3xl font-bold text-green-950">
-            Gorongosa National Park
-          </h2>
-
-          <p className="mt-4 max-w-4xl leading-7 text-green-900">
-            Gorongosa is one of Mozambique&apos;s major wildlife destinations.
-            The park contains a variety of habitats and has been the focus of
-            long-term wildlife conservation and restoration efforts.
-          </p>
-
-          <p className="mt-4 max-w-4xl text-sm leading-6 text-green-800">
-            Wildlife viewing is naturally unpredictable. Visitors should
-            follow park rules, guides and conservation instructions at all
-            times.
-          </p>
-        </section>
-
-        {/* CULTURE */}
-        <section className="mb-14">
-          <SectionHeading
-            eyebrow="People & Heritage"
-            title="Culture & Etiquette"
-            description="Mozambique has a diverse cultural heritage shaped by African, Portuguese, Indian Ocean and other historical influences."
-          />
-
-          <div className="mt-7 grid gap-5 md:grid-cols-2">
-            <GuideCard
-              icon="🗣️"
-              title="Language"
-              text="Portuguese is the official language, while many local languages are spoken across the country."
-              color="bg-purple-50 border-purple-200"
-            />
-
-            <GuideCard
-              icon="🍤"
-              title="Food"
-              text="Seafood, prawns, fish, coconut, spices and locally produced foods are important parts of Mozambican cuisine."
-              color="bg-orange-50 border-orange-200"
-            />
-
-            <GuideCard
-              icon="🎶"
-              title="Music & Arts"
-              text="Music, dance, crafts and artistic traditions form an important part of cultural life."
-              color="bg-pink-50 border-pink-200"
-            />
-
-            <GuideCard
-              icon="🤝"
-              title="Respectful Travel"
-              text="Ask permission before photographing people, respect local customs and support local businesses and communities."
-              color="bg-green-50 border-green-200"
-            />
-          </div>
-        </section>
-
-        {/* WHEN TO VISIT */}
-        <section className="mb-14">
-          <SectionHeading
-            eyebrow="Travel Planning"
-            title="When to Visit Mozambique"
-            description="The best period depends on where you are travelling and which activities you want to experience."
-          />
-
-          <div className="mt-7 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-sky-200 bg-sky-50 p-7">
-              <div className="text-4xl">🌦️</div>
-              <h3 className="mt-4 text-xl font-bold text-sky-950">
-                Wetter Season
-              </h3>
-              <p className="mt-3 leading-7 text-sky-900">
-                Parts of Mozambique experience warmer and wetter conditions
-                during the summer months. Tropical weather can affect roads,
-                travel plans and coastal activities.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 p-7">
-              <div className="text-4xl">☀️</div>
-              <h3 className="mt-4 text-xl font-bold text-amber-950">
-                Drier Season
-              </h3>
-              <p className="mt-3 leading-7 text-amber-900">
-                The drier months can be attractive for many safari and coastal
-                trips, although conditions vary significantly between regions.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* TRANSPORT */}
-        <section className="mb-14">
-          <SectionHeading
-            eyebrow="Getting Around"
-            title="Transport in Mozambique"
-            description="Mozambique is a large country, so choosing the right transport is important when connecting different destinations."
-          />
-
-          <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            <FactCard
-              icon="✈️"
-              title="Domestic Flights"
-              value="Useful for long distances"
-              color="bg-blue-50 border-blue-200"
-            />
-
-            <FactCard
-              icon="🚌"
-              title="Buses"
-              value="Important for intercity travel"
-              color="bg-orange-50 border-orange-200"
-            />
-
-            <FactCard
-              icon="🚙"
-              title="Road Travel"
-              value="Plan routes carefully"
-              color="bg-green-50 border-green-200"
-            />
-
-            <FactCard
-              icon="⛵"
-              title="Boats"
-              value="Important for some islands"
-              color="bg-cyan-50 border-cyan-200"
-            />
-          </div>
-        </section>
-
-        {/* SAFETY */}
-        <section className="mb-14 rounded-3xl border border-red-200 bg-red-50 p-8 sm:p-10">
-          <div className="text-4xl">⚠️</div>
-
-          <h2 className="mt-4 text-3xl font-bold text-red-950">
-            Health & Safety
-          </h2>
-
-          <p className="mt-4 max-w-4xl leading-7 text-red-900">
-            Travelers should check current government travel advice before
-            travelling to Mozambique. Security conditions vary significantly
-            between regions.
-          </p>
-
-          <p className="mt-4 max-w-4xl leading-7 text-red-900">
-            Current UK government advice includes restrictions for parts of
-            Cabo Delgado, Nampula and Niassa provinces because of security
-            risks. These conditions can change, so travelers should verify
-            their exact route before departure.
-          </p>
-
-          <p className="mt-5 text-sm leading-6 text-red-800">
-            Source checked: UK Foreign, Commonwealth & Development Office
-            travel advice, current September 2026.
-          </p>
-        </section>
-
-        {/* RESPONSIBLE TOURISM */}
-        <section className="mb-14 rounded-3xl bg-gradient-to-br from-green-700 to-emerald-800 p-8 text-white sm:p-10">
-          <div className="text-5xl">🌱</div>
-
-          <h2 className="mt-4 text-3xl font-bold">
-            Responsible Tourism in Mozambique
-          </h2>
-
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            <ResponsibleCard
-              title="Support Local Businesses"
-              text="Choose local guides, restaurants, accommodation providers and community businesses where possible."
-            />
-
-            <ResponsibleCard
-              title="Protect Marine Life"
-              text="Follow marine conservation rules and avoid damaging coral reefs or disturbing wildlife."
-            />
-
-            <ResponsibleCard
-              title="Respect Communities"
-              text="Travel respectfully, learn local customs and ask permission before taking photographs."
-            />
-          </div>
-        </section>
-
-        {/* OFFICIAL INFORMATION */}
-        <section className="mb-14 rounded-3xl border border-amber-300 bg-amber-50 p-8 sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-widest text-amber-700">
-            Official & Recognized Information
-          </p>
-
-          <h2 className="mt-2 text-3xl font-bold text-amber-950">
-            Verify Time-Sensitive Information
-          </h2>
-
-          <p className="mt-4 max-w-4xl leading-7 text-amber-900">
-            Entry requirements, visas, travel conditions, health requirements
-            and regional safety information can change. Travelers should
-            verify current requirements with the relevant Mozambican
-            authorities and their own government travel advisory before
-            departure.
-          </p>
-
-          <div className="mt-7 grid gap-5 md:grid-cols-2">
-            <SourceCard
-              title="Visit Mozambique"
-              text="Tourism information covering destinations, attractions, culture, wildlife and travel experiences."
-            />
-
-            <SourceCard
-              title="Mozambique Authorities"
-              text="Use current government and immigration information for official entry and travel requirements."
-            />
-
-            <SourceCard
-              title="Travel Safety Information"
-              text="Check current government travel advice for the exact provinces and destinations included in your itinerary."
-            />
-
-            <SourceCard
-              title="Last Reviewed"
-              text="September 2026"
-            />
-          </div>
-        </section>
-
-        {/* USEFUL CONTACTS */}
-        <section className="mb-14">
-          <SectionHeading
-            eyebrow="Useful Information"
-            title="Emergency & Travel Contacts"
-            description="Keep important contact information available while travelling."
-          />
-
-          <div className="mt-7 grid gap-5 md:grid-cols-3">
-            <ContactCard
-              icon="🚨"
-              title="Emergency"
-              text="Emergency services: 112"
-            />
-
-            <ContactCard
-              icon="🏥"
-              title="Medical Assistance"
-              text="For serious emergencies, contact local emergency services or the nearest medical facility."
-            />
-
-            <ContactCard
-              icon="🛂"
-              title="Immigration"
-              text="Check current official immigration information before travelling."
-            />
-          </div>
-        </section>
-
-        <GuideTripCta
-          country="Mozambique"
-          links={[
-            { label: 'Visit Mozambique (National Tourism Institute)', href: 'https://www.visitmozambique.net' },
-            { label: 'Mozambique e-Visa', href: 'https://evisa.gov.mz' },
-            { label: 'UK travel advice for Mozambique', href: 'https://www.gov.uk/foreign-travel-advice/mozambique' },
-          ]}
-        />
-
-        {/* SOURCE NOTE */}
-        <section className="mb-12 rounded-2xl border bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-bold text-gray-900">
-            Information Source Record
-          </h2>
-
-          <div className="mt-4 space-y-2 text-sm text-gray-600">
-            <p>
-              <strong>Tourism reference:</strong> Visit Mozambique
-            </p>
-            <p>
-              <strong>Safety reference:</strong> UK Foreign, Commonwealth &
-              Development Office travel advice
-            </p>
-            <p>
-              <strong>Last reviewed:</strong> October 2026
-            </p>
-            <p>
-              <strong>Note:</strong> Time-sensitive requirements should always
-              be verified before travel.
-            </p>
-          </div>
-        </section>
-
-        {/* NAVIGATION */}
-        <section className="border-t pt-8">
-          <div className="flex flex-wrap gap-5">
             <Link
               href="/guides"
-              className="font-semibold text-green-700 hover:underline"
+              className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
             >
-              ← Back to Travel Guides
-            </Link>
-
-            <Link
-              href="/guides/zimbabwe"
-              className="font-semibold text-green-700 hover:underline"
-            >
-              ← Zimbabwe Guide
+              Travel Guides
             </Link>
           </div>
+        </section>
+
+        {/* Related */}
+        <section className="mb-14">
+          <SectionHeading icon="🔗" title="Explore More" />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.related.map((r) => (
+              <Link
+                key={r.href}
+                href={r.href}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <h3 className="font-bold text-green-800">{r.label}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{r.text}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {d.vendors && d.vendors.length > 0 && (
+          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
+            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
+              Book this trek with a vendor on OSARE
+            </h2>
+            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
+              These vendors list this kind of trip. Open a listing to see the
+              details and send an enquiry.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {d.vendors.map((v) => (
+                <Link
+                  key={v.href}
+                  href={v.href}
+                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h3 className="font-bold text-gray-900">{v.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
+                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <GuideTripCta country="Mozambique" links={d.links} />
+
+        <section className="border-t pt-8">
+          <Link
+            href="/guides"
+            className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
+          >
+            ← Back to Travel Guides
+          </Link>
         </section>
       </div>
     </main>
   )
 }
 
-/* COMPONENTS */
-
-function SectionHeading({ eyebrow, title, description }) {
+function SectionHeading({ icon, title, description }) {
   return (
     <div>
-      <p className="text-sm font-semibold uppercase tracking-widest text-green-700">
-        {eyebrow}
-      </p>
+      <div className="flex items-center gap-3">
+        <span className="text-3xl">{icon}</span>
 
-      <h2 className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-        {title}
-      </h2>
+        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+          {title}
+        </h2>
+      </div>
 
-      <p className="mt-3 max-w-3xl leading-7 text-gray-600">
-        {description}
-      </p>
+      {description && (
+        <p className="mt-3 max-w-3xl leading-7 text-gray-600">
+          {description}
+        </p>
+      )}
     </div>
   )
 }
 
-function FactCard({ icon, title, value, color }) {
+function FactCard({ icon, title, value }) {
   return (
-    <div
-      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${color}`}
-    >
+    <div className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
       <div className="text-3xl">{icon}</div>
 
       <h3 className="mt-4 font-semibold text-gray-900">{title}</h3>
 
-      <p className="mt-2 text-gray-700">{value}</p>
+      <p className="mt-2 text-gray-600">{value}</p>
     </div>
   )
 }
 
-function FeatureCard({ icon, title, text, color }) {
+function InfoCard({ icon, title, text, color }) {
+  const colors = {
+    green: 'border-green-200 bg-green-50',
+    amber: 'border-amber-200 bg-amber-50',
+    blue: 'border-sky-200 bg-sky-50',
+    red: 'border-red-200 bg-red-50',
+    purple: 'border-purple-200 bg-purple-50',
+  }
+
   return (
     <article
-      className={`rounded-2xl bg-gradient-to-br ${color} p-7 text-white shadow-md transition hover:-translate-y-1 hover:shadow-xl`}
-    >
-      <div className="text-5xl">{icon}</div>
-
-      <h3 className="mt-5 text-xl font-bold">{title}</h3>
-
-      <p className="mt-3 leading-7 text-white/90">{text}</p>
-    </article>
-  )
-}
-
-function GuideCard({ icon, title, text, color }) {
-  return (
-    <article
-      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${color}`}
+      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${
+        colors[color] || colors.green
+      }`}
     >
       <div className="text-3xl">{icon}</div>
-
-      <h3 className="mt-4 text-lg font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-3 text-sm leading-6 text-gray-700">{text}</p>
-    </article>
-  )
-}
-
-function AnimalCard({ emoji, title }) {
-  return (
-    <div className="rounded-2xl border border-white/20 bg-white/10 p-5 text-center backdrop-blur">
-      <div className="text-5xl">{emoji}</div>
-      <p className="mt-3 font-semibold">{title}</p>
-    </div>
-  )
-}
-
-function DestinationCard({ icon, title, text }) {
-  return (
-    <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-      <div className="text-4xl">{icon}</div>
 
       <h3 className="mt-4 text-xl font-bold text-gray-900">{title}</h3>
 
-      <p className="mt-3 leading-7 text-gray-600">{text}</p>
+      <p className="mt-3 leading-7 text-gray-700">{text}</p>
     </article>
   )
 }
 
-function ResponsibleCard({ title, text }) {
+function PhotoCard({ src, alt, caption }) {
   return (
-    <div className="rounded-2xl border border-white/20 bg-white/10 p-6">
-      <h3 className="font-bold">{title}</h3>
-
-      <p className="mt-3 text-sm leading-6 text-green-50">{text}</p>
-    </div>
-  )
-}
-
-function SourceCard({ title, text }) {
-  return (
-    <div className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
-      <h3 className="font-bold text-amber-950">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-amber-900">{text}</p>
-    </div>
-  )
-}
-
-function ContactCard({ icon, title, text }) {
-  return (
-    <div className="rounded-2xl border bg-white p-6 shadow-sm">
-      <div className="text-3xl">{icon}</div>
-
-      <h3 className="mt-4 font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
+    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="aspect-[4/3] overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+      </div>
+      <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
   )
 }
