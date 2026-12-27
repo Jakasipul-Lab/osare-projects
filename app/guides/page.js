@@ -129,6 +129,36 @@ const GUIDES = [
   img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_30-34_PAN.jpg/960px-Cataratas_Victoria%2C_Zambia-Zimbabue%2C_2018-07-27%2C_DD_30-34_PAN.jpg',
 },
 {
+  href: '/guides/zambia/livingstone-victoria-falls',
+  title: "Livingstone & Victoria Falls Guide",
+  blurb: "Devil’s Pool, the Knife-Edge Bridge and the Zambezi.",
+  img: 'https://images.unsplash.com/photo-1666732566977-8805c13a6ce2?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/zambia/south-luangwa-national-park',
+  title: "South Luangwa Guide",
+  blurb: "The home of the walking safari and the Valley of the Leopard.",
+  img: 'https://images.unsplash.com/photo-1552894957-99c6776fbbbc?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/zambia/lower-zambezi-national-park',
+  title: "Lower Zambezi Guide",
+  blurb: "Canoe safaris on the Zambezi, opposite Mana Pools.",
+  img: 'https://images.unsplash.com/photo-1746656880775-c5ff5d549b90?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/zambia/kafue-national-park',
+  title: "Kafue National Park Guide",
+  blurb: "Zambia’s largest park and the Busanga Plains.",
+  img: 'https://images.unsplash.com/photo-1600158362217-37e9db30b17a?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/zambia/kasanka-bat-migration',
+  title: "Kasanka Bat Migration Guide",
+  blurb: "Millions of fruit bats, October to December.",
+  img: 'https://images.unsplash.com/photo-1759143861174-74eb31f4ecab?q=80&w=800&auto=format&fit=crop',
+},
+{
   href: '/guides/malawi',
   title: "Malawi Travel Guide",
   blurb: "Lake Malawi, Liwonde river safaris, Mount Mulanje and practical travel information for Malawi.",
