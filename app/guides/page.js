@@ -501,7 +501,7 @@ export default function GuidesIndex() {
           East Africa Travel Guides
         </h1>
         <p style={{ color: '#64748b', fontSize: 18, marginTop: 12, maxWidth: 620, marginLeft: 'auto', marginRight: 'auto' }}>
-          Practical, ground-level information for anyone planning a trip to Kenya, Tanzania or Uganda &mdash;
+          Practical, ground-level information for anyone planning a trip to East and Central Africa, from Kenya and Tanzania to Uganda, Congo and beyond &mdash;
           written to actually be useful before and during your trip, not just before you book.
         </p>
       </div>
