@@ -99,6 +99,12 @@ const GUIDES = [
   img: 'https://images.unsplash.com/photo-1740409894797-01a1c6ceeb2a?q=80&w=800&auto=format&fit=crop',
 },
 {
+  href: '/guides/madagascar',
+  title: "Madagascar Travel Guide",
+  blurb: "Lemurs, the Avenue of the Baobabs, Tsingy de Bemaraha, Nosy Be and practical travel information for Madagascar.",
+  img: 'https://images.unsplash.com/photo-1570742544137-3a469196c32b?q=80&w=800&auto=format&fit=crop',
+},
+{
   href: '/guides/botswana/chobe-national-park',
   title: "Chobe National Park Guide",
   blurb: "Elephant herds and river safaris on the Chobe River.",
