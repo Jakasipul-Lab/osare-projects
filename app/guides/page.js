@@ -87,6 +87,12 @@ const GUIDES = [
   img: 'https://images.unsplash.com/photo-1653900217156-77a588505248?q=80&w=800&auto=format&fit=crop',
 },
 {
+  href: '/guides/namibia',
+  title: "Namibia Travel Guide",
+  blurb: "Etosha waterholes, the dunes of Sossusvlei, the Skeleton Coast, Fish River Canyon and practical travel information for Namibia.",
+  img: 'https://images.unsplash.com/photo-1514471244491-6fb96fcdf04f?q=80&w=800&auto=format&fit=crop',
+},
+{
   href: '/guides/botswana/chobe-national-park',
   title: "Chobe National Park Guide",
   blurb: "Elephant herds and river safaris on the Chobe River.",
