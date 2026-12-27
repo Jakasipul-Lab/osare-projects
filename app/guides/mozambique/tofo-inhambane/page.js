@@ -1,0 +1,771 @@
+import Link from 'next/link'
+import GuideTripCta from '../../GuideTripCta'
+import { buildMetadata } from '@/lib/seo'
+
+export const metadata = buildMetadata({
+  title: "Tofo & Inhambane Mozambique: Whale Sharks, Manta Rays & Beach Guide | OSARE",
+  description: "Visit Tofo and Inhambane in Mozambique: swim with whale sharks and manta rays, beaches, best time and how to get there.",
+  path: '/guides/mozambique/tofo-inhambane',
+})
+
+const d = {
+  "name": "Tofo and Inhambane",
+  "shortName": "Tofo",
+  "intro": "Tofo is a laid-back beach town near the historic city of Inhambane. The warm waters offshore are one of the world’s best places to swim with whale sharks and manta rays, and the coast has long beaches, dive reefs and a relaxed atmosphere.",
+  "heroImage": "https://images.unsplash.com/photo-1639309527384-02fec9eff92a?q=80&w=1600&auto=format&fit=crop",
+  "heroAlt": "An aerial view of a small coastal town on a beach in Mozambique",
+  "facts": [
+    {
+      "icon": "📍",
+      "title": "Location",
+      "value": "Inhambane Province, about 22 km from Inhambane city"
+    },
+    {
+      "icon": "🦈",
+      "title": "Marine life",
+      "value": "Whale sharks, manta rays, dolphins, humpbacks and turtles"
+    },
+    {
+      "icon": "📅",
+      "title": "Whale sharks",
+      "value": "Present for much of the year, most numerous from October to March"
+    },
+    {
+      "icon": "🤿",
+      "title": "Diving",
+      "value": "The most popular dive area in Mozambique"
+    },
+    {
+      "icon": "🏖️",
+      "title": "Beaches",
+      "value": "Long sandy beaches and surf"
+    },
+    {
+      "icon": "🏛️",
+      "title": "Inhambane",
+      "value": "An old port city with colonial buildings"
+    },
+    {
+      "icon": "✈️",
+      "title": "Access",
+      "value": "Flights to Inhambane from Johannesburg"
+    },
+    {
+      "icon": "☀️",
+      "title": "Best months",
+      "value": "May to November"
+    }
+  ],
+  "why": [
+    "Tofo is known for marine megafauna. It is one of the few places in the world where whale sharks and manta rays are seen throughout most of the year, because the reefs offshore serve as cleaning stations.",
+    "Beyond the water, Tofo is a simple beach town with restaurants, markets and dive shops. Inhambane, nearby, is one of the oldest towns on the coast, with Portuguese-era buildings and a ferry across the bay.",
+    "Humpback whales pass from June to September, so there is always something to see."
+  ],
+  "activitiesIntro": "Plan at least three nights.",
+  "activities": [
+    {
+      "icon": "🦈",
+      "title": "Whale shark swim",
+      "text": "Join a boat trip to swim with whale sharks, most likely October to March.",
+      "color": "blue"
+    },
+    {
+      "icon": "🤿",
+      "title": "Manta dives",
+      "text": "Dive or snorkel with manta rays at the reefs.",
+      "color": "blue"
+    },
+    {
+      "icon": "🐋",
+      "title": "Whale watching",
+      "text": "Look for humpbacks from June to September.",
+      "color": "blue"
+    },
+    {
+      "icon": "🏄",
+      "title": "Surfing",
+      "text": "Surf or learn on the beach breaks.",
+      "color": "amber"
+    },
+    {
+      "icon": "🏛️",
+      "title": "Inhambane",
+      "text": "Explore the old town and take the ferry.",
+      "color": "green"
+    },
+    {
+      "icon": "🏖️",
+      "title": "Beach time",
+      "text": "Walk and relax on long beaches.",
+      "color": "green"
+    }
+  ],
+  "photos": [
+    {
+      "src": "https://images.unsplash.com/photo-1639309527384-02fec9eff92a?q=80&w=800&auto=format&fit=crop",
+      "alt": "An aerial view of a small town on a beach",
+      "caption": "A coastal town in Mozambique"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1517584623449-78bf7667d0f6?q=80&w=800&auto=format&fit=crop",
+      "alt": "Dolphins in calm water",
+      "caption": "Dolphins swim along the coast"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1544298903-35eee5a95b4d?q=80&w=800&auto=format&fit=crop",
+      "alt": "A beach beside a palm tree",
+      "caption": "A Mozambique beach"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1761205930684-d8de865e6886?q=80&w=800&auto=format&fit=crop",
+      "alt": "People walking on a sandy beach",
+      "caption": "A beach walk"
+    }
+  ],
+  "highlightsTitle": "What You Can See",
+  "highlightsIntro": "Big animals and long beaches.",
+  "highlights": [
+    {
+      "icon": "🦈",
+      "title": "Whale sharks",
+      "text": "The largest fish in the sea."
+    },
+    {
+      "icon": "🐟",
+      "title": "Manta rays",
+      "text": "Giant mantas on the reefs."
+    },
+    {
+      "icon": "🐬",
+      "title": "Dolphins",
+      "text": "Often seen from boats."
+    },
+    {
+      "icon": "🐋",
+      "title": "Humpbacks",
+      "text": "June to September."
+    },
+    {
+      "icon": "🐢",
+      "title": "Turtles",
+      "text": "On the reefs."
+    },
+    {
+      "icon": "🏖️",
+      "title": "Beaches",
+      "text": "Long and quiet."
+    }
+  ],
+  "seasonsIntro": "Whale sharks peak from October to March, and the dry months are most comfortable.",
+  "seasons": [
+    {
+      "months": "May to October",
+      "title": "Dry season",
+      "text": "The best time overall: sunny, dry and cooler, with good wildlife viewing and diving."
+    },
+    {
+      "months": "November to April",
+      "title": "Hot and wet",
+      "text": "Hot, humid and rainy, with fewer visitors and lower prices. Some roads and camps are hard to reach."
+    },
+    {
+      "months": "June to September",
+      "title": "Humpback whales",
+      "text": "Humpback whales pass along the coast, and diving conditions are very good."
+    },
+    {
+      "months": "October to March",
+      "title": "Whale sharks",
+      "text": "Peak season for whale sharks around Tofo."
+    }
+  ],
+  "gettingIntro": "Fly to Inhambane, a short drive from Tofo.",
+  "getting": [
+    {
+      "icon": "✈️",
+      "title": "By air",
+      "text": "Flights run from Johannesburg to Inhambane, a few kilometres from Tofo."
+    },
+    {
+      "icon": "🚗",
+      "title": "By road",
+      "text": "A long drive from Maputo. Many visitors fly."
+    },
+    {
+      "icon": "🛂",
+      "title": "Entry",
+      "text": "Many nationalities need an e-visa or an electronic travel authorisation (eTA). Apply only on the official portal at evisa.gov.mz and check what applies to your passport."
+    },
+    {
+      "icon": "🧭",
+      "title": "Operators",
+      "text": "Dive centres arrange trips with licensed guides."
+    }
+  ],
+  "itineraries": [
+    {
+      "title": "Tofo Weekend",
+      "sub": "3 days",
+      "days": [
+        "Arrive and walk the beach.",
+        "Whale shark or manta trip.",
+        "Inhambane town and depart."
+      ]
+    },
+    {
+      "title": "Tofo Week",
+      "sub": "6 days",
+      "days": [
+        "Arrive.",
+        "Marine trip.",
+        "Dive day.",
+        "Inhambane.",
+        "Beach day.",
+        "Depart."
+      ]
+    },
+    {
+      "title": "Tofo and Bazaruto",
+      "sub": "9 days",
+      "days": [
+        "Arrive in Inhambane.",
+        "Tofo.",
+        "Marine trip.",
+        "Inhambane.",
+        "Fly to Vilankulo.",
+        "Bazaruto.",
+        "Bazaruto.",
+        "Return.",
+        "Depart."
+      ]
+    }
+  ],
+  "stayIntro": "Tofo has simple beach lodges and guesthouses.",
+  "stay": [
+    {
+      "icon": "🏖️",
+      "title": "Beach lodges",
+      "text": "Lodges close to the sand."
+    },
+    {
+      "icon": "🏡",
+      "title": "Guesthouses",
+      "text": "Good-value rooms."
+    },
+    {
+      "icon": "🏨",
+      "title": "Inhambane hotels",
+      "text": "Hotels in town."
+    }
+  ],
+  "prep": [
+    "Choose a responsible operator and follow the guide’s rules.",
+    "Do not touch marine animals.",
+    "Bring reef-safe sunscreen.",
+    "Pack a swimsuit and a rash vest.",
+    "Carry some cash in meticais.",
+    "Book early for peak season."
+  ],
+  "faqs": [
+    {
+      "q": "When can I see whale sharks?",
+      "a": "They are present for much of the year, with the most sightings from October to March."
+    },
+    {
+      "q": "Can I see manta rays?",
+      "a": "Yes, year-round, on the reefs near Tofo."
+    },
+    {
+      "q": "How far is Tofo from Inhambane?",
+      "a": "About 22 km."
+    },
+    {
+      "q": "How do I get there?",
+      "a": "Fly to Inhambane from Johannesburg, then take a short transfer."
+    },
+    {
+      "q": "When is the best time to go?",
+      "a": "May to November, with whale sharks peaking from October."
+    },
+    {
+      "q": "Should I check current conditions before booking?",
+      "a": "It is sensible to check with your operator for the latest on travel routes, roads and flights before you go."
+    }
+  ],
+  "related": [
+    {
+      "href": "/guides/mozambique",
+      "label": "Mozambique Travel Guide",
+      "text": "The whole country at a glance."
+    },
+    {
+      "href": "/guides/mozambique/bazaruto-archipelago",
+      "label": "Bazaruto Archipelago",
+      "text": "Five islands, reefs and dugongs."
+    },
+    {
+      "href": "/guides/mozambique/gorongosa-national-park",
+      "label": "Gorongosa National Park",
+      "text": "One of Africa’s great wildlife recovery stories."
+    },
+    {
+      "href": "/guides/mozambique/ilha-de-mocambique",
+      "label": "Ilha de Moçambique",
+      "text": "A UNESCO island of forts and old streets."
+    }
+  ],
+  "links": []
+}
+
+export default function Page() {
+  return (
+    <main className="min-h-screen bg-stone-50">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
+        {d.heroImage && (
+          <div className="absolute inset-0">
+            <img
+              src={d.heroImage}
+              alt={d.heroAlt}
+              className="h-full w-full object-cover opacity-40"
+            />
+          </div>
+        )}
+
+        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
+          <div className="max-w-4xl">
+            <Link
+              href="/guides/mozambique"
+              className="text-sm font-semibold text-amber-300 hover:underline"
+            >
+              ← Mozambique Travel Guide
+            </Link>
+
+            <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+              Mozambique Destination Guide
+            </p>
+
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+              {d.name}
+            </h1>
+
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50 sm:text-xl">
+              {d.intro}
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#plan"
+                className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
+              >
+                Plan this trip
+              </a>
+              <a
+                href="#faq"
+                className="rounded-xl border border-white/30 px-6 py-3 font-semibold hover:bg-white/10"
+              >
+                Common questions
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
+        {/* Information status */}
+        <div className="mb-12 rounded-2xl border border-green-200 bg-green-50 p-6">
+          <p className="text-sm leading-6 text-green-900">
+            <strong>Information status:</strong> Fees, flight schedules, camp
+            openings and access conditions change. Use this page for planning,
+            and confirm current details with your operator and the park
+            authority before you travel.
+          </p>
+        </div>
+
+        {d.notice && (
+          <div className="mb-12 rounded-2xl border border-amber-300 bg-amber-50 p-6">
+            <h2 className="text-lg font-bold text-amber-900">
+              Check current conditions before you plan
+            </h2>
+            <p className="mt-2 leading-7 text-amber-900">{d.notice}</p>
+          </div>
+        )}
+
+        {/* At a glance */}
+        <section className="mb-14">
+          <SectionHeading icon="📌" title={`${d.name} at a Glance`} />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.facts.map((f) => (
+              <FactCard key={f.title} icon={f.icon} title={f.title} value={f.value} />
+            ))}
+          </div>
+        </section>
+
+        {/* Why visit */}
+        <section className="mb-14">
+          <SectionHeading icon="🌍" title={`Why Visit ${d.shortName}`} />
+
+          <div className="mt-6 space-y-5 text-lg leading-8 text-gray-700">
+            {d.why.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
+          </div>
+        </section>
+
+        {/* What to do */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🧭"
+            title="What to Do"
+            description={d.activitiesIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {d.activities.map((a) => (
+              <InfoCard
+                key={a.title}
+                icon={a.icon}
+                title={a.title}
+                text={a.text}
+                color={a.color}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Photos */}
+        {d.photos.length > 0 && (
+          <section className="mb-14">
+            <SectionHeading icon="📸" title={`${d.shortName} in Pictures`} />
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {d.photos.map((p) => (
+                <PhotoCard key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Highlights */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🦁"
+            title={d.highlightsTitle}
+            description={d.highlightsIntro}
+          />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {d.highlights.map((h) => (
+              <div
+                key={h.title}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <div className="text-2xl">{h.icon}</div>
+                <h3 className="mt-3 font-bold text-gray-900">{h.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{h.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Seasons */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗓️"
+            title="Best Time to Visit"
+            description={d.seasonsIntro}
+          />
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {d.seasons.map((s) => (
+              <div
+                key={s.months}
+                className="rounded-2xl border border-amber-200 bg-amber-50 p-5"
+              >
+                <p className="text-sm font-bold uppercase tracking-wide text-amber-800">
+                  {s.months}
+                </p>
+                <h3 className="mt-1 text-lg font-bold text-gray-900">{s.title}</h3>
+                <p className="mt-2 leading-7 text-gray-700">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Getting there */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🚙"
+            title="How to Get There"
+            description={d.gettingIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {d.getting.map((g) => (
+              <InfoCard
+                key={g.title}
+                icon={g.icon}
+                title={g.title}
+                text={g.text}
+                color="blue"
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Itineraries */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗺️"
+            title="Sample Itineraries"
+            description="Ideas to adapt with your operator. Flight days and weather can change the order."
+          />
+
+          <div className="mt-6 grid gap-5 lg:grid-cols-3">
+            {d.itineraries.map((it) => (
+              <div
+                key={it.title}
+                className="rounded-2xl border border-green-200 bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-xl font-bold text-gray-900">{it.title}</h3>
+                <p className="mt-1 text-sm text-gray-500">{it.sub}</p>
+                <ol className="mt-4 space-y-3">
+                  {it.days.map((day, i) => (
+                    <li key={day} className="flex gap-3 text-sm leading-6 text-gray-700">
+                      <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-green-700 text-xs font-bold text-white">
+                        {i + 1}
+                      </span>
+                      <span>{day}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Where to stay */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🏕️"
+            title="Where to Stay"
+            description={d.stayIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {d.stay.map((s) => (
+              <InfoCard
+                key={s.title}
+                icon={s.icon}
+                title={s.title}
+                text={s.text}
+                color="green"
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Health and packing */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🎒"
+            title="Health, Safety and Packing"
+            description="Simple preparation that makes the trip easier."
+          />
+
+          <div className="mt-6 rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
+            <ul className="space-y-3">
+              {d.prep.map((t) => (
+                <li key={t} className="flex gap-3 leading-7 text-gray-700">
+                  <span className="text-green-700">✔</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mb-14">
+          <SectionHeading icon="❓" title="Common Questions" />
+
+          <div className="mt-6 space-y-3">
+            {d.faqs.map((f) => (
+              <details
+                key={f.q}
+                className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <summary className="cursor-pointer list-none font-semibold text-gray-900">
+                  {f.q}
+                </summary>
+                <p className="mt-3 leading-7 text-gray-700">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* Plan CTA */}
+        <section
+          id="plan"
+          className="mb-14 rounded-3xl bg-green-950 p-8 text-white sm:p-10"
+        >
+          <p className="text-sm font-bold uppercase tracking-widest text-amber-300">
+            Plan your trip
+          </p>
+
+          <h2 className="mt-2 text-3xl font-bold">
+            Ready to plan {d.shortName}?
+          </h2>
+
+          <p className="mt-4 max-w-3xl leading-7 text-green-100">
+            Compare tourism businesses on OSARE and send an enquiry on
+            WhatsApp. Tell them your dates and how many days you have, and ask
+            for current park fees and transfer prices.
+          </p>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/safari"
+              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
+            >
+              Find Travel Providers
+            </Link>
+
+            <Link
+              href="/guides/mozambique"
+              className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
+            >
+              Mozambique Travel Guide
+            </Link>
+          </div>
+        </section>
+
+        {/* Related */}
+        <section className="mb-14">
+          <SectionHeading icon="🔗" title="Explore More" />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.related.map((r) => (
+              <Link
+                key={r.href}
+                href={r.href}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <h3 className="font-bold text-green-800">{r.label}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{r.text}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {d.vendors && d.vendors.length > 0 && (
+          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
+            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
+              Book this trek with a vendor on OSARE
+            </h2>
+            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
+              These vendors list this kind of trip. Open a listing to see the
+              details and send an enquiry.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {d.vendors.map((v) => (
+                <Link
+                  key={v.href}
+                  href={v.href}
+                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h3 className="font-bold text-gray-900">{v.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
+                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <GuideTripCta country="Mozambique" links={d.links} />
+
+        <section className="border-t pt-8">
+          <Link
+            href="/guides/mozambique"
+            className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
+          >
+            ← Back to Mozambique Travel Guide
+          </Link>
+        </section>
+      </div>
+    </main>
+  )
+}
+
+function SectionHeading({ icon, title, description }) {
+  return (
+    <div>
+      <div className="flex items-center gap-3">
+        <span className="text-3xl">{icon}</span>
+
+        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+          {title}
+        </h2>
+      </div>
+
+      {description && (
+        <p className="mt-3 max-w-3xl leading-7 text-gray-600">
+          {description}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function FactCard({ icon, title, value }) {
+  return (
+    <div className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <div className="text-3xl">{icon}</div>
+
+      <h3 className="mt-4 font-semibold text-gray-900">{title}</h3>
+
+      <p className="mt-2 text-gray-600">{value}</p>
+    </div>
+  )
+}
+
+function InfoCard({ icon, title, text, color }) {
+  const colors = {
+    green: 'border-green-200 bg-green-50',
+    amber: 'border-amber-200 bg-amber-50',
+    blue: 'border-sky-200 bg-sky-50',
+    red: 'border-red-200 bg-red-50',
+    purple: 'border-purple-200 bg-purple-50',
+  }
+
+  return (
+    <article
+      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${
+        colors[color] || colors.green
+      }`}
+    >
+      <div className="text-3xl">{icon}</div>
+
+      <h3 className="mt-4 text-xl font-bold text-gray-900">{title}</h3>
+
+      <p className="mt-3 leading-7 text-gray-700">{text}</p>
+    </article>
+  )
+}
+
+function PhotoCard({ src, alt, caption }) {
+  return (
+    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="aspect-[4/3] overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+      </div>
+      <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
+    </div>
+  )
+}
