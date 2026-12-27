@@ -314,6 +314,36 @@ const GUIDES = [
   blurb: "Sanganeb Atoll, coral reefs and the old port of Suakin.",
   img: 'https://images.unsplash.com/photo-1581011277401-9f2953225051?q=80&w=800&auto=format&fit=crop',
 },
+{
+  href: '/guides/south-sudan',
+  title: "South Sudan Travel Guide",
+  blurb: "The Great Nile Migration, the Nile rapids at Nimule and the Imatong Mountains.",
+  img: 'https://images.unsplash.com/photo-1671215737072-ebe57fec7b7a?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/south-sudan/boma-badingilo-great-nile-migration',
+  title: "Boma & Badingilo Guide",
+  blurb: "Six million antelope on the largest land mammal migration on Earth.",
+  img: 'https://images.unsplash.com/photo-1671215737072-ebe57fec7b7a?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/south-sudan/nimule-national-park-fula-rapids',
+  title: "Nimule & Fula Rapids Guide",
+  blurb: "The White Nile rushing through granite rapids on the Uganda border.",
+  img: 'https://images.unsplash.com/photo-1663498798455-8ce6d44d4505?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/south-sudan/imatong-mountains-mount-kinyeti',
+  title: "Imatong Mountains Guide",
+  blurb: "Cloud forest and Mount Kinyeti, the highest peak in South Sudan.",
+  img: 'https://images.unsplash.com/photo-1663498798455-8ce6d44d4505?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/south-sudan/juba-jebel-kujur',
+  title: "Juba & Jebel Kujur Guide",
+  blurb: "The capital on the White Nile and a dawn walk above the city.",
+  img: 'https://images.unsplash.com/photo-1536328105599-b20961f76903?q=80&w=800&auto=format&fit=crop',
+},
 ]
 
 export default function GuidesIndex() {
