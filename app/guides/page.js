@@ -105,6 +105,12 @@ const GUIDES = [
   img: 'https://images.unsplash.com/photo-1570742544137-3a469196c32b?q=80&w=800&auto=format&fit=crop',
 },
 {
+  href: '/guides/angola',
+  title: "Angola Travel Guide",
+  blurb: "Kalandula Falls, Kissama National Park, Miradouro da Lua, Tundavala Gap, Iona National Park and practical travel information for Angola.",
+  img: 'https://images.unsplash.com/photo-1518521901256-c90d4db6f85c?q=80&w=800&auto=format&fit=crop',
+},
+{
   href: '/guides/botswana/chobe-national-park',
   title: "Chobe National Park Guide",
   blurb: "Elephant herds and river safaris on the Chobe River.",
