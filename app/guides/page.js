@@ -87,6 +87,36 @@ const GUIDES = [
   img: 'https://images.unsplash.com/photo-1653900217156-77a588505248?q=80&w=800&auto=format&fit=crop',
 },
 {
+  href: '/guides/botswana/chobe-national-park',
+  title: "Chobe National Park Guide",
+  blurb: "Elephant herds and river safaris on the Chobe River.",
+  img: 'https://images.unsplash.com/photo-1759215290828-1386d7997e3e?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/botswana/okavango-delta',
+  title: "Okavango Delta Guide",
+  blurb: "A UNESCO inland delta explored by mokoro canoe.",
+  img: 'https://images.unsplash.com/photo-1759252973843-957dc1b5e0e5?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/botswana/moremi-game-reserve',
+  title: "Moremi Game Reserve Guide",
+  blurb: "Wild dogs, big cats and lagoons on the delta’s edge.",
+  img: 'https://images.unsplash.com/photo-1590214780567-b48c7c927b7c?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/botswana/makgadikgadi-nxai-pans',
+  title: "Makgadikgadi & Nxai Pans Guide",
+  blurb: "Salt flats, baobabs, meerkats and zebra migrations.",
+  img: 'https://images.unsplash.com/photo-1503854144276-e720c3e0ac2c?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/botswana/central-kalahari-game-reserve',
+  title: "Central Kalahari Guide",
+  blurb: "Deception Valley and Africa’s vast desert wilderness.",
+  img: 'https://images.unsplash.com/photo-1593507105697-ec89b79ca16e?q=80&w=800&auto=format&fit=crop',
+},
+{
   href: '/guides/zimbabwe',
   title: "Zimbabwe Travel Guide",
   blurb: "Victoria Falls, safari, wildlife and travel information for Zimbabwe.",
