@@ -1,825 +1,702 @@
 import Link from 'next/link'
-import BotswanaBestTime from '@/components/BotswanaBestTime'
-import { buildMetadata, buildFAQSchema } from '@/lib/seo'
-// Photos: Wikimedia Commons, used under their Creative Commons licences.
-// Each credit links to the original file page, as the licence requires.
-const ATTRACTIONS = [
-  {
-    name: 'Okavango Delta',
-    href: '#okavango-delta',
-    image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/okavango.jpg',
-    alt: 'Aerial view of channels and floodplains in the Okavango Delta',
-    text: 'A UNESCO World Heritage Site of lagoons, floodplains and islands, explored by mokoro, boat, game drive and on foot.',
-    credit: { by: 'Diego Delso', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_delta_del_Okavango,_Botsuana,_2018-08-01,_DD_39.jpg' },
-  },
-  {
-    name: 'Chobe National Park',
-    href: '#chobe-national-park',
-    image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/chobe.jpg',
-    alt: 'Elephant herd walking beside the Chobe River',
-    text: 'Northern Botswana park known for its large elephant herds, river cruises and floodplain wildlife.',
-    credit: { by: 'AoneMokwena', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Elephants_on_the_Chobe_River.jpg' },
-  },
-  {
-    name: 'Moremi Game Reserve',
-    href: '#moremi-game-reserve',
-    image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/moremi.jpg',
-    alt: 'Open floodplain in Moremi Game Reserve',
-    text: 'Protected area within the Okavango, combining waterways, floodplains, woodland and dry land.',
-    credit: { by: 'Mothusi Sekhomba', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Moremi_Game_Reserve_in_summer_04.jpg' },
-  },
-  {
-    name: 'Makgadikgadi Pans',
-    href: '#makgadikgadi',
-    image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/makgadikgadi.jpg',
-    alt: 'Palm trees silhouetted at sunrise over the Makgadikgadi salt pans',
-    text: 'Vast salt pans and grasslands that change with the rains and draw zebra, wildebeest and flamingos.',
-    credit: { by: 'Eric Kilby', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Desert_Sunrise_-_Makgadikgadi_salt_pans.jpg' },
-  },
-  {
-    name: 'Tsodilo Hills',
-    href: '#tsodilo-hills',
-    image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/tsodilo.jpg',
-    alt: 'Tsodilo Hills rising above the bush in northwestern Botswana',
-    text: 'UNESCO World Heritage Site in northwestern Botswana, home to thousands of ancient rock paintings.',
-    credit: { by: 'Joachim Huber', license: 'CC BY-SA 2.0', url: 'https://commons.wikimedia.org/wiki/File:Tsodilo_Hills,_Botswana_(2625371308).jpg' },
-  },
-]
-
-const ANIMALS = [
-  { name: 'Elephants', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/elephants.jpg', credit: { by: 'Bernard Gagnon', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Elephant_in_Chobe_National_Park_03.jpg' } },
-  { name: 'Lions', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/lions.jpg', credit: { by: 'Richardk85', license: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Lion-savuti-botswana-april-2025.jpg' } },
-  { name: 'Buffalo', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/buffalo.jpg', credit: { by: 'Eric Kilby', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Buffalo_Lookouts.jpg' } },
-  { name: 'Giraffes', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/giraffes.jpg', credit: { by: 'Jeremy T. Hetzel', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Giraffe_crossing_a_road_in_Botswana.jpg' } },
-  { name: 'Zebras', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/zebras.jpg', credit: { by: 'David Minty', license: 'CC BY 2.0', url: 'https://commons.wikimedia.org/wiki/File:Zebra_(Botswana_Reserve).jpg' } },
-  { name: 'Hippos', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/hippos.jpg', credit: { by: 'Diego Delso', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Hipop%C3%B3tamo_(Hippopotamus_amphibius),_parque_nacional_de_Chobe,_Botsuana,_2018-07-28,_DD_82.jpg' } },
-  { name: 'Crocodiles', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/crocodiles.jpg', credit: { by: 'Matti Blume', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Nile_crocodile,_Nile_crocodile,_Kasane_(20260520-P1076220).jpg' } },
-  { name: 'Leopards', image: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/Botswana%20Okovango/leopards.jpg', credit: { by: 'Danh', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:African_Leopard_4.JPG' } },
-]
+import GuideTripCta from '../GuideTripCta'
+import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: 'Botswana Travel Guide: Okavango Delta, Chobe & Safari | OSARE',
-  description:
-    'Plan your Botswana trip: best time for the Okavango Delta and Chobe, entry requirements, transport, costs and safari styles.',
+  title: "Botswana Travel Guide: Okavango Delta, Chobe, Moremi & Kalahari | OSARE",
+  description: "Plan a trip to Botswana: the Okavango Delta, Chobe elephants, Moremi, Makgadikgadi pans and the Central Kalahari, with best time, entry rules and itineraries.",
   path: '/guides/botswana',
 })
 
-const FAQS = [
-  {
-    question: "When is the best time to visit Botswana?",
-    answer:
-      "Botswana can be visited all year. The dry season, roughly May to October, is the most popular time for game viewing because animals gather around rivers and remaining water. The Okavango Delta flood arrives during the dry months. The green season brings rain, young animals and migratory birds, usually with fewer visitors.",
-  },
-  {
-    question: "What is the Okavango Delta and why do people visit it?",
-    answer:
-      "The Okavango Delta is a large inland delta in northern Botswana where the Okavango River spreads across the Kalahari. It is known for wildlife, water channels and experiences such as mokoro trips, boat excursions and game drives.",
-  },
-  {
-    question: "What currency and languages are used in Botswana?",
-    answer:
-      "Botswana uses the Pula (BWP). The main languages are Setswana and English. Check current payment options and exchange arrangements before you travel.",
-  },
-  {
-    question: "Do I need a visa to visit Botswana?",
-    answer:
-      "Visa and entry rules depend on your nationality and can change. Check the current requirements with the official Botswana authorities or the nearest embassy before you book.",
-  },
-  {
-    question: "Which places should I include on a Botswana safari?",
-    answer:
-      "Popular choices include the Okavango Delta, Chobe National Park and the Chobe River near Kasane, Makgadikgadi and the Maun area. Many trips combine more than one of these.",
-  },
-]
+const d = {
+  "name": "Botswana",
+  "shortName": "Botswana",
+  "intro": "Botswana is known for some of the best wildlife viewing in Africa and for its focus on low-impact safaris. It has the Okavango Delta, a UNESCO inland delta, Chobe National Park with huge elephant herds, the salt pans of Makgadikgadi and the vast Central Kalahari.",
+  "heroImage": "https://images.unsplash.com/photo-1759215290828-1386d7997e3e?q=80&w=1600&auto=format&fit=crop",
+  "heroAlt": "Elephants and antelope beside a wide river in Chobe National Park",
+  "facts": [
+    {
+      "icon": "📍",
+      "title": "Location",
+      "value": "Southern Africa, bordering Namibia, Zambia, Zimbabwe and South Africa"
+    },
+    {
+      "icon": "🏙️",
+      "title": "Capital",
+      "value": "Gaborone"
+    },
+    {
+      "icon": "🌊",
+      "title": "Icon",
+      "value": "The Okavango Delta, a UNESCO site since 2014"
+    },
+    {
+      "icon": "🐘",
+      "title": "Elephants",
+      "value": "Botswana has one of the largest elephant populations in the world"
+    },
+    {
+      "icon": "🧂",
+      "title": "Salt pans",
+      "value": "Makgadikgadi forms some of the largest salt flats on Earth"
+    },
+    {
+      "icon": "🏜️",
+      "title": "Wilderness",
+      "value": "Central Kalahari covers 52,800 km²"
+    },
+    {
+      "icon": "🛂",
+      "title": "Entry",
+      "value": "Citizens of many countries, including the UK, US and South Africa, can visit for up to 90 days without a visa. Others apply for an e-visa online at evisa.gov.bw. Check what applies to your passport."
+    },
+    {
+      "icon": "💵",
+      "title": "Currency",
+      "value": "Pula (BWP)"
+    }
+  ],
+  "why": [
+    "Botswana protects huge areas of wilderness and keeps visitor numbers low, so safaris feel wild and private. Many areas allow walking, night drives and off-road driving that national parks elsewhere do not.",
+    "Within one trip you can see the elephants of Chobe, the channels of the Okavango Delta by mokoro canoe, the zebra migrations in the pans and the black-maned lions of the Kalahari.",
+    "It pairs easily with Victoria Falls, which is about an hour’s drive from Chobe."
+  ],
+  "activitiesIntro": "Most trips combine Chobe, the Delta and one desert area.",
+  "activities": [
+    {
+      "icon": "🐘",
+      "title": "Chobe river safari",
+      "text": "Take a boat and game drive for elephants along the Chobe River.",
+      "color": "green"
+    },
+    {
+      "icon": "🛶",
+      "title": "Mokoro in the Delta",
+      "text": "Glide through channels in a traditional dugout canoe.",
+      "color": "blue"
+    },
+    {
+      "icon": "🐆",
+      "title": "Big cats and wild dogs",
+      "text": "Look for predators in Moremi and the Delta concessions.",
+      "color": "amber"
+    },
+    {
+      "icon": "🦓",
+      "title": "Zebra migration",
+      "text": "See herds in Nxai Pan and Makgadikgadi in the rains.",
+      "color": "green"
+    },
+    {
+      "icon": "🏜️",
+      "title": "Kalahari wilderness",
+      "text": "Explore Deception Valley and the Central Kalahari.",
+      "color": "amber"
+    },
+    {
+      "icon": "🌌",
+      "title": "Stargazing",
+      "text": "Enjoy huge, dark skies in the pans and the desert.",
+      "color": "blue"
+    }
+  ],
+  "photos": [
+    {
+      "src": "https://images.unsplash.com/photo-1759215290828-1386d7997e3e?q=80&w=800&auto=format&fit=crop",
+      "alt": "Elephants and antelope beside a wide river",
+      "caption": "Chobe National Park"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1590214780567-b48c7c927b7c?q=80&w=800&auto=format&fit=crop",
+      "alt": "Two hippos wading through a shallow river",
+      "caption": "The Okavango Delta"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1759252973843-957dc1b5e0e5?q=80&w=800&auto=format&fit=crop",
+      "alt": "People poling a boat through a grassy wetland",
+      "caption": "A mokoro trip in the Okavango Delta"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1671931637697-7059ebc6cff1?q=80&w=800&auto=format&fit=crop",
+      "alt": "A herd of elephants next to a body of water",
+      "caption": "Elephants at Chobe"
+    }
+  ],
+  "highlightsTitle": "Top Places",
+  "highlightsIntro": "The destinations most visitors include.",
+  "highlights": [
+    {
+      "icon": "🐘",
+      "title": "Chobe",
+      "text": "Elephants and river safaris."
+    },
+    {
+      "icon": "🌊",
+      "title": "Okavango Delta",
+      "text": "Channels, islands and wildlife."
+    },
+    {
+      "icon": "🐆",
+      "title": "Moremi",
+      "text": "Predators and wild dogs."
+    },
+    {
+      "icon": "🧂",
+      "title": "Makgadikgadi and Nxai",
+      "text": "Salt pans and baobabs."
+    },
+    {
+      "icon": "🏜️",
+      "title": "Central Kalahari",
+      "text": "A vast desert reserve."
+    },
+    {
+      "icon": "🏙️",
+      "title": "Maun",
+      "text": "The gateway to the Delta."
+    }
+  ],
+  "seasonsIntro": "The dry months from May to October are the best time for most trips.",
+  "seasons": [
+    {
+      "months": "May to October",
+      "title": "Dry season",
+      "text": "The best time for wildlife. Animals gather at rivers and the delta, and days are dry and mild."
+    },
+    {
+      "months": "June to August",
+      "title": "Delta flood peak",
+      "text": "The Okavango flood arrives in the dry season, so the water is highest while the land is driest."
+    },
+    {
+      "months": "November to March",
+      "title": "Green season",
+      "text": "Hot and wet with fresh grass, birds, newborn animals and the zebra migrations in the pans. Some roads are hard to drive."
+    },
+    {
+      "months": "April",
+      "title": "Shoulder",
+      "text": "Rainfall eases and the landscape is still green."
+    }
+  ],
+  "gettingIntro": "Most visitors fly into Maun or Kasane.",
+  "getting": [
+    {
+      "icon": "✈️",
+      "title": "By air",
+      "text": "Maun is the gateway to the Delta and Kasane to Chobe. Light aircraft link the camps."
+    },
+    {
+      "icon": "🛂",
+      "title": "Entry",
+      "text": "Citizens of many countries, including the UK, US and South Africa, can visit for up to 90 days without a visa. Others apply for an e-visa online at evisa.gov.bw. Check what applies to your passport."
+    },
+    {
+      "icon": "🚗",
+      "title": "By road",
+      "text": "Self-drive trips need a 4x4 and good planning, especially in sandy areas and the wet season."
+    },
+    {
+      "icon": "🧭",
+      "title": "Operators",
+      "text": "Many camps arrange transfers, guides and fees."
+    }
+  ],
+  "itineraries": [
+    {
+      "title": "Chobe and the Falls",
+      "sub": "5 days",
+      "days": [
+        "Arrive in Kasane.",
+        "Chobe boat and game drive.",
+        "Chobe game drive.",
+        "Victoria Falls day trip.",
+        "Depart."
+      ]
+    },
+    {
+      "title": "Delta and Chobe",
+      "sub": "8 days",
+      "days": [
+        "Arrive in Maun.",
+        "Fly to the Delta.",
+        "Mokoro and walks.",
+        "Game drives.",
+        "Fly to Kasane.",
+        "Chobe river safari.",
+        "Chobe game drive.",
+        "Depart."
+      ]
+    },
+    {
+      "title": "Botswana Highlights",
+      "sub": "12 days",
+      "days": [
+        "Arrive in Maun.",
+        "Okavango Delta.",
+        "Delta.",
+        "Moremi.",
+        "Moremi.",
+        "Travel to Makgadikgadi.",
+        "Pans.",
+        "Pans.",
+        "Fly to Kasane.",
+        "Chobe.",
+        "Chobe.",
+        "Depart."
+      ]
+    }
+  ],
+  "stayIntro": "Botswana is known for small, high-quality camps.",
+  "stay": [
+    {
+      "icon": "⛺",
+      "title": "Tented camps",
+      "text": "Small camps in private concessions."
+    },
+    {
+      "icon": "🏨",
+      "title": "Lodges",
+      "text": "Lodges in Maun and Kasane."
+    },
+    {
+      "icon": "🚤",
+      "title": "River lodges",
+      "text": "Lodges on the Chobe River."
+    }
+  ],
+  "prep": [
+    "Check what visa rule applies to your passport.",
+    "Pack neutral colours and layers for cold mornings.",
+    "Ask your doctor about malaria prevention.",
+    "Pack light for small aircraft.",
+    "Carry some pula for small purchases.",
+    "Book camps early for July to October."
+  ],
+  "faqs": [
+    {
+      "q": "When is the best time to visit Botswana?",
+      "a": "May to October for wildlife. The Delta flood peaks from June to August."
+    },
+    {
+      "q": "Do I need a visa?",
+      "a": "Citizens of many countries, including the UK, US and South Africa, can visit for up to 90 days without a visa. Others apply for an e-visa online at evisa.gov.bw. Check what applies to your passport."
+    },
+    {
+      "q": "How many days do I need?",
+      "a": "Five days covers one area, and eight to twelve days covers the main highlights."
+    },
+    {
+      "q": "Can I combine it with Victoria Falls?",
+      "a": "Yes. Chobe is about an hour from Victoria Falls."
+    },
+    {
+      "q": "What currency is used?",
+      "a": "The pula. Some hotels accept US dollars."
+    },
+    {
+      "q": "Should I check current conditions before booking?",
+      "a": "It is sensible to check with your operator for the latest on roads, access and park conditions before you go."
+    }
+  ],
+  "related": [
+    {
+      "href": "/guides/botswana/chobe-national-park",
+      "label": "Chobe National Park",
+      "text": "The elephant capital of Africa."
+    },
+    {
+      "href": "/guides/botswana/okavango-delta",
+      "label": "Okavango Delta",
+      "text": "A UNESCO inland delta explored by mokoro."
+    },
+    {
+      "href": "/guides/botswana/moremi-game-reserve",
+      "label": "Moremi Game Reserve",
+      "text": "Big cats and wild dogs on the delta’s eastern edge."
+    },
+    {
+      "href": "/guides/botswana/makgadikgadi-nxai-pans",
+      "label": "Makgadikgadi and Nxai Pans",
+      "text": "Salt pans, baobabs and zebra migrations."
+    }
+  ],
+  "links": []
+}
 
-export default function BotswanaGuidePage() {
-  const faqSchema = buildFAQSchema(FAQS)
-
+export default function Page() {
   return (
     <main className="min-h-screen bg-stone-50">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      {/* HERO */}
-      <header className="bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 px-6 py-16 text-white">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
-            Southern Africa Travel Guide
-          </p>
-
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
-            Botswana Travel Guide
-          </h1>
-
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50">
-            Discover Botswana's extraordinary wilderness, the Okavango Delta,
-            Chobe River, Kalahari landscapes, wildlife, cultural heritage and
-            unforgettable safari experiences.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3 text-4xl">
-            <span>🐘</span>
-            <span>🦁</span>
-            <span>🦒</span>
-            <span>🦓</span>
-            <span>🦛</span>
-            <span>🐊</span>
-            <span>🛶</span>
-            <span>🏜️</span>
-          </div>
-
-          <div className="mt-8 rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-            <p className="text-sm leading-6 text-green-50">
-              <strong className="text-white">Information status:</strong>{' '}
-              This guide uses information from Botswana's official tourism
-              and government sources together with recognized travel
-              information. Visa requirements, health information, park rules
-              and other time-sensitive requirements should always be verified
-              before travelling.
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <div className="mx-auto max-w-6xl px-6 py-12">
-
-        {/* QUICK FACTS */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Quick Facts"
-            title="Botswana at a Glance"
-            description="Essential information for travelers planning a journey through Botswana."
-          />
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <FactCard
-              emoji="🏙️"
-              title="Capital"
-              value="Gaborone"
-              color="green"
-            />
-
-            <FactCard
-              emoji="🌍"
-              title="Region"
-              value="Southern Africa"
-              color="blue"
-            />
-
-            <FactCard
-              emoji="💰"
-              title="Currency"
-              value="Botswana Pula (BWP)"
-              color="amber"
-            />
-
-            <FactCard
-              emoji="🗣️"
-              title="Languages"
-              value="Setswana and English"
-              color="purple"
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
+        {d.heroImage && (
+          <div className="absolute inset-0">
+            <img
+              src={d.heroImage}
+              alt={d.heroAlt}
+              className="h-full w-full object-cover opacity-40"
             />
           </div>
-        </section>
+        )}
 
-        {/* WHY VISIT */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Discover Botswana"
-            title="Why Visit Botswana?"
-            description="Botswana is known for vast wilderness areas, remarkable wildlife, waterways and distinctive desert landscapes."
-          />
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <FeatureCard
-              emoji="🛶"
-              title="Okavango Delta"
-              text="Explore one of the world's great inland delta systems by mokoro, boat, walking safari and game drive."
-              color="blue"
-            />
-
-            <FeatureCard
-              emoji="🐘"
-              title="Wildlife & Safari"
-              text="Experience elephants, lions, buffalo, giraffes, hippos, predators and exceptional birdlife."
-              color="green"
-            />
-
-            <FeatureCard
-              emoji="🏜️"
-              title="Kalahari Landscapes"
-              text="Discover vast open spaces, salt pans, grasslands, wildlife and unique desert environments."
-              color="amber"
-            />
-          </div>
-        </section>
-
-        {/* TRAVEL PLANNING */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Plan Your Journey"
-            title="Botswana Travel Information"
-            description="Important topics to consider before and during your trip."
-          />
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <GuideCard
-              emoji="🛂"
-              title="Entry & Visa"
-              description="Check current visa requirements and entry formalities for your nationality."
-              color="blue"
-            />
-
-            <GuideCard
-              emoji="📅"
-              title="When to Visit"
-              description="Botswana can be visited throughout the year, with different experiences during wet and dry seasons."
-              color="green"
-            />
-
-            <GuideCard
-              emoji="☀️"
-              title="Weather & Climate"
-              description="Understand seasonal temperatures, rainfall, flooding and wildlife conditions."
-              color="amber"
-            />
-
-            <GuideCard
-              emoji="🐘"
-              title="National Parks & Wildlife"
-              description="Explore Botswana's national parks, reserves and wildlife management areas."
-              color="green"
-            />
-
-            <GuideCard
-              emoji="📍"
-              title="Major Destinations"
-              description="Discover the Okavango Delta, Chobe, Maun, Kasane, Gaborone and other destinations."
-              color="purple"
-            />
-
-            <GuideCard
-              emoji="🦁"
-              title="Safari & Wildlife"
-              description="Plan game drives, walking safaris, boat excursions, mokoro trips and other wildlife experiences."
-              color="red"
-            />
-
-            <GuideCard
-              emoji="🏨"
-              title="Accommodation"
-              description="Choose between hotels, lodges, safari camps, guesthouses and camping options."
-              color="blue"
-            />
-
-            <GuideCard
-              emoji="🚙"
-              title="Transport & Getting Around"
-              description="Understand domestic flights, road travel, transfers, car hire and safari transport."
-              color="amber"
-            />
-
-            <GuideCard
-              emoji="🚌"
-              title="Local & Intercity Transport"
-              description="Learn about public transport, taxis, buses and travel between towns."
-              color="red"
-            />
-
-            <GuideCard
-              emoji="💵"
-              title="Money & Costs"
-              description="Understand Botswana's currency, payments, accommodation and safari budgeting."
-              color="purple"
-            />
-
-            <GuideCard
-              emoji="🩺"
-              title="Health & Safety"
-              description="Check current health recommendations, safety information and emergency arrangements."
-              color="red"
-            />
-
-            <GuideCard
-              emoji="🤝"
-              title="Culture & Etiquette"
-              description="Learn about Botswana's communities, traditions, customs and respectful travel."
-              color="green"
-            />
-
-            <GuideCard
-              emoji="👨‍👩‍👧"
-              title="Travel With Children"
-              description="Consider family accommodation, activities, transfers and safari restrictions."
-              color="blue"
-            />
-
-            <GuideCard
-              emoji="📱"
-              title="Connectivity & Internet"
-              description="Plan mobile communication, internet access and connectivity during your trip."
-              color="purple"
-            />
-
-            <GuideCard
-              emoji="🌱"
-              title="Responsible Tourism"
-              description="Support conservation, local communities and responsible wildlife tourism."
-              color="green"
-            />
-          </div>
-        </section>
-
-        {/* WILDLIFE */}
-        <section className="mb-16 rounded-3xl bg-gradient-to-br from-green-950 to-emerald-800 p-8 text-white sm:p-10">
-          <p className="text-sm font-bold uppercase tracking-widest text-amber-300">
-            Wildlife & Nature
-          </p>
-
-          <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
-            Botswana's Wildlife
-          </h2>
-
-          <p className="mt-4 max-w-3xl leading-7 text-green-50">
-            Botswana protects extensive wilderness areas containing a wide
-            variety of mammals, birds, reptiles and aquatic wildlife.
-            The Okavango, Chobe and Kalahari ecosystems each provide
-            distinctive wildlife experiences.
-          </p>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {ANIMALS.map((a) => (
-              <AnimalCard key={a.name} {...a} />
-            ))}
-          </div>
-        </section>
-
-        {/* MAJOR ATTRACTIONS */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Where to Go"
-            title="Major Attractions"
-            description="Botswana's best-known wildlife areas and heritage sites."
-          />
-
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {ATTRACTIONS.map((a) => (
-              <AttractionCard key={a.name} {...a} />
-            ))}
-          </div>
-        </section>
-
-        {/* OKAVANGO */}
-        <section id="okavango-delta" className="mb-16 scroll-mt-24">
-          <SectionHeading
-            eyebrow="Botswana Icon"
-            title="Okavango Delta"
-            description="A vast inland delta of waterways, islands, wetlands and drylands in northern Botswana."
-          />
-
-          <div className="mt-8 rounded-3xl bg-gradient-to-r from-sky-700 to-cyan-600 p-8 text-white shadow-lg sm:p-10">
-            <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-              <div>
-                <h3 className="text-3xl font-extrabold">
-                  The Okavango Wilderness
-                </h3>
-
-                <p className="mt-4 leading-7 text-cyan-50">
-                  The Okavango Delta is a UNESCO World Heritage Site and a
-                  major wilderness destination. Its waterways, lagoons,
-                  floodplains, islands and surrounding drylands support
-                  exceptional wildlife and birdlife.
-                </p>
-
-                <p className="mt-4 leading-7 text-cyan-50">
-                  Activities can include mokoro excursions, boating, game
-                  drives, walking experiences and birdwatching, depending
-                  on location and season.
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <span className="rounded-full bg-white/15 px-4 py-2 text-sm">
-                    🛶 Mokoro
-                  </span>
-
-                  <span className="rounded-full bg-white/15 px-4 py-2 text-sm">
-                    🐘 Game Viewing
-                  </span>
-
-                  <span className="rounded-full bg-white/15 px-4 py-2 text-sm">
-                    🦅 Birdwatching
-                  </span>
-
-                  <span className="rounded-full bg-white/15 px-4 py-2 text-sm">
-                    🚤 Boat Trips
-                  </span>
-                </div>
-              </div>
-
-              <div className="text-center text-7xl">
-                🛶
-              </div>
-            </div>
-          </div>
-
-          <TripCta place="the Okavango Delta" />
-        </section>
-
-        {/* NATIONAL PARKS */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Nature & Wildlife"
-            title="National Parks & Reserves"
-            description="Botswana's tourism landscape includes national parks, game reserves and wildlife management areas."
-          />
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <DestinationCard
-              emoji="🐘"
-              title="Chobe National Park"
-              description="A major northern wildlife destination famous for elephants, buffalo, river landscapes, birdlife and boat safaris."
-              color="green"
-            />
-
-            <DestinationCard
-              id="moremi-game-reserve"
-              emoji="🌊"
-              title="Moremi Game Reserve"
-              description="A major wildlife area within the Okavango region, combining waterways, floodplains, woodland and dryland habitats."
-              color="blue"
-            />
-
-            <DestinationCard
-              emoji="🏜️"
-              title="Central Kalahari Game Reserve"
-              description="A vast Kalahari wilderness with open landscapes, wildlife and a strong sense of remoteness."
-              color="amber"
-            />
-
-            <DestinationCard
-              emoji="🦓"
-              title="Makgadikgadi & Nxai Pans"
-              description="Large salt-pan landscapes that can transform during rainy periods and attract wildlife and migratory birds."
-              color="purple"
-            />
-
-            <DestinationCard
-              emoji="🌿"
-              title="Northern Tuli Game Reserve"
-              description="A wildlife and wilderness area in eastern Botswana known for dramatic landscapes and safari experiences."
-              color="green"
-            />
-
-            <DestinationCard
-              emoji="🏞️"
-              title="Kgalagadi Transfrontier Park"
-              description="A transfrontier conservation area extending across Botswana and South Africa."
-              color="red"
-            />
-          </div>
-        </section>
-
-        {/* CHOBE */}
-        <section id="chobe-national-park" className="mb-16 scroll-mt-24 rounded-3xl bg-gradient-to-br from-amber-900 via-amber-800 to-orange-700 p-8 text-white sm:p-10">
-          <p className="text-sm font-bold uppercase tracking-widest text-amber-200">
-            Northern Botswana
-          </p>
-
-          <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
-            Chobe National Park
-          </h2>
-
-          <p className="mt-4 max-w-3xl leading-7 text-amber-50">
-            Chobe is one of Botswana's major wildlife destinations. The
-            Chobe River provides an important water source for wildlife,
-            while the surrounding park contains floodplains, woodland,
-            pans and other habitats.
-          </p>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <MiniCard emoji="🐘" text="Elephant Viewing" />
-            <MiniCard emoji="🚤" text="River Cruises" />
-            <MiniCard emoji="🦁" text="Predators" />
-            <MiniCard emoji="🦅" text="Bird Safaris" />
-          </div>
-
-          <TripCta place="Chobe" dark />
-        </section>
-
-        {/* DESTINATIONS */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Places to Explore"
-            title="Major Botswana Destinations"
-            description="Wildlife areas, towns, cultural sites and landscapes to consider when planning your trip."
-          />
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <PlaceCard
-              emoji="🛶"
-              title="Okavango Delta"
-              text="Botswana's famous inland delta and one of the country's most important wilderness destinations."
-            />
-
-            <PlaceCard
-              emoji="🐘"
-              title="Chobe"
-              text="A major wildlife region centred around Chobe National Park and the Chobe River."
-            />
-
-            <PlaceCard
-              emoji="🏙️"
-              title="Gaborone"
-              text="Botswana's capital and an important starting point for exploring the country."
-            />
-
-            <PlaceCard
-              emoji="🦁"
-              title="Maun"
-              text="A major gateway for travelers heading into the Okavango Delta and surrounding safari areas."
-            />
-
-            <PlaceCard
-              emoji="🌊"
-              title="Kasane"
-              text="A northern gateway to Chobe and a useful base for regional travel around the Zambezi area."
-            />
-
-            <PlaceCard
-              emoji="🏜️"
-              title="Makgadikgadi"
-              text="Vast salt-pan landscapes surrounded by grasslands, wildlife areas and distinctive desert scenery."
-            />
-
-            <PlaceCard
-              emoji="🌿"
-              title="Central Kalahari"
-              text="A huge wilderness area offering remote landscapes and wildlife experiences."
-            />
-
-            <PlaceCard
-              id="tsodilo-hills"
-              emoji="🪨"
-              title="Tsodilo Hills"
-              text="An important cultural and heritage landscape in northwestern Botswana."
-            />
-
-            <PlaceCard
-              emoji="🏺"
-              title="Old Palapye"
-              text="A significant historical and archaeological site connected with Botswana's past."
-            />
-          </div>
-        </section>
-
-        {/* MAKGADIKGADI */}
-        <section id="makgadikgadi" className="mb-16 scroll-mt-24 rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-yellow-50 p-8 sm:p-10">
-          <p className="text-sm font-bold uppercase tracking-widest text-amber-700">
-            Kalahari Landscape
-          </p>
-
-          <h2 className="mt-2 text-3xl font-extrabold text-amber-950">
-            Makgadikgadi & Nxai Pans
-          </h2>
-
-          <p className="mt-4 max-w-3xl leading-7 text-amber-900">
-            The Makgadikgadi landscape is one of Botswana's most distinctive
-            environments. Large salt pans, grasslands, baobabs and seasonal
-            water create changing landscapes throughout the year.
-          </p>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <MiniLightCard
-              emoji="🏜️"
-              title="Salt Pans"
-              text="Vast open landscapes shaped by ancient lake systems."
-            />
-
-            <MiniLightCard
-              emoji="🦓"
-              title="Seasonal Wildlife"
-              text="Rainfall can transform the area and attract zebra, wildebeest and other wildlife."
-            />
-
-            <MiniLightCard
-              emoji="🦩"
-              title="Birdlife"
-              text="Wet periods can attract large numbers of flamingos and other birds."
-            />
-          </div>
-        </section>
-
-        {/* CULTURE */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Culture"
-            title="Botswana's Cultural Heritage"
-            description="Botswana's tourism experience also includes communities, traditional knowledge, arts and heritage sites."
-          />
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <FeatureCard
-              emoji="🎨"
-              title="Arts & Crafts"
-              text="Discover indigenous crafts and contemporary artistic traditions in towns, villages and tourism areas."
-              color="amber"
-            />
-
-            <FeatureCard
-              emoji="🤝"
-              title="Cultural Tourism"
-              text="Community-based experiences provide opportunities to learn about local traditions and ways of life."
-              color="green"
-            />
-
-            <FeatureCard
-              emoji="🏺"
-              title="Heritage Sites"
-              text="Explore archaeological and cultural sites including Tsodilo Hills, Old Palapye and other heritage locations."
-              color="purple"
-            />
-          </div>
-        </section>
-
-        {/* WHEN TO VISIT */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Seasonal Planning"
-            title="When to Visit Botswana"
-            description="Botswana offers different travel experiences during its wet and dry seasons."
-          />
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <SeasonCard
-              emoji="🌧️"
-              title="Green / Wet Season"
-              text="Rain transforms landscapes into greener environments. Young animals, vegetation and migratory birds can make this an interesting period for wildlife and photography."
-              color="green"
-            />
-
-            <SeasonCard
-              emoji="☀️"
-              title="Dry Season"
-              text="Water becomes concentrated around permanent rivers and other remaining water sources, which can influence wildlife viewing. The Okavango flood cycle is also an important seasonal factor."
-              color="amber"
-            />
-          </div>
-        </section>
-                
-                <BotswanaBestTime />
-
-        {/* SAFETY */}
-        <section className="mb-16 rounded-3xl border border-amber-200 bg-amber-50 p-8">
-          <div className="flex gap-4">
-            <div className="text-4xl">⚠️</div>
-            <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-amber-700">
-                Important Travel Information
-              </p>
-
-              <h2 className="mt-2 text-2xl font-extrabold text-amber-950">
-                Check Current Entry, Health & Safety Advice
-              </h2>
-
-              <p className="mt-4 leading-7 text-amber-900">
-                Travelers should verify current entry requirements, health
-                recommendations, road conditions, wildlife safety rules and
-                local travel information before departure.
-              </p>
-
-              <p className="mt-4 text-sm font-semibold text-amber-800">
-                OSARE provides travel information but does not replace
-                official government or professional travel advice.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* OFFICIAL INFORMATION */}
-        <section className="mb-16 rounded-3xl border border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 p-8 sm:p-10">
-          <p className="text-sm font-bold uppercase tracking-widest text-green-700">
-            Official Information
-          </p>
-
-          <h2 className="mt-2 text-3xl font-extrabold text-green-950">
-            Official Tourism & Government Information
-          </h2>
-
-          <p className="mt-4 max-w-3xl leading-7 text-green-900">
-            Botswana Tourism Organisation provides official tourism
-            information covering destinations, parks, reserves,
-            accommodation and travel information. Botswana's government
-            provides official immigration and visa information.
-          </p>
-
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            <SourceCard
-              title="Botswana Tourism Organisation"
-              text="Official national tourism organisation providing information about destinations, parks, reserves, accommodation and tourism activities."
-              href="https://www.botswanatourism.co.bw"
-            />
-
-            <SourceCard
-              title="Government of Botswana"
-              text="Official government information, including immigration and tourism visa services."
-              href="https://www.gov.bw"
-            />
-          </div>
-        </section>
-
-        {/* USEFUL CONTACTS */}
-        <section className="mb-12">
-          <SectionHeading
-            eyebrow="Useful Contacts"
-            title="Travel Information Sources"
-            description="Use official sources for current requirements and travel information."
-          />
-
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <ContactCard
-              emoji="🏛️"
-              title="Botswana Tourism Organisation"
-              text="Official tourism information and destination resources."
-              href="https://www.botswanatourism.co.bw"
-            />
-
-            <ContactCard
-              emoji="🛂"
-              title="Immigration"
-              text="Government of Botswana immigration and visa services."
-              href="https://www.gov.bw"
-            />
-
-            <ContactCard
-              emoji="🦁"
-              title="Wildlife Authorities"
-              text="Official information concerning parks, wildlife and conservation."
-            />
-          </div>
-        </section>
-
-        {/* PLAN A TRIP */}
-        <section className="mb-12 rounded-3xl bg-green-900 p-8 text-white sm:p-10">
-          <h2 className="text-3xl font-extrabold">Planning a trip to Botswana?</h2>
-
-          <p className="mt-4 max-w-3xl leading-7 text-green-50">
-            Tell us where you want to go, your dates, group size and budget.
-            We will reply with options and put you in touch with an operator.
-            There is no charge for asking.
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-3">
+        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
+          <div className="max-w-4xl">
             <Link
-              href="/request-a-trip?destination=Botswana"
-              className="rounded-full bg-amber-400 px-6 py-3 font-bold text-green-950 transition hover:bg-amber-300"
+              href="/guides"
+              className="text-sm font-semibold text-amber-300 hover:underline"
             >
-              Request a Botswana trip
+              ← Travel Guides
             </Link>
 
-            <a
-              href="https://wa.me/254758378729?text=Hello%20OSARE%2C%20I%20am%20planning%20a%20trip%20to%20Botswana."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-white/40 px-6 py-3 font-bold text-white transition hover:bg-white/10"
-            >
-              Ask on WhatsApp
-            </a>
+            <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+              Botswana Travel Guide
+            </p>
+
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+              {d.name}
+            </h1>
+
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50 sm:text-xl">
+              {d.intro}
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#plan"
+                className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
+              >
+                Plan this trip
+              </a>
+              <a
+                href="#faq"
+                className="rounded-xl border border-white/30 px-6 py-3 font-semibold hover:bg-white/10"
+              >
+                Common questions
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
+        {/* Information status */}
+        <div className="mb-12 rounded-2xl border border-green-200 bg-green-50 p-6">
+          <p className="text-sm leading-6 text-green-900">
+            <strong>Information status:</strong> Fees, flight schedules, camp
+            openings and access conditions change. Use this page for planning,
+            and confirm current details with your operator and the park
+            authority before you travel.
+          </p>
+        </div>
+
+        {d.notice && (
+          <div className="mb-12 rounded-2xl border border-amber-300 bg-amber-50 p-6">
+            <h2 className="text-lg font-bold text-amber-900">
+              Check current conditions before you plan
+            </h2>
+            <p className="mt-2 leading-7 text-amber-900">{d.notice}</p>
+          </div>
+        )}
+
+        {/* At a glance */}
+        <section className="mb-14">
+          <SectionHeading icon="📌" title={`${d.name} at a Glance`} />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.facts.map((f) => (
+              <FactCard key={f.title} icon={f.icon} title={f.title} value={f.value} />
+            ))}
           </div>
         </section>
 
-        {/* SOURCE RECORD */}
-        <section className="mb-12 rounded-2xl border bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-bold text-gray-900">
-            Botswana Guide Source Record
+        {/* Why visit */}
+        <section className="mb-14">
+          <SectionHeading icon="🌍" title={`Why Visit ${d.shortName}`} />
+
+          <div className="mt-6 space-y-5 text-lg leading-8 text-gray-700">
+            {d.why.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
+          </div>
+        </section>
+
+        {/* What to do */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🧭"
+            title="What to Do"
+            description={d.activitiesIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {d.activities.map((a) => (
+              <InfoCard
+                key={a.title}
+                icon={a.icon}
+                title={a.title}
+                text={a.text}
+                color={a.color}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Photos */}
+        {d.photos.length > 0 && (
+          <section className="mb-14">
+            <SectionHeading icon="📸" title={`${d.shortName} in Pictures`} />
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {d.photos.map((p) => (
+                <PhotoCard key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Highlights */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🦁"
+            title={d.highlightsTitle}
+            description={d.highlightsIntro}
+          />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {d.highlights.map((h) => (
+              <div
+                key={h.title}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <div className="text-2xl">{h.icon}</div>
+                <h3 className="mt-3 font-bold text-gray-900">{h.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{h.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Seasons */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗓️"
+            title="Best Time to Visit"
+            description={d.seasonsIntro}
+          />
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {d.seasons.map((s) => (
+              <div
+                key={s.months}
+                className="rounded-2xl border border-amber-200 bg-amber-50 p-5"
+              >
+                <p className="text-sm font-bold uppercase tracking-wide text-amber-800">
+                  {s.months}
+                </p>
+                <h3 className="mt-1 text-lg font-bold text-gray-900">{s.title}</h3>
+                <p className="mt-2 leading-7 text-gray-700">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Getting there */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🚙"
+            title="How to Get There"
+            description={d.gettingIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {d.getting.map((g) => (
+              <InfoCard
+                key={g.title}
+                icon={g.icon}
+                title={g.title}
+                text={g.text}
+                color="blue"
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Itineraries */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗺️"
+            title="Sample Itineraries"
+            description="Ideas to adapt with your operator. Flight days and weather can change the order."
+          />
+
+          <div className="mt-6 grid gap-5 lg:grid-cols-3">
+            {d.itineraries.map((it) => (
+              <div
+                key={it.title}
+                className="rounded-2xl border border-green-200 bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-xl font-bold text-gray-900">{it.title}</h3>
+                <p className="mt-1 text-sm text-gray-500">{it.sub}</p>
+                <ol className="mt-4 space-y-3">
+                  {it.days.map((day, i) => (
+                    <li key={day} className="flex gap-3 text-sm leading-6 text-gray-700">
+                      <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-green-700 text-xs font-bold text-white">
+                        {i + 1}
+                      </span>
+                      <span>{day}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Where to stay */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🏕️"
+            title="Where to Stay"
+            description={d.stayIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {d.stay.map((s) => (
+              <InfoCard
+                key={s.title}
+                icon={s.icon}
+                title={s.title}
+                text={s.text}
+                color="green"
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Health and packing */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🎒"
+            title="Health, Safety and Packing"
+            description="Simple preparation that makes the trip easier."
+          />
+
+          <div className="mt-6 rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
+            <ul className="space-y-3">
+              {d.prep.map((t) => (
+                <li key={t} className="flex gap-3 leading-7 text-gray-700">
+                  <span className="text-green-700">✔</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mb-14">
+          <SectionHeading icon="❓" title="Common Questions" />
+
+          <div className="mt-6 space-y-3">
+            {d.faqs.map((f) => (
+              <details
+                key={f.q}
+                className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <summary className="cursor-pointer list-none font-semibold text-gray-900">
+                  {f.q}
+                </summary>
+                <p className="mt-3 leading-7 text-gray-700">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* Plan CTA */}
+        <section
+          id="plan"
+          className="mb-14 rounded-3xl bg-green-950 p-8 text-white sm:p-10"
+        >
+          <p className="text-sm font-bold uppercase tracking-widest text-amber-300">
+            Plan your trip
+          </p>
+
+          <h2 className="mt-2 text-3xl font-bold">
+            Ready to plan {d.shortName}?
           </h2>
 
-          <div className="mt-4 space-y-3 text-sm text-gray-600">
-            <p>
-              <strong>Primary tourism source:</strong> Botswana Tourism
-              Organisation
-            </p>
+          <p className="mt-4 max-w-3xl leading-7 text-green-100">
+            Compare tourism businesses on OSARE and send an enquiry on
+            WhatsApp. Tell them your dates and how many days you have, and ask
+            for current park fees and transfer prices.
+          </p>
 
-            <p>
-              <strong>Government source:</strong> Government of Botswana
-            </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/safari"
+              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
+            >
+              Find Travel Providers
+            </Link>
 
-            <p>
-              <strong>Visa information:</strong> Verify current requirements
-              with Botswana immigration before travel.
-            </p>
-
-            <p>
-              <strong>Last reviewed:</strong> September 2026
-            </p>
+            <Link
+              href="/guides"
+              className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
+            >
+              Travel Guides
+            </Link>
           </div>
         </section>
 
-        {/* NAVIGATION */}
+        {/* Related */}
+        <section className="mb-14">
+          <SectionHeading icon="🔗" title="Explore More" />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.related.map((r) => (
+              <Link
+                key={r.href}
+                href={r.href}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <h3 className="font-bold text-green-800">{r.label}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{r.text}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {d.vendors && d.vendors.length > 0 && (
+          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
+            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
+              Book this trek with a vendor on OSARE
+            </h2>
+            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
+              These vendors list this kind of trip. Open a listing to see the
+              details and send an enquiry.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {d.vendors.map((v) => (
+                <Link
+                  key={v.href}
+                  href={v.href}
+                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h3 className="font-bold text-gray-900">{v.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
+                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <GuideTripCta country="Botswana" links={d.links} />
+
         <section className="border-t pt-8">
           <Link
             href="/guides"
-            className="font-bold text-green-700 transition hover:text-green-900 hover:underline"
+            className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
           >
             ← Back to Travel Guides
           </Link>
@@ -829,288 +706,73 @@ export default function BotswanaGuidePage() {
   )
 }
 
-/* ---------- COMPONENTS ---------- */
-
-function SectionHeading({ eyebrow, title, description }) {
+function SectionHeading({ icon, title, description }) {
   return (
     <div>
-      <p className="text-sm font-bold uppercase tracking-widest text-green-700">
-        {eyebrow}
-      </p>
+      <div className="flex items-center gap-3">
+        <span className="text-3xl">{icon}</span>
 
-      <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-        {title}
-      </h2>
-
-      <p className="mt-3 max-w-3xl leading-7 text-gray-600">
-        {description}
-      </p>
-    </div>
-  )
-}
-
-function FactCard({ emoji, title, value, color }) {
-  const colors = {
-    green: 'border-green-200 bg-green-50',
-    blue: 'border-blue-200 bg-blue-50',
-    amber: 'border-amber-200 bg-amber-50',
-    purple: 'border-purple-200 bg-purple-50',
-  }
-
-  return (
-    <div
-      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${colors[color]}`}
-    >
-      <div className="text-3xl">{emoji}</div>
-
-      <h3 className="mt-4 font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-gray-600">{value}</p>
-    </div>
-  )
-}
-
-function FeatureCard({ emoji, title, text, color }) {
-  const colors = {
-    green: 'border-green-200 bg-green-50',
-    blue: 'border-blue-200 bg-blue-50',
-    amber: 'border-amber-200 bg-amber-50',
-    purple: 'border-purple-200 bg-purple-50',
-    red: 'border-red-200 bg-red-50',
-  }
-
-  return (
-    <article
-      className={`rounded-2xl border p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${colors[color]}`}
-    >
-      <div className="text-4xl">{emoji}</div>
-
-      <h3 className="mt-5 text-xl font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-3 leading-7 text-gray-600">{text}</p>
-    </article>
-  )
-}
-
-function GuideCard({ emoji, title, description, color }) {
-  const colors = {
-    green: 'border-green-200 hover:border-green-400',
-    blue: 'border-blue-200 hover:border-blue-400',
-    amber: 'border-amber-200 hover:border-amber-400',
-    purple: 'border-purple-200 hover:border-purple-400',
-    red: 'border-red-200 hover:border-red-400',
-  }
-
-  return (
-    <article
-      className={`rounded-2xl border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${colors[color]}`}
-    >
-      <div className="flex items-start gap-4">
-        <div className="text-3xl">{emoji}</div>
-
-        <div>
-          <h3 className="font-bold text-gray-900">{title}</h3>
-
-          <p className="mt-2 text-sm leading-6 text-gray-600">
-            {description}
-          </p>
-        </div>
+        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+          {title}
+        </h2>
       </div>
+
+      {description && (
+        <p className="mt-3 max-w-3xl leading-7 text-gray-600">
+          {description}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function FactCard({ icon, title, value }) {
+  return (
+    <div className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <div className="text-3xl">{icon}</div>
+
+      <h3 className="mt-4 font-semibold text-gray-900">{title}</h3>
+
+      <p className="mt-2 text-gray-600">{value}</p>
+    </div>
+  )
+}
+
+function InfoCard({ icon, title, text, color }) {
+  const colors = {
+    green: 'border-green-200 bg-green-50',
+    amber: 'border-amber-200 bg-amber-50',
+    blue: 'border-sky-200 bg-sky-50',
+    red: 'border-red-200 bg-red-50',
+    purple: 'border-purple-200 bg-purple-50',
+  }
+
+  return (
+    <article
+      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${
+        colors[color] || colors.green
+      }`}
+    >
+      <div className="text-3xl">{icon}</div>
+
+      <h3 className="mt-4 text-xl font-bold text-gray-900">{title}</h3>
+
+      <p className="mt-3 leading-7 text-gray-700">{text}</p>
     </article>
   )
 }
 
-function AnimalCard({ name, image, credit }) {
+function PhotoCard({ src, alt, caption }) {
   return (
-    <figure className="overflow-hidden rounded-2xl bg-white/10 backdrop-blur">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={image}
-        alt={`${name} in Botswana`}
-        loading="lazy"
-        className="aspect-[4/3] w-full object-cover"
-      />
-
-      <figcaption className="px-4 py-3">
-        <p className="font-semibold">{name}</p>
-        <Credit {...credit} className="text-green-200/80 hover:text-white" />
-      </figcaption>
-    </figure>
-  )
-}
-
-function Credit({ by, license, url, className }) {
-  return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`mt-1 block text-xs ${className}`}
-    >
-      Photo: {by} · {license}
-    </a>
-  )
-}
-
-function AttractionCard({ name, href, image, alt, text, credit }) {
-  return (
-    <article className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-      <a href={href} className="block">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="aspect-[4/3] overflow-hidden">
         <img
-          src={image}
+          src={src}
           alt={alt}
-          loading="lazy"
-          className="aspect-[4/3] w-full object-cover"
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
-      </a>
-
-      <div className="p-6">
-        <h3 className="text-xl font-bold text-gray-900">
-          <a href={href} className="hover:text-green-700">
-            {name}
-          </a>
-        </h3>
-
-        <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
-
-        <a href={href} className="mt-4 inline-block text-sm font-bold text-green-700 hover:underline">
-          Read more →
-        </a>
-
-        <Credit {...credit} className="mt-3 text-gray-400 hover:text-gray-600" />
       </div>
-    </article>
-  )
-}
-
-function DestinationCard({ id, emoji, title, description, color }) {
-  const colors = {
-    green: 'border-green-200 bg-green-50',
-    blue: 'border-blue-200 bg-blue-50',
-    amber: 'border-amber-200 bg-amber-50',
-    purple: 'border-purple-200 bg-purple-50',
-    red: 'border-red-200 bg-red-50',
-  }
-
-  return (
-    <article
-      id={id}
-      className={`scroll-mt-24 rounded-2xl border p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${colors[color]}`}
-    >
-      <div className="text-4xl">{emoji}</div>
-
-      <h3 className="mt-5 text-xl font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-3 leading-7 text-gray-600">{description}</p>
-    </article>
-  )
-}
-
-function PlaceCard({ id, emoji, title, text }) {
-  return (
-    <article id={id} className="scroll-mt-24 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <div className="text-3xl">{emoji}</div>
-
-      <h3 className="mt-4 text-lg font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
-    </article>
-  )
-}
-
-function MiniCard({ emoji, text }) {
-  return (
-    <div className="rounded-2xl bg-white/10 p-5 text-center backdrop-blur">
-      <div className="text-3xl">{emoji}</div>
-      <p className="mt-3 text-sm font-semibold">{text}</p>
-    </div>
-  )
-}
-
-function MiniLightCard({ emoji, title, text }) {
-  return (
-    <div className="rounded-2xl bg-white p-6 shadow-sm">
-      <div className="text-3xl">{emoji}</div>
-
-      <h3 className="mt-4 font-bold text-amber-950">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-amber-900">{text}</p>
-    </div>
-  )
-}
-
-function SeasonCard({ emoji, title, text, color }) {
-  const colors = {
-    green: 'border-green-200 bg-green-50',
-    amber: 'border-amber-200 bg-amber-50',
-  }
-
-  return (
-    <article className={`rounded-2xl border p-7 shadow-sm ${colors[color]}`}>
-      <div className="text-4xl">{emoji}</div>
-
-      <h3 className="mt-5 text-xl font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-3 leading-7 text-gray-600">{text}</p>
-    </article>
-  )
-}
-
-function SourceCard({ title, text, href }) {
-  return (
-    <div className="rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
-      <h3 className="font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
-
-      {href && <ExternalLink href={href} />}
-    </div>
-  )
-}
-
-function ExternalLink({ href }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mt-3 inline-block text-sm font-bold text-green-700 hover:underline"
-    >
-      Visit official website →
-    </a>
-  )
-}
-
-function TripCta({ place, dark }) {
-  return (
-    <div
-      className={`mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl p-5 ${dark ? 'bg-black/20' : 'border border-green-200 bg-white'}`}
-    >
-      <p className={`font-semibold ${dark ? 'text-white' : 'text-gray-900'}`}>
-        Want to visit {place}? Tell us your dates and group size.
-      </p>
-
-      <Link
-        href="/request-a-trip?destination=Botswana"
-        className="rounded-full bg-amber-400 px-5 py-2.5 text-sm font-bold text-green-950 transition hover:bg-amber-300"
-      >
-        Plan this trip
-      </Link>
-    </div>
-  )
-}
-
-function ContactCard({ emoji, title, text, href }) {
-  return (
-    <div className="rounded-2xl border bg-white p-6 shadow-sm">
-      <div className="text-3xl">{emoji}</div>
-
-      <h3 className="mt-4 font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
-
-      {href && <ExternalLink href={href} />}
+      <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
   )
 }
