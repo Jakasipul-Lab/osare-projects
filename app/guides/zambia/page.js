@@ -1,228 +1,704 @@
 import Link from 'next/link'
-import { buildMetadata } from '@/lib/seo'
 import GuideTripCta from '../GuideTripCta'
+import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: "Zambia Travel Guide — Victoria Falls, South Luangwa, Safari & Travel Information | OSARE",
-  description: "Practical Zambia travel information covering Victoria Falls, South Luangwa, Lower Zambezi, Kafue, wildlife, seasons, entry requirements and trip planning.",
+  title: "Zambia Travel Guide: Victoria Falls, South Luangwa, Lower Zambezi & Kafue | OSARE",
+  description: "Plan a trip to Zambia: Victoria Falls and Devil\u2019s Pool, South Luangwa walking safaris, Lower Zambezi canoeing, Kafue and the Kasanka bat migration, with best time, visas and itineraries.",
   path: '/guides/zambia',
 })
 
-export default function ZambiaGuidePage() {
+const d = {
+  "name": "Zambia",
+  "shortName": "Zambia",
+  "intro": "Zambia is one of Africa’s great safari countries. It is the home of the walking safari in South Luangwa, with canoe trips on the Lower Zambezi, the huge and quiet Kafue National Park, and the Zambian side of Victoria Falls with Devil’s Pool, plus one of the biggest mammal gatherings on Earth: millions of fruit bats at Kasanka.",
+  "heroImage": "https://images.unsplash.com/photo-1666732566977-8805c13a6ce2?q=80&w=1600&auto=format&fit=crop",
+  "heroAlt": "Victoria Falls on the Zambezi, Zambia",
+  "facts": [
+    {
+      "icon": "📍",
+      "title": "Location",
+      "value": "Southern Africa, bordering Zimbabwe, Botswana, Namibia, Angola, DR Congo, Tanzania, Malawi and Mozambique"
+    },
+    {
+      "icon": "🏙️",
+      "title": "Capital",
+      "value": "Lusaka"
+    },
+    {
+      "icon": "💦",
+      "title": "Icon",
+      "value": "Victoria Falls and Devil’s Pool"
+    },
+    {
+      "icon": "🥾",
+      "title": "Speciality",
+      "value": "Walking safaris, born in South Luangwa"
+    },
+    {
+      "icon": "🐆",
+      "title": "Valley of the Leopard",
+      "value": "South Luangwa is one of the best places in Africa to see leopards"
+    },
+    {
+      "icon": "🛂",
+      "title": "Visa",
+      "value": "Many nationalities get a visa on arrival or online; KAZA Univisa for Zambia and Zimbabwe"
+    },
+    {
+      "icon": "💵",
+      "title": "Money",
+      "value": "Kwacha; US dollars are widely accepted for tourism"
+    },
+    {
+      "icon": "☀️",
+      "title": "Best months",
+      "value": "May to October"
+    }
+  ],
+  "why": [
+    "Zambia gives you real wilderness without the crowds. Its parks are large and quiet, camps are small, and the guiding is among the best in Africa. South Luangwa is known as the birthplace of the walking safari, and the Lower Zambezi offers canoeing beside elephants.",
+    "It also shares Victoria Falls with Zimbabwe. The Zambian side has the Knife-Edge Bridge and, in the low-water months, a swim in Devil’s Pool on the very edge of the falls.",
+    "Many travellers combine the falls at Livingstone with South Luangwa or the Lower Zambezi, and add Kafue or the Kasanka bat migration for something different."
+  ],
+  "activitiesIntro": "Most trips mix Victoria Falls with one or two safari areas.",
+  "activities": [
+    {
+      "icon": "💦",
+      "title": "See Victoria Falls",
+      "text": "Walk to the Knife-Edge Bridge and, in the low-water months, swim in Devil’s Pool.",
+      "color": "blue"
+    },
+    {
+      "icon": "🥾",
+      "title": "Walking safari",
+      "text": "Walk with an expert guide in South Luangwa, where the walking safari began.",
+      "color": "green"
+    },
+    {
+      "icon": "🛶",
+      "title": "Canoe the Zambezi",
+      "text": "Paddle past hippos and elephants in the Lower Zambezi.",
+      "color": "blue"
+    },
+    {
+      "icon": "🌙",
+      "title": "Night drives",
+      "text": "Look for leopards and other night animals in South Luangwa.",
+      "color": "amber"
+    },
+    {
+      "icon": "🦁",
+      "title": "Kafue wilderness",
+      "text": "Explore Zambia’s largest park and the Busanga Plains with few other visitors.",
+      "color": "green"
+    },
+    {
+      "icon": "🦇",
+      "title": "Bat migration",
+      "text": "Watch millions of fruit bats leave their roost at dusk in Kasanka.",
+      "color": "amber"
+    }
+  ],
+  "photos": [
+    {
+      "src": "https://images.unsplash.com/photo-1666732566977-8805c13a6ce2?q=80&w=800&auto=format&fit=crop",
+      "alt": "Victoria Falls on the Zambezi",
+      "caption": "Victoria Falls, shared by Zambia and Zimbabwe"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1759143861174-74eb31f4ecab?q=80&w=800&auto=format&fit=crop",
+      "alt": "Elephants drinking at a waterhole in the savanna",
+      "caption": "Elephants in South Luangwa"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1552894957-99c6776fbbbc?q=80&w=800&auto=format&fit=crop",
+      "alt": "A leopard resting on a tree branch in South Luangwa",
+      "caption": "A leopard in South Luangwa National Park"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1746977530458-f494ae819cc3?q=80&w=800&auto=format&fit=crop",
+      "alt": "A giraffe eating leaves",
+      "caption": "Giraffes in South Luangwa"
+    }
+  ],
+  "highlightsTitle": "Top Places",
+  "highlightsIntro": "The destinations most visitors include.",
+  "highlights": [
+    {
+      "icon": "💦",
+      "title": "Livingstone and Victoria Falls",
+      "text": "Devil’s Pool and the Knife-Edge Bridge."
+    },
+    {
+      "icon": "🐆",
+      "title": "South Luangwa",
+      "text": "Walking safaris and leopards."
+    },
+    {
+      "icon": "🛶",
+      "title": "Lower Zambezi",
+      "text": "Canoe safaris on the Zambezi."
+    },
+    {
+      "icon": "🦁",
+      "title": "Kafue National Park",
+      "text": "Zambia’s largest park."
+    },
+    {
+      "icon": "🦇",
+      "title": "Kasanka",
+      "text": "The great fruit bat migration."
+    },
+    {
+      "icon": "🏙️",
+      "title": "Lusaka",
+      "text": "The capital and main gateway."
+    }
+  ],
+  "seasonsIntro": "The dry months from May to October are best for wildlife.",
+  "seasons": [
+    {
+      "months": "May to October",
+      "title": "Dry season",
+      "text": "The best time for wildlife. Animals gather at rivers and lagoons, the bush is thinner and days are warm and dry."
+    },
+    {
+      "months": "November to December",
+      "title": "Hot, first rains",
+      "text": "Hot days as the rains begin. Green landscapes and good birding, but some roads and camps become hard to reach."
+    },
+    {
+      "months": "January to April",
+      "title": "Green season",
+      "text": "Lush scenery, fewer visitors and lower prices. Many remote camps close and some roads can be difficult."
+    },
+    {
+      "months": "Year-round",
+      "title": "Victoria Falls",
+      "text": "Water is highest after the rains and lower in the late dry season, so choose by what you want to see."
+    }
+  ],
+  "gettingIntro": "Most visitors fly into Livingstone or Lusaka.",
+  "getting": [
+    {
+      "icon": "✈️",
+      "title": "By air",
+      "text": "Livingstone Airport serves Victoria Falls and Lusaka has the main international airport. Small aircraft link the parks."
+    },
+    {
+      "icon": "🛂",
+      "title": "Visa",
+      "text": "Many nationalities can get a visa on arrival or apply online. The KAZA Univisa costs US$50, is valid 30 days and covers Zambia and Zimbabwe. Check what applies to your passport."
+    },
+    {
+      "icon": "🚗",
+      "title": "By road",
+      "text": "Roads link Lusaka, Livingstone and the main parks. Many visitors prefer a driver-guide or a fly-in safari."
+    },
+    {
+      "icon": "🛩️",
+      "title": "Fly-in camps",
+      "text": "Light aircraft reach remote camps in South Luangwa, the Lower Zambezi and Kafue."
+    }
+  ],
+  "itineraries": [
+    {
+      "title": "Falls and Safari",
+      "sub": "6 days",
+      "days": [
+        "Arrive in Livingstone.",
+        "Victoria Falls and the Knife-Edge Bridge.",
+        "Zambezi cruise or Devil’s Pool.",
+        "Fly to South Luangwa.",
+        "Game drives and a walking safari.",
+        "Fly out."
+      ]
+    },
+    {
+      "title": "Zambia Highlights",
+      "sub": "9 days",
+      "days": [
+        "Arrive in Livingstone.",
+        "Victoria Falls.",
+        "Fly to the Lower Zambezi.",
+        "Canoe safari.",
+        "Game drive.",
+        "Fly to South Luangwa.",
+        "Walking safari.",
+        "Night drive.",
+        "Depart from Lusaka."
+      ]
+    },
+    {
+      "title": "Wild Zambia",
+      "sub": "12 days",
+      "days": [
+        "Arrive in Livingstone.",
+        "Victoria Falls.",
+        "Fly to Kafue.",
+        "Kafue game drives.",
+        "Busanga Plains.",
+        "Fly to the Lower Zambezi.",
+        "Canoeing.",
+        "Fly to South Luangwa.",
+        "Walking safari.",
+        "Night drive.",
+        "Game drives.",
+        "Depart from Lusaka."
+      ]
+    }
+  ],
+  "stayIntro": "Zambia is known for small, high-quality safari camps.",
+  "stay": [
+    {
+      "icon": "⛺",
+      "title": "Bush camps",
+      "text": "Small tented camps with expert guides."
+    },
+    {
+      "icon": "🏨",
+      "title": "Lodges",
+      "text": "Lodges in Livingstone and near the park gates."
+    },
+    {
+      "icon": "🚤",
+      "title": "River camps",
+      "text": "Camps on the Zambezi with boat and canoe trips."
+    }
+  ],
+  "prep": [
+    "Carry some US dollars in small notes, plus kwacha for local costs.",
+    "Check which visa applies to your passport before you fly.",
+    "Pack neutral colours, a hat and sun protection.",
+    "Ask your doctor about malaria prevention.",
+    "Pack light for small aircraft.",
+    "Book camps early for July to October."
+  ],
+  "faqs": [
+    {
+      "q": "When is the best time to visit Zambia?",
+      "a": "May to October for wildlife. Victoria Falls is highest after the rains and Devil’s Pool is open in the low-water months."
+    },
+    {
+      "q": "Do I need a visa?",
+      "a": "Many nationalities can get one on arrival or online. The KAZA Univisa covers Zambia and Zimbabwe for US$50."
+    },
+    {
+      "q": "What is Zambia best known for?",
+      "a": "Walking safaris in South Luangwa, canoe safaris on the Zambezi, Victoria Falls and wild, uncrowded parks."
+    },
+    {
+      "q": "How many days do I need?",
+      "a": "Three days covers Victoria Falls. A week adds one safari park, and ten days or more can add two or three."
+    },
+    {
+      "q": "Can I visit Zambia and Zimbabwe together?",
+      "a": "Yes. The KAZA Univisa allows multiple entries between the two countries for 30 days."
+    },
+    {
+      "q": "Should I check current conditions before booking?",
+      "a": "It is sensible to check with your operator for the latest on roads, access and park conditions before you go."
+    }
+  ],
+  "related": [
+    {
+      "href": "/guides/zambia/livingstone-victoria-falls",
+      "label": "Livingstone and Victoria Falls",
+      "text": "Devil’s Pool, the Knife-Edge Bridge and the Zambezi."
+    },
+    {
+      "href": "/guides/zambia/south-luangwa-national-park",
+      "label": "South Luangwa",
+      "text": "The home of the walking safari."
+    },
+    {
+      "href": "/guides/zambia/lower-zambezi-national-park",
+      "label": "Lower Zambezi",
+      "text": "Canoe safaris opposite Mana Pools."
+    },
+    {
+      "href": "/guides/zambia/kafue-national-park",
+      "label": "Kafue National Park",
+      "text": "Zambia’s largest park and the Busanga Plains."
+    }
+  ],
+  "links": []
+}
+
+export default function Page() {
   return (
     <main className="min-h-screen bg-stone-50">
-      {/* HERO */}
-      <header className="bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 px-6 py-16 text-white">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
-            Southern Africa Travel Guide
-          </p>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
+        {d.heroImage && (
+          <div className="absolute inset-0">
+            <img
+              src={d.heroImage}
+              alt={d.heroAlt}
+              className="h-full w-full object-cover opacity-40"
+            />
+          </div>
+        )}
 
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
-            Zambia Travel Guide
-          </h1>
+        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
+          <div className="max-w-4xl">
+            <Link
+              href="/guides"
+              className="text-sm font-semibold text-amber-300 hover:underline"
+            >
+              ← Travel Guides
+            </Link>
 
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50">
-            {"Victoria Falls, walking safaris in South Luangwa, canoeing on the Lower Zambezi and some of Africa's least crowded wilderness."}
-          </p>
-
-          <div className="mt-8 rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-            <p className="text-sm leading-6 text-green-50">
-              <strong className="text-white">Information status:</strong>{' '}
-              Visa requirements, park fees, health advice and other
-              time-sensitive details should always be checked with official
-              sources before travelling.
+            <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+              Zambia Travel Guide
             </p>
+
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+              {d.name}
+            </h1>
+
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50 sm:text-xl">
+              {d.intro}
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#plan"
+                className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
+              >
+                Plan this trip
+              </a>
+              <a
+                href="#faq"
+                className="rounded-xl border border-white/30 px-6 py-3 font-semibold hover:bg-white/10"
+              >
+                Common questions
+              </a>
+            </div>
           </div>
         </div>
-      </header>
+      </section>
 
       <div className="mx-auto max-w-6xl px-6 py-12">
-        {/* QUICK FACTS */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Quick Facts"
-            title="Zambia at a Glance"
-            description="Essential information for travellers planning a journey through Zambia."
-          />
+        {/* Information status */}
+        <div className="mb-12 rounded-2xl border border-green-200 bg-green-50 p-6">
+          <p className="text-sm leading-6 text-green-900">
+            <strong>Information status:</strong> Fees, flight schedules, camp
+            openings and access conditions change. Use this page for planning,
+            and confirm current details with your operator and the park
+            authority before you travel.
+          </p>
+        </div>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <FactCard emoji="🏙️" title="Capital" value="Lusaka" />
-            <FactCard emoji="🌍" title="Region" value="Southern Africa" />
-            <FactCard emoji="💰" title="Currency" value="Zambian Kwacha (ZMW)" />
-            <FactCard emoji="🗣️" title="Languages" value="English (official), Bemba, Nyanja, Tonga, Lozi and others" />
+        {d.notice && (
+          <div className="mb-12 rounded-2xl border border-amber-300 bg-amber-50 p-6">
+            <h2 className="text-lg font-bold text-amber-900">
+              Check current conditions before you plan
+            </h2>
+            <p className="mt-2 leading-7 text-amber-900">{d.notice}</p>
+          </div>
+        )}
+
+        {/* At a glance */}
+        <section className="mb-14">
+          <SectionHeading icon="📌" title={`${d.name} at a Glance`} />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.facts.map((f) => (
+              <FactCard key={f.title} icon={f.icon} title={f.title} value={f.value} />
+            ))}
           </div>
         </section>
 
-        {/* WHY VISIT */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Discover Zambia"
-            title="Why Visit Zambia?"
-            description="Highlights that bring travellers to Zambia."
-          />
+        {/* Why visit */}
+        <section className="mb-14">
+          <SectionHeading icon="🌍" title={`Why Visit ${d.shortName}`} />
 
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <FeatureCard
-              emoji="💦"
-              title="Victoria Falls"
-              text="Mosi-oa-Tunya, one of the largest waterfalls in the world, shared with Zimbabwe and reached from Livingstone."
-              color="blue"
-            />
-
-            <FeatureCard
-              emoji="🚶"
-              title="Walking Safaris"
-              text="South Luangwa is widely known for guided walking safaris alongside game drives."
-              color="green"
-            />
-
-            <FeatureCard
-              emoji="🛶"
-              title="River Safaris"
-              text="Canoe and boat trips on the Zambezi and Luangwa rivers bring you close to elephants and hippos."
-              color="amber"
-            />
+          <div className="mt-6 space-y-5 text-lg leading-8 text-gray-700">
+            {d.why.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
           </div>
         </section>
 
-        {/* NATIONAL PARKS */}
-        <section className="mb-16">
+        {/* What to do */}
+        <section className="mb-14">
           <SectionHeading
-            eyebrow="Nature & Wildlife"
-            title="National Parks & Reserves"
-            description="The main wildlife areas to consider when planning a Zambia safari."
+            icon="🧭"
+            title="What to Do"
+            description={d.activitiesIntro}
           />
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <DestinationCard
-              id="south-luangwa"
-              emoji="🐆"
-              title="South Luangwa National Park"
-              description="Known for leopards, large hippo and crocodile populations along the Luangwa River, and walking safaris. Main gateway: Mfuwe."
-              color="green"
-            />
-
-            <DestinationCard
-              id="lower-zambezi"
-              emoji="🛶"
-              title="Lower Zambezi National Park"
-              description="Riverside park opposite Zimbabwe's Mana Pools, visited by canoe, boat and game drive."
-              color="blue"
-            />
-
-            <DestinationCard
-              id="kafue"
-              emoji="🌿"
-              title="Kafue National Park"
-              description="Zambia's largest national park, with the Busanga Plains in the north and varied wildlife."
-              color="amber"
-            />
-
-            <DestinationCard
-              id="liuwa-plain"
-              emoji="🦓"
-              title="Liuwa Plain National Park"
-              description="Remote western plains with a seasonal wildebeest migration at the start of the rains."
-              color="purple"
-            />
-
-            <DestinationCard
-              id="kasanka"
-              emoji="🦇"
-              title="Kasanka National Park"
-              description="Small park famous for a seasonal fruit bat gathering, usually from late October to December."
-              color="red"
-            />
-
-            <DestinationCard
-              id="bangweulu"
-              emoji="🦩"
-              title="Bangweulu Wetlands"
-              description="Vast wetlands known to birdwatchers as a place to see the shoebill."
-              color="green"
-            />
-          </div>
-
-          <TripNudge country="Zambia" />
-        </section>
-
-        {/* DESTINATIONS */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Places to Explore"
-            title="Major Zambia Destinations"
-            description="Towns, lakes and landscapes to include in your route."
-          />
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <PlaceCard emoji="🏙️" title="Lusaka" text="The capital and main international arrival point." />
-            <PlaceCard emoji="💦" title="Livingstone" text="Town beside Victoria Falls and the base for the falls and Zambezi activities." />
-            <PlaceCard emoji="🐆" title="Mfuwe" text="Gateway town and airport for South Luangwa." />
-            <PlaceCard emoji="🌊" title="Lake Kariba" text="Large man-made lake on the Zimbabwe border, for boating and fishing." />
-            <PlaceCard emoji="🏞️" title="Lake Tanganyika" text="Deep lake in the far north, reached via Mpulungu." />
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {d.activities.map((a) => (
+              <InfoCard
+                key={a.title}
+                icon={a.icon}
+                title={a.title}
+                text={a.text}
+                color={a.color}
+              />
+            ))}
           </div>
         </section>
 
-        {/* WHEN TO VISIT */}
-        <section className="mb-16">
+        {/* Photos */}
+        {d.photos.length > 0 && (
+          <section className="mb-14">
+            <SectionHeading icon="📸" title={`${d.shortName} in Pictures`} />
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {d.photos.map((p) => (
+                <PhotoCard key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Highlights */}
+        <section className="mb-14">
           <SectionHeading
-            eyebrow="Seasonal Planning"
-            title="When to Visit Zambia"
-            description="Zambia has a wet season and a dry season, and each suits different trips."
+            icon="🦁"
+            title={d.highlightsTitle}
+            description={d.highlightsIntro}
           />
 
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <SeasonCard emoji="🌧️" title="Green / Wet Season" text="November to April. Landscapes turn green and birdlife is at its best. Some remote camps close and some roads become difficult." color="green" />
-            <SeasonCard emoji="☀️" title="Dry Season" text="May to October. Vegetation thins and wildlife gathers near water, which is usually the main safari season. Victoria Falls has the most water around March to May." color="amber" />
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {d.highlights.map((h) => (
+              <div
+                key={h.title}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <div className="text-2xl">{h.icon}</div>
+                <h3 className="mt-3 font-bold text-gray-900">{h.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{h.text}</p>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* SAFETY */}
-        <section className="mb-16 rounded-3xl border border-amber-200 bg-amber-50 p-8">
-          <p className="text-sm font-bold uppercase tracking-widest text-amber-700">
-            Important Travel Information
+        {/* Seasons */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗓️"
+            title="Best Time to Visit"
+            description={d.seasonsIntro}
+          />
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {d.seasons.map((s) => (
+              <div
+                key={s.months}
+                className="rounded-2xl border border-amber-200 bg-amber-50 p-5"
+              >
+                <p className="text-sm font-bold uppercase tracking-wide text-amber-800">
+                  {s.months}
+                </p>
+                <h3 className="mt-1 text-lg font-bold text-gray-900">{s.title}</h3>
+                <p className="mt-2 leading-7 text-gray-700">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Getting there */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🚙"
+            title="How to Get There"
+            description={d.gettingIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {d.getting.map((g) => (
+              <InfoCard
+                key={g.title}
+                icon={g.icon}
+                title={g.title}
+                text={g.text}
+                color="blue"
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Itineraries */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗺️"
+            title="Sample Itineraries"
+            description="Ideas to adapt with your operator. Flight days and weather can change the order."
+          />
+
+          <div className="mt-6 grid gap-5 lg:grid-cols-3">
+            {d.itineraries.map((it) => (
+              <div
+                key={it.title}
+                className="rounded-2xl border border-green-200 bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-xl font-bold text-gray-900">{it.title}</h3>
+                <p className="mt-1 text-sm text-gray-500">{it.sub}</p>
+                <ol className="mt-4 space-y-3">
+                  {it.days.map((day, i) => (
+                    <li key={day} className="flex gap-3 text-sm leading-6 text-gray-700">
+                      <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-green-700 text-xs font-bold text-white">
+                        {i + 1}
+                      </span>
+                      <span>{day}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Where to stay */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🏕️"
+            title="Where to Stay"
+            description={d.stayIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {d.stay.map((s) => (
+              <InfoCard
+                key={s.title}
+                icon={s.icon}
+                title={s.title}
+                text={s.text}
+                color="green"
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Health and packing */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🎒"
+            title="Health, Safety and Packing"
+            description="Simple preparation that makes the trip easier."
+          />
+
+          <div className="mt-6 rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
+            <ul className="space-y-3">
+              {d.prep.map((t) => (
+                <li key={t} className="flex gap-3 leading-7 text-gray-700">
+                  <span className="text-green-700">✔</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mb-14">
+          <SectionHeading icon="❓" title="Common Questions" />
+
+          <div className="mt-6 space-y-3">
+            {d.faqs.map((f) => (
+              <details
+                key={f.q}
+                className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <summary className="cursor-pointer list-none font-semibold text-gray-900">
+                  {f.q}
+                </summary>
+                <p className="mt-3 leading-7 text-gray-700">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* Plan CTA */}
+        <section
+          id="plan"
+          className="mb-14 rounded-3xl bg-green-950 p-8 text-white sm:p-10"
+        >
+          <p className="text-sm font-bold uppercase tracking-widest text-amber-300">
+            Plan your trip
           </p>
 
-          <h2 className="mt-2 text-2xl font-extrabold text-amber-950">
-            Check Current Entry, Health & Safety Advice
+          <h2 className="mt-2 text-3xl font-bold">
+            Ready to plan {d.shortName}?
           </h2>
 
-          <p className="mt-4 leading-7 text-amber-900">
-            Verify current entry requirements, malaria and vaccination advice,
-            road conditions and park rules before departure.
+          <p className="mt-4 max-w-3xl leading-7 text-green-100">
+            Compare tourism businesses on OSARE and send an enquiry on
+            WhatsApp. Tell them your dates and how many days you have, and ask
+            for current park fees and transfer prices.
           </p>
 
-          <p className="mt-4 text-sm font-semibold text-amber-800">
-            OSARE provides travel information but does not replace official
-            government or professional travel advice.
-          </p>
-        </section>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/safari"
+              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
+            >
+              Find Travel Providers
+            </Link>
 
-        <GuideTripCta
-          country="Zambia"
-          links={[
-            { label: 'Zambia Tourism Agency', href: 'https://www.zambiatourism.com' },
-            { label: 'Zambia Department of Immigration', href: 'https://www.zambiaimmigration.gov.zm' },
-          ]}
-        />
-
-        {/* SOURCE RECORD */}
-        <section className="mb-12 rounded-2xl border bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-bold text-gray-900">Zambia Guide Source Record</h2>
-
-          <div className="mt-4 space-y-3 text-sm text-gray-600">
-            <p><strong>Primary tourism source:</strong> Zambia Tourism Agency</p>
-            <p><strong>Visa information:</strong> Verify current requirements with the Zambia Department of Immigration before travel.</p>
-            <p><strong>Last reviewed:</strong> October 2026</p>
+            <Link
+              href="/guides"
+              className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
+            >
+              Travel Guides
+            </Link>
           </div>
         </section>
 
-        {/* NAVIGATION */}
+        {/* Related */}
+        <section className="mb-14">
+          <SectionHeading icon="🔗" title="Explore More" />
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.related.map((r) => (
+              <Link
+                key={r.href}
+                href={r.href}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <h3 className="font-bold text-green-800">{r.label}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{r.text}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {d.vendors && d.vendors.length > 0 && (
+          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
+            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
+              Book this trek with a vendor on OSARE
+            </h2>
+            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
+              These vendors list this kind of trip. Open a listing to see the
+              details and send an enquiry.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {d.vendors.map((v) => (
+                <Link
+                  key={v.href}
+                  href={v.href}
+                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h3 className="font-bold text-gray-900">{v.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
+                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <GuideTripCta country="Zambia" links={d.links} />
+
         <section className="border-t pt-8">
           <Link
             href="/guides"
-            className="font-bold text-green-700 transition hover:text-green-900 hover:underline"
+            className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
           >
             ← Back to Travel Guides
           </Link>
@@ -232,88 +708,73 @@ export default function ZambiaGuidePage() {
   )
 }
 
-/* ---------- COMPONENTS ---------- */
-
-const COLORS = {
-  green: 'border-green-200 bg-green-50',
-  blue: 'border-blue-200 bg-blue-50',
-  amber: 'border-amber-200 bg-amber-50',
-  purple: 'border-purple-200 bg-purple-50',
-  red: 'border-red-200 bg-red-50',
-}
-
-function SectionHeading({ eyebrow, title, description }) {
+function SectionHeading({ icon, title, description }) {
   return (
     <div>
-      <p className="text-sm font-bold uppercase tracking-widest text-green-700">{eyebrow}</p>
-      <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">{title}</h2>
-      <p className="mt-3 max-w-3xl leading-7 text-gray-600">{description}</p>
+      <div className="flex items-center gap-3">
+        <span className="text-3xl">{icon}</span>
+
+        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+          {title}
+        </h2>
+      </div>
+
+      {description && (
+        <p className="mt-3 max-w-3xl leading-7 text-gray-600">
+          {description}
+        </p>
+      )}
     </div>
   )
 }
 
-function FactCard({ emoji, title, value }) {
+function FactCard({ icon, title, value }) {
   return (
-    <div className="rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
-      <div className="text-3xl">{emoji}</div>
-      <h3 className="mt-4 font-bold text-gray-900">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-gray-600">{value}</p>
+    <div className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <div className="text-3xl">{icon}</div>
+
+      <h3 className="mt-4 font-semibold text-gray-900">{title}</h3>
+
+      <p className="mt-2 text-gray-600">{value}</p>
     </div>
   )
 }
 
-function FeatureCard({ emoji, title, text, color }) {
+function InfoCard({ icon, title, text, color }) {
+  const colors = {
+    green: 'border-green-200 bg-green-50',
+    amber: 'border-amber-200 bg-amber-50',
+    blue: 'border-sky-200 bg-sky-50',
+    red: 'border-red-200 bg-red-50',
+    purple: 'border-purple-200 bg-purple-50',
+  }
+
   return (
-    <article className={`rounded-2xl border p-7 shadow-sm ${COLORS[color]}`}>
-      <div className="text-4xl">{emoji}</div>
-      <h3 className="mt-5 text-xl font-bold text-gray-900">{title}</h3>
-      <p className="mt-3 leading-7 text-gray-600">{text}</p>
+    <article
+      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${
+        colors[color] || colors.green
+      }`}
+    >
+      <div className="text-3xl">{icon}</div>
+
+      <h3 className="mt-4 text-xl font-bold text-gray-900">{title}</h3>
+
+      <p className="mt-3 leading-7 text-gray-700">{text}</p>
     </article>
   )
 }
 
-function DestinationCard({ id, emoji, title, description, color }) {
+function PhotoCard({ src, alt, caption }) {
   return (
-    <article id={id} className={`scroll-mt-24 rounded-2xl border p-7 shadow-sm ${COLORS[color]}`}>
-      <div className="text-4xl">{emoji}</div>
-      <h3 className="mt-5 text-xl font-bold text-gray-900">{title}</h3>
-      <p className="mt-3 leading-7 text-gray-600">{description}</p>
-    </article>
-  )
-}
-
-function PlaceCard({ emoji, title, text }) {
-  return (
-    <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-      <div className="text-3xl">{emoji}</div>
-      <h3 className="mt-4 text-lg font-bold text-gray-900">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
-    </article>
-  )
-}
-
-function SeasonCard({ emoji, title, text, color }) {
-  return (
-    <article className={`rounded-2xl border p-7 shadow-sm ${COLORS[color]}`}>
-      <div className="text-4xl">{emoji}</div>
-      <h3 className="mt-5 text-xl font-bold text-gray-900">{title}</h3>
-      <p className="mt-3 leading-7 text-gray-600">{text}</p>
-    </article>
-  )
-}
-
-function TripNudge({ country }) {
-  return (
-    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-green-200 bg-white p-5">
-      <p className="font-semibold text-gray-900">
-        Want to visit these parks? Tell us your dates and group size.
-      </p>
-      <Link
-        href={`/request-a-trip?destination=${country}`}
-        className="rounded-full bg-amber-400 px-5 py-2.5 text-sm font-bold text-green-950 transition hover:bg-amber-300"
-      >
-        Plan this trip
-      </Link>
+    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="aspect-[4/3] overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+      </div>
+      <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
   )
 }
