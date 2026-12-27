@@ -1,190 +1,185 @@
 import Link from 'next/link'
-import GuideTripCta from '../GuideTripCta'
+import GuideTripCta from '../../GuideTripCta'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: "Angola Travel Guide: Kalandula Falls, Kissama, Iona & Lubango | OSARE",
-  description: "Plan a trip to Angola: Kalandula Falls, Kissama National Park, Miradouro da Lua, Tundavala Gap and Iona National Park, with best time, entry rules and itineraries.",
-  path: '/guides/angola',
+  title: "Kalandula Falls Angola: One of Africa\u2019s Biggest Waterfalls | OSARE",
+  description: "Visit Kalandula Falls in Angola: a 105 m high, 400 m wide waterfall in Malanje, with how to get there from Luanda, best time and tips.",
+  path: '/guides/angola/kalandula-falls',
 })
 
 const d = {
-  "name": "Angola",
-  "shortName": "Angola",
-  "intro": "Angola is a large Atlantic-coast country with few visitors and a lot to see: one of Africa’s biggest waterfalls, desert dunes that meet the ocean, safari parks being restocked, cliffs that look like the moon and a high escarpment above Lubango.",
-  "heroImage": "https://images.unsplash.com/photo-1543161949-1f9193812ce8?q=80&w=1600&auto=format&fit=crop",
-  "heroAlt": "A mountain landscape in Angola",
+  "name": "Kalandula Falls",
+  "shortName": "Kalandula Falls",
+  "intro": "Kalandula Falls in Malanje Province is one of the largest waterfalls in Africa by volume. About 105 m high and roughly 400 m wide, it sits in the green interior, and relatively few visitors make the journey.",
+  "heroImage": "https://images.unsplash.com/photo-1636500894873-23a208a812b4?q=80&w=1600&auto=format&fit=crop",
+  "heroAlt": "A road in Serra da Leba with hills and open countryside",
   "facts": [
     {
       "icon": "📍",
       "title": "Location",
-      "value": "South-west Africa, on the Atlantic coast"
+      "value": "Malanje Province, north-west Angola"
     },
     {
-      "icon": "🏙️",
-      "title": "Capital",
-      "value": "Luanda"
+      "icon": "📏",
+      "title": "Height",
+      "value": "About 105 m"
     },
     {
-      "icon": "🗣️",
-      "title": "Language",
-      "value": "Portuguese"
+      "icon": "↔️",
+      "title": "Width",
+      "value": "About 400 m"
     },
     {
-      "icon": "💵",
-      "title": "Currency",
-      "value": "Kwanza (AOA)"
+      "icon": "🌊",
+      "title": "River",
+      "value": "Lucala River"
     },
     {
-      "icon": "💦",
-      "title": "Kalandula Falls",
-      "value": "About 105 m high and 400 m wide"
+      "icon": "🚗",
+      "title": "From Luanda",
+      "value": "A long drive on the main road inland"
     },
     {
-      "icon": "🦒",
-      "title": "Wildlife",
-      "value": "Kissama and Iona national parks"
+      "icon": "👥",
+      "title": "Visitors",
+      "value": "Few, compared with Victoria Falls"
     },
     {
-      "icon": "🛂",
-      "title": "Entry",
-      "value": "Many nationalities, including the US, UK and Canada, can visit visa-free for tourism for up to 30 days per entry (90 days per year). Others apply for an e-visa on the official portal. Rules can change, so check before you book."
+      "icon": "🌧️",
+      "title": "Best flow",
+      "value": "After the rainy season"
     },
     {
       "icon": "☀️",
       "title": "Best months",
-      "value": "May to October"
+      "value": "April to August for access"
     }
   ],
   "why": [
-    "Angola is still little visited, so you often have the sights to yourself. The scenery runs from tropical waterfalls in the north to Namib Desert dunes in the south.",
-    "Safari is possible close to the capital in Kissama National Park, and in the far south Iona National Park is a desert wilderness that continues into Namibia.",
-    "Travel takes planning because distances are long and the tourism industry is young, so most visitors book a local operator."
+    "Kalandula is as high as Victoria Falls and almost as wide, but there are very few other visitors. You can stand close to the edge of the cascade and take your time.",
+    "The surrounding area has green hills, a spiritual significance for local people, and the dark rock towers of Pungo Andongo not far away.",
+    "There is still only one major road from Luanda, so most people visit on a guided day trip or an overnight stay."
   ],
-  "activitiesIntro": "Most trips combine a few highlights with a base in Luanda.",
+  "activitiesIntro": "Allow a full day, or stay one night.",
   "activities": [
     {
       "icon": "💦",
-      "title": "Kalandula Falls",
-      "text": "See one of Africa’s biggest waterfalls.",
+      "title": "Viewpoints",
+      "text": "Look at the whole curtain of water.",
       "color": "blue"
     },
     {
-      "icon": "🦒",
-      "title": "Safari",
-      "text": "Go on game drives in Kissama.",
+      "icon": "📷",
+      "title": "Photography",
+      "text": "Capture the spray and the rainbow.",
+      "color": "amber"
+    },
+    {
+      "icon": "🚶",
+      "title": "Walk near the falls",
+      "text": "Explore the paths around the edge.",
       "color": "green"
     },
     {
-      "icon": "🌅",
-      "title": "Miradouro da Lua",
-      "text": "Watch the cliffs glow at sunset.",
+      "icon": "🪨",
+      "title": "Pungo Andongo",
+      "text": "Visit the black rock formations nearby.",
       "color": "amber"
     },
     {
-      "icon": "⛰️",
-      "title": "Tundavala Gap",
-      "text": "Look out over the escarpment near Lubango.",
-      "color": "amber"
+      "icon": "🌿",
+      "title": "Countryside",
+      "text": "Drive through green interior.",
+      "color": "green"
     },
     {
-      "icon": "🏜️",
-      "title": "Iona desert",
-      "text": "Explore the Namib coast by 4x4.",
-      "color": "amber"
-    },
-    {
-      "icon": "🏖️",
-      "title": "Beaches",
-      "text": "Relax on the coast around Luanda.",
+      "icon": "🧭",
+      "title": "Local culture",
+      "text": "Learn about the falls’ meaning.",
       "color": "blue"
     }
   ],
   "photos": [
     {
-      "src": "https://images.unsplash.com/photo-1543161949-1f9193812ce8?q=80&w=800&auto=format&fit=crop",
-      "alt": "A mountain landscape in Angola",
-      "caption": "Mountain scenery in Angola"
-    },
-    {
       "src": "https://images.unsplash.com/photo-1636500894873-23a208a812b4?q=80&w=800&auto=format&fit=crop",
       "alt": "A road in Serra da Leba with hills and open countryside",
-      "caption": "The Serra da Leba area"
+      "caption": "Angolan countryside"
     },
     {
-      "src": "https://images.unsplash.com/photo-1518522033723-b802be6cd7de?q=80&w=800&auto=format&fit=crop",
-      "alt": "A brown rock formation in Angola",
-      "caption": "Rock formations in Angola"
+      "src": "https://images.unsplash.com/photo-1613908853317-8606178b3e81?q=80&w=800&auto=format&fit=crop",
+      "alt": "Green grass field near a body of water",
+      "caption": "Green interior landscape"
     },
     {
-      "src": "https://images.unsplash.com/photo-1749918486355-28a878befb57?q=80&w=800&auto=format&fit=crop",
-      "alt": "People walking on a beach on a sunny day",
-      "caption": "An Angolan beach"
+      "src": "https://images.unsplash.com/photo-1520709087497-0749666fe1d2?q=80&w=800&auto=format&fit=crop",
+      "alt": "Aerial view of houses near water",
+      "caption": "Water and settlements in Angola"
     }
   ],
-  "highlightsTitle": "Top Places",
-  "highlightsIntro": "The destinations most visitors include.",
+  "highlightsTitle": "What You Can See",
+  "highlightsIntro": "A huge waterfall and green hills.",
   "highlights": [
     {
       "icon": "💦",
-      "title": "Kalandula Falls",
-      "text": "A huge waterfall in Malanje."
+      "title": "The main falls",
+      "text": "A wide curtain of water."
     },
     {
-      "icon": "🦒",
-      "title": "Kissama National Park",
-      "text": "Safari near Luanda."
+      "icon": "🌈",
+      "title": "Spray and rainbows",
+      "text": "In sunlight."
     },
     {
-      "icon": "🌅",
-      "title": "Miradouro da Lua",
-      "text": "Moon-like cliffs."
+      "icon": "🪨",
+      "title": "Pungo Andongo",
+      "text": "Black rock towers."
     },
     {
-      "icon": "⛰️",
-      "title": "Tundavala Gap",
-      "text": "A great escarpment."
+      "icon": "🌿",
+      "title": "Green hills",
+      "text": "Around the river."
     },
     {
-      "icon": "🏜️",
-      "title": "Iona National Park",
-      "text": "Desert wilderness."
+      "icon": "🚗",
+      "title": "The drive",
+      "text": "Through the interior."
     },
     {
-      "icon": "🏙️",
-      "title": "Luanda",
-      "text": "The capital."
+      "icon": "🏘️",
+      "title": "Local villages",
+      "text": "On the way."
     }
   ],
-  "seasonsIntro": "The dry season from May to October is best for most trips.",
+  "seasonsIntro": "The falls are fullest after the rains, while roads are easiest in the dry season.",
   "seasons": [
     {
+      "months": "After the rainy season",
+      "title": "Fullest flow",
+      "text": "The most water over the falls."
+    },
+    {
       "months": "May to October",
-      "title": "Dry season (cacimbo)",
-      "text": "The best time to travel: cooler and drier, with good roads and clear days."
-    },
-    {
-      "months": "July to October",
-      "title": "Wildlife",
-      "text": "Animals gather around water in Kissama, so game viewing is at its best."
-    },
-    {
-      "months": "After the rains",
-      "title": "Waterfalls",
-      "text": "Kalandula Falls carry the most water after the rainy season."
+      "title": "Dry season",
+      "text": "Easier roads and clearer days."
     },
     {
       "months": "November to April",
       "title": "Rainy season",
-      "text": "Hot and humid in much of the country, and roads in the interior can be hard to use."
+      "text": "Heavy rain can slow road travel."
     }
   ],
-  "gettingIntro": "Most visitors fly into Luanda.",
+  "gettingIntro": "Kalandula is a long drive from Luanda.",
   "getting": [
     {
-      "icon": "✈️",
-      "title": "By air",
-      "text": "Fly to Luanda, then use domestic flights or road transfers."
+      "icon": "🚗",
+      "title": "By road",
+      "text": "There is one major road inland from Luanda. Allow a long day, or an overnight stop."
+    },
+    {
+      "icon": "🧭",
+      "title": "Tours",
+      "text": "Operators in Luanda arrange day trips and overnight tours."
     },
     {
       "icon": "🛂",
@@ -192,106 +187,85 @@ const d = {
       "text": "Many nationalities, including the US, UK and Canada, can visit visa-free for tourism for up to 30 days per entry (90 days per year). Others apply for an e-visa on the official portal. Rules can change, so check before you book."
     },
     {
-      "icon": "🚗",
-      "title": "By road",
-      "text": "Distances are long. Hire a car with a driver or join a tour."
-    },
-    {
-      "icon": "🧭",
-      "title": "Tours",
-      "text": "Local operators arrange trips to the main sights."
+      "icon": "✈️",
+      "title": "By air",
+      "text": "Fly into Luanda first."
     }
   ],
   "itineraries": [
     {
-      "title": "Luanda Highlights",
-      "sub": "5 days",
+      "title": "Falls Day Trip",
+      "sub": "1 day",
       "days": [
-        "Arrive in Luanda.",
-        "Luanda city.",
-        "Miradouro da Lua.",
-        "Kissama National Park.",
-        "Return and depart."
+        "Leave Luanda early, visit the falls and return."
+      ]
+    },
+    {
+      "title": "Falls Overnight",
+      "sub": "2 days",
+      "days": [
+        "Drive to Kalandula and see the falls.",
+        "Visit Pungo Andongo and return."
       ]
     },
     {
       "title": "Falls and Safari",
-      "sub": "7 days",
+      "sub": "5 days",
       "days": [
         "Arrive in Luanda.",
-        "Drive to Kalandula Falls.",
-        "Kalandula Falls.",
-        "Return to Luanda.",
-        "Kissama.",
-        "Kissama.",
-        "Depart."
-      ]
-    },
-    {
-      "title": "Angola Highlights",
-      "sub": "12 days",
-      "days": [
-        "Arrive in Luanda.",
-        "Miradouro da Lua.",
-        "Kissama.",
-        "Kissama.",
         "Drive to Kalandula.",
-        "Kalandula Falls.",
-        "Return to Luanda.",
-        "Fly to Lubango.",
-        "Tundavala Gap.",
-        "Serra da Leba.",
-        "Namibe and Iona.",
+        "Pungo Andongo and return.",
+        "Kissama.",
         "Depart."
       ]
     }
   ],
-  "stayIntro": "Hotels in the cities and lodges near the parks.",
+  "stayIntro": "Basic lodges near the falls and hotels in Malanje.",
   "stay": [
     {
       "icon": "🏨",
-      "title": "City hotels",
-      "text": "In Luanda and Lubango."
+      "title": "Malanje hotels",
+      "text": "In the provincial town."
     },
     {
       "icon": "🌿",
-      "title": "Lodges",
-      "text": "In and near the parks."
+      "title": "Local lodges",
+      "text": "Near the falls."
     },
     {
-      "icon": "⛺",
-      "title": "Camps",
-      "text": "In remote areas."
+      "icon": "🏙️",
+      "title": "Luanda",
+      "text": "For day trips."
     }
   ],
   "prep": [
-    "Check the visa and health entry rules before you book.",
-    "Ask your doctor about malaria prevention and vaccinations.",
-    "Book through a local operator for the remote sights.",
-    "Carry some cash, because cards are not accepted everywhere.",
-    "Allow extra time for long road journeys.",
-    "Learn a few words of Portuguese."
+    "Start early because the drive is long.",
+    "Bring water and snacks.",
+    "Wear shoes with good grip near the edge.",
+    "Carry a rain jacket for the spray.",
+    "Hire a local guide or operator.",
+    "Carry some cash."
   ],
   "faqs": [
     {
-      "q": "When is the best time to visit Angola?",
-      "a": "May to October, the dry season."
+      "q": "How big are Kalandula Falls?",
+      "a": "About 105 m high and roughly 400 m wide."
     },
     {
-      "q": "Do I need a visa?",
-      "a": "Many nationalities, including the US, UK and Canada, can visit visa-free for tourism for up to 30 days per entry (90 days per year). Others apply for an e-visa on the official portal. Rules can change, so check before you book."
+      "q": "Where are they?",
+      "a": "In Malanje Province, inland from Luanda."
     },
     {
-      "q": "What is Angola best known for?",
-      "a": "Kalandula Falls, Kissama National Park, Miradouro da Lua and the Namib coast."
+      "q": "When is the best time to go?",
+      "a": "After the rains for the biggest flow, in the dry season for easy roads."
     },
     {
-      "q": "Can I go on safari?",
-      "a": "Yes, Kissama is the most accessible park, and Iona is a desert park in the south."
+      "q": "Can I do it as a day trip?",
+      "a": "Yes, but it is a long day. Many people stay one night."
     },
     {
-      "q": "How many days do I need?",
-      "a": "Seven to twelve days covers the main highlights."
+      "q": "Are there many tourists?",
+      "a": "No, far fewer than at Victoria Falls."
     },
     {
       "q": "Should I check current conditions before booking?",
@@ -300,9 +274,9 @@ const d = {
   ],
   "related": [
     {
-      "href": "/guides/angola/kalandula-falls",
-      "label": "Kalandula Falls",
-      "text": "One of Africa’s largest waterfalls."
+      "href": "/guides/angola",
+      "label": "Angola Travel Guide",
+      "text": "The whole country at a glance."
     },
     {
       "href": "/guides/angola/kissama-national-park",
@@ -341,14 +315,14 @@ export default function Page() {
         <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
           <div className="max-w-4xl">
             <Link
-              href="/guides"
+              href="/guides/angola"
               className="text-sm font-semibold text-amber-300 hover:underline"
             >
-              ← Travel Guides
+              ← Angola Travel Guide
             </Link>
 
             <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
-              Angola Travel Guide
+              Angola Destination Guide
             </p>
 
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
@@ -639,10 +613,10 @@ export default function Page() {
             </Link>
 
             <Link
-              href="/guides"
+              href="/guides/angola"
               className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
             >
-              Travel Guides
+              Angola Travel Guide
             </Link>
           </div>
         </section>
@@ -694,10 +668,10 @@ export default function Page() {
 
         <section className="border-t pt-8">
           <Link
-            href="/guides"
+            href="/guides/angola"
             className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
           >
-            ← Back to Travel Guides
+            ← Back to Angola Travel Guide
           </Link>
         </section>
       </div>
