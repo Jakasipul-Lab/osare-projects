@@ -1,54 +1,54 @@
 import Link from 'next/link'
-import GuideTripCta from '../GuideTripCta'
+import GuideTripCta from '../../GuideTripCta'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: "Madagascar Travel Guide: Lemurs, Baobabs, Tsingy & Nosy Be | OSARE",
-  description: "Plan a trip to Madagascar: the Avenue of the Baobabs, Tsingy de Bemaraha, Andasibe lemurs, Nosy Be and Isalo, with best time, entry rules and itineraries.",
-  path: '/guides/madagascar',
+  title: "Avenue of the Baobabs Madagascar: Sunset & Morondava Travel Guide | OSARE",
+  description: "Visit the Avenue of the Baobabs in Madagascar: giant Grandidier\u2019s baobabs at sunset, how to get there from Morondava, best time and tips.",
+  path: '/guides/madagascar/avenue-of-the-baobabs',
 })
 
 const d = {
-  "name": "Madagascar",
-  "shortName": "Madagascar",
-  "intro": "Madagascar is a huge island off the coast of East Africa, with animals and plants found nowhere else. It is famous for lemurs, giant baobab trees, sharp limestone forests and beaches on warm Indian Ocean islands.",
+  "name": "Avenue of the Baobabs",
+  "shortName": "Baobab Avenue",
+  "intro": "The Avenue of the Baobabs is a dirt road in western Madagascar lined with giant Grandidier’s baobab trees, about 30 metres tall. It is one of Madagascar’s best-known sights, especially at sunrise and sunset, and lies close to Morondava.",
   "heroImage": "https://images.unsplash.com/photo-1570742544137-3a469196c32b?q=80&w=1600&auto=format&fit=crop",
-  "heroAlt": "The Avenue of the Baobabs in Madagascar during the day",
+  "heroAlt": "The Avenue of the Baobabs during the day",
   "facts": [
     {
       "icon": "📍",
       "title": "Location",
-      "value": "Island in the Indian Ocean, off south-east Africa"
-    },
-    {
-      "icon": "🏙️",
-      "title": "Capital",
-      "value": "Antananarivo"
-    },
-    {
-      "icon": "🐒",
-      "title": "Wildlife",
-      "value": "Lemurs, chameleons and many species found nowhere else"
+      "value": "On the road between Morondava and Belo Tsiribihina, Menabe region"
     },
     {
       "icon": "🌳",
-      "title": "Baobabs",
-      "value": "Six endemic baobab species"
+      "title": "Trees",
+      "value": "Grandidier’s baobabs, about 20 to 25 along the road"
     },
     {
-      "icon": "🏛️",
-      "title": "UNESCO",
-      "value": "Including Tsingy de Bemaraha, listed in 1990"
+      "icon": "📏",
+      "title": "Height",
+      "value": "Around 30 m"
     },
     {
-      "icon": "🏝️",
-      "title": "Islands",
-      "value": "Nosy Be and its islands"
+      "icon": "⏳",
+      "title": "Age",
+      "value": "Some are said to be up to about 800 years old"
     },
     {
-      "icon": "🛂",
-      "title": "Entry",
-      "value": "Most visitors can get a tourist visa on arrival or apply for an e-visa online for stays of up to 90 days. Fees apply and changed in 2026, so check the official e-visa portal."
+      "icon": "🚗",
+      "title": "Distance",
+      "value": "About 40 to 45 minutes from Morondava"
+    },
+    {
+      "icon": "🛡️",
+      "title": "Status",
+      "value": "Given temporary protected status in 2007"
+    },
+    {
+      "icon": "🌅",
+      "title": "Best time of day",
+      "value": "Sunrise and sunset"
     },
     {
       "icon": "☀️",
@@ -57,47 +57,47 @@ const d = {
     }
   ],
   "why": [
-    "Madagascar is unlike anywhere else. Most of its wildlife lives only here, from the singing indri lemurs of the east to the ring-tailed lemurs of the south.",
-    "The landscapes are just as varied: giant baobabs lining a red dirt road, a forest of razor-sharp limestone, sandstone canyons with clear pools, and white-sand islands.",
-    "Travel takes time, because roads are rough and distances are long, so plan carefully and give each region several days."
+    "The baobabs are the remains of a dense forest that once covered the area. They stand tall and bare above rice fields and a red dirt road, and at sunset they glow orange.",
+    "It is a short, easy visit from Morondava, and most people combine it with the Kirindy forest or the Tsingy de Bemaraha.",
+    "Nearby is the Baobab Amoureux, two baobabs twisted together, and local people use the road with carts and on foot, which adds to the atmosphere."
   ],
-  "activitiesIntro": "Most trips combine lemurs, landscapes and a few beach days.",
+  "activitiesIntro": "Plan one sunset visit, or two to see different light.",
   "activities": [
     {
+      "icon": "🌅",
+      "title": "Sunset",
+      "text": "Watch the trees light up at dusk.",
+      "color": "amber"
+    },
+    {
+      "icon": "🌄",
+      "title": "Sunrise",
+      "text": "Visit at dawn for fewer visitors.",
+      "color": "amber"
+    },
+    {
+      "icon": "📷",
+      "title": "Photography",
+      "text": "Photograph the trees against the sky.",
+      "color": "blue"
+    },
+    {
+      "icon": "🚶",
+      "title": "Walk the road",
+      "text": "Walk along the avenue with local people.",
+      "color": "green"
+    },
+    {
+      "icon": "💕",
+      "title": "Baobab Amoureux",
+      "text": "See the twisted pair of baobabs.",
+      "color": "green"
+    },
+    {
       "icon": "🐒",
-      "title": "Lemur watching",
-      "text": "See indri at Andasibe and ring-tailed lemurs at Isalo.",
-      "color": "green"
-    },
-    {
-      "icon": "🌳",
-      "title": "Baobabs at sunset",
-      "text": "Visit the Avenue of the Baobabs near Morondava.",
-      "color": "amber"
-    },
-    {
-      "icon": "🪨",
-      "title": "Tsingy",
-      "text": "Walk and cross bridges in the Grand Tsingy.",
-      "color": "amber"
-    },
-    {
-      "icon": "🏝️",
-      "title": "Island hopping",
-      "text": "Take boat trips around Nosy Be.",
+      "title": "Kirindy forest",
+      "text": "Combine it with a lemur walk.",
       "color": "blue"
-    },
-    {
-      "icon": "🤿",
-      "title": "Snorkelling",
-      "text": "Swim with turtles at Nosy Tanikely.",
-      "color": "blue"
-    },
-    {
-      "icon": "🥾",
-      "title": "Canyon hikes",
-      "text": "Hike Isalo and swim in natural pools.",
-      "color": "green"
     }
   ],
   "photos": [
@@ -107,197 +107,176 @@ const d = {
       "caption": "Avenue of the Baobabs"
     },
     {
-      "src": "https://images.unsplash.com/photo-1781642349028-9e6af4d1d22c?q=80&w=800&auto=format&fit=crop",
-      "alt": "A lemur with green eyes sitting in a lush tree",
-      "caption": "A lemur in Madagascar"
+      "src": "https://images.unsplash.com/photo-1659944984855-776187144baf?q=80&w=800&auto=format&fit=crop",
+      "alt": "People walking on a dirt road with the Avenue of the Baobabs in the background",
+      "caption": "Walking the avenue"
     },
     {
-      "src": "https://images.unsplash.com/photo-1732003314149-d64e24695ee5?q=80&w=800&auto=format&fit=crop",
-      "alt": "A tropical beach seen from a hill",
-      "caption": "A tropical beach in Madagascar"
+      "src": "https://images.unsplash.com/photo-1558694440-03ade9215d7b?q=80&w=800&auto=format&fit=crop",
+      "alt": "A dirt road winding through a grove of tall baobab trees",
+      "caption": "Baobabs along a dirt road"
     },
     {
-      "src": "https://images.unsplash.com/photo-1764933268558-3411b587f1e3?q=80&w=800&auto=format&fit=crop",
-      "alt": "A village nestled in rolling hills",
-      "caption": "Rolling hills in Madagascar"
+      "src": "https://images.unsplash.com/photo-1781428269454-b1e740749fd1?q=80&w=800&auto=format&fit=crop",
+      "alt": "Baobab trees lining a dirt road with a vehicle",
+      "caption": "Baobabs and a road"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1781428269733-021bdb418f50?q=80&w=800&auto=format&fit=crop",
+      "alt": "Tall baobab trees against a clear blue sky",
+      "caption": "Baobabs against the sky"
     }
   ],
-  "highlightsTitle": "Top Places",
-  "highlightsIntro": "The destinations most visitors include.",
+  "highlightsTitle": "What You Can See",
+  "highlightsIntro": "Giant trees and golden light.",
   "highlights": [
     {
       "icon": "🌳",
-      "title": "Avenue of the Baobabs",
-      "text": "Giants at sunset."
+      "title": "Grandidier’s baobabs",
+      "text": "The largest baobab species."
     },
     {
-      "icon": "🪨",
-      "title": "Tsingy de Bemaraha",
-      "text": "Limestone needles."
+      "icon": "🌅",
+      "title": "Sunset",
+      "text": "The classic view."
+    },
+    {
+      "icon": "💕",
+      "title": "Baobab Amoureux",
+      "text": "Two twisted trees."
+    },
+    {
+      "icon": "🛣️",
+      "title": "Red dirt road",
+      "text": "Lined with giants."
+    },
+    {
+      "icon": "🌾",
+      "title": "Rice fields",
+      "text": "Around the trees."
     },
     {
       "icon": "🐒",
-      "title": "Andasibe-Mantadia",
-      "text": "Indri lemurs."
-    },
-    {
-      "icon": "🏝️",
-      "title": "Nosy Be",
-      "text": "Beaches and islands."
-    },
-    {
-      "icon": "🏜️",
-      "title": "Isalo",
-      "text": "Canyons and pools."
-    },
-    {
-      "icon": "🏙️",
-      "title": "Antananarivo",
-      "text": "The capital."
+      "title": "Kirindy",
+      "text": "A nearby forest."
     }
   ],
-  "seasonsIntro": "The dry season from April to November is best for most trips.",
+  "seasonsIntro": "The dry season is best, with clear skies for sunset.",
   "seasons": [
     {
       "months": "April to November",
       "title": "Dry season",
-      "text": "The best time to travel: dry, sunny and cooler, with the roads and trails in good condition."
+      "text": "Clear skies and good roads."
     },
     {
-      "months": "May to October",
-      "title": "Hiking and lemurs",
-      "text": "Comfortable weather for trails at Isalo and for wildlife viewing."
-    },
-    {
-      "months": "July to November",
-      "title": "Whales",
-      "text": "Humpback whales pass the coast, with the peak around August and September."
+      "months": "February and March",
+      "title": "Baobabs in bloom",
+      "text": "The best months to see the trees in bloom."
     },
     {
       "months": "November to March",
       "title": "Rainy season",
-      "text": "Hot, humid and green, with heavy rain and cyclones on the coast, and many roads hard to use."
+      "text": "Rain can make roads difficult."
     }
   ],
-  "gettingIntro": "Most visitors fly into Antananarivo.",
+  "gettingIntro": "Most visitors fly to Morondava.",
   "getting": [
     {
       "icon": "✈️",
       "title": "By air",
-      "text": "Fly to Antananarivo. Domestic flights reach Nosy Be, Morondava and other towns."
+      "text": "Fly from Antananarivo to Morondava, about one hour."
+    },
+    {
+      "icon": "🚗",
+      "title": "By road",
+      "text": "About 40 to 45 minutes from Morondava by car."
+    },
+    {
+      "icon": "🧭",
+      "title": "Tours",
+      "text": "Local operators in Morondava arrange sunset trips."
     },
     {
       "icon": "🛂",
       "title": "Entry",
       "text": "Most visitors can get a tourist visa on arrival or apply for an e-visa online for stays of up to 90 days. Fees apply and changed in 2026, so check the official e-visa portal."
-    },
-    {
-      "icon": "🚗",
-      "title": "By road",
-      "text": "Roads are slow, and many are rough. Hire a car with a driver."
-    },
-    {
-      "icon": "🧭",
-      "title": "Tours",
-      "text": "Guides are required in most parks."
     }
   ],
   "itineraries": [
     {
-      "title": "Lemurs and Baobabs",
-      "sub": "8 days",
+      "title": "Sunset Visit",
+      "sub": "1 evening",
       "days": [
-        "Arrive in Antananarivo.",
-        "Drive to Andasibe.",
-        "Andasibe.",
-        "Drive back.",
-        "Fly to Morondava.",
-        "Avenue of the Baobabs.",
-        "Kirindy.",
-        "Fly back and depart."
+        "Drive from Morondava, watch sunset, return."
       ]
     },
     {
-      "title": "Madagascar Highlights",
-      "sub": "12 days",
+      "title": "Baobabs and Kirindy",
+      "sub": "2 days",
       "days": [
-        "Arrive in Antananarivo.",
-        "Andasibe.",
-        "Andasibe.",
-        "Back to Antananarivo.",
-        "Fly to Morondava.",
-        "Baobabs.",
-        "Tsingy.",
-        "Tsingy.",
-        "Back to Morondava.",
-        "Fly to Antananarivo.",
-        "Fly to Nosy Be.",
-        "Depart."
+        "Kirindy forest in the morning, baobabs at sunset.",
+        "Sunrise at the avenue and depart."
       ]
     },
     {
-      "title": "Wildlife and Beach",
-      "sub": "10 days",
+      "title": "Baobabs and Tsingy",
+      "sub": "6 days",
       "days": [
-        "Arrive in Antananarivo.",
-        "Andasibe.",
-        "Andasibe.",
-        "Fly to Nosy Be.",
-        "Nosy Be.",
-        "Island trip.",
-        "Island trip.",
-        "Nosy Be.",
-        "Fly to Antananarivo.",
-        "Depart."
+        "Fly to Morondava.",
+        "Baobabs at sunset.",
+        "Drive to Bekopaka.",
+        "Tsingy.",
+        "Tsingy.",
+        "Return to Morondava."
       ]
     }
   ],
-  "stayIntro": "Madagascar has lodges, bungalows and hotels.",
+  "stayIntro": "Hotels in Morondava and lodges near the avenue.",
   "stay": [
     {
       "icon": "🏨",
-      "title": "Hotels",
-      "text": "In towns and cities."
+      "title": "Morondava hotels",
+      "text": "Beach and town hotels."
     },
     {
       "icon": "🌿",
-      "title": "Eco-lodges",
-      "text": "Near the parks."
+      "title": "Lodges",
+      "text": "Near the baobabs."
     },
     {
-      "icon": "🏖️",
-      "title": "Beach bungalows",
-      "text": "On the islands."
+      "icon": "⛺",
+      "title": "Basic stays",
+      "text": "Simple guesthouses."
     }
   ],
   "prep": [
-    "Check the visa options and the current fees.",
-    "Ask your doctor about malaria prevention.",
-    "Allow extra time, because travel is slow.",
-    "Hire a local guide for the parks.",
-    "Carry cash in local currency for small costs.",
-    "Book domestic flights early."
+    "Go at sunrise or sunset for the best light.",
+    "Bring a camera and a zoom lens.",
+    "Carry water and sun protection.",
+    "Respect local people and ask before photographing them.",
+    "Hire a driver in Morondava.",
+    "Allow time for dusty roads."
   ],
   "faqs": [
     {
-      "q": "When is the best time to visit Madagascar?",
-      "a": "April to November, the dry season."
+      "q": "Where is the Avenue of the Baobabs?",
+      "a": "Near Morondava, in western Madagascar."
     },
     {
-      "q": "Do I need a visa?",
-      "a": "Most visitors can get a tourist visa on arrival or apply for an e-visa online for stays of up to 90 days. Fees apply and changed in 2026, so check the official e-visa portal."
+      "q": "How tall are the trees?",
+      "a": "Around 30 m."
     },
     {
-      "q": "What is Madagascar best known for?",
-      "a": "Lemurs, baobabs and wildlife found only on the island."
+      "q": "When is the best time to visit?",
+      "a": "Sunrise or sunset, in the dry season."
     },
     {
-      "q": "How many days do I need?",
-      "a": "Ten to fourteen days covers a few regions."
+      "q": "Is there an entrance fee?",
+      "a": "There is no official ticket booth, but check with your guide."
     },
     {
-      "q": "Can I see lemurs easily?",
-      "a": "Yes, at Andasibe, Isalo, Nosy Be and other parks."
+      "q": "How far is it from Morondava?",
+      "a": "About 40 to 45 minutes by car."
     },
     {
       "q": "Should I check current conditions before booking?",
@@ -306,9 +285,9 @@ const d = {
   ],
   "related": [
     {
-      "href": "/guides/madagascar/avenue-of-the-baobabs",
-      "label": "Avenue of the Baobabs",
-      "text": "Giant baobabs at sunset near Morondava."
+      "href": "/guides/madagascar",
+      "label": "Madagascar Travel Guide",
+      "text": "The whole island at a glance."
     },
     {
       "href": "/guides/madagascar/tsingy-de-bemaraha",
@@ -316,14 +295,14 @@ const d = {
       "text": "A forest of limestone needles."
     },
     {
+      "href": "/guides/madagascar/isalo-national-park",
+      "label": "Isalo National Park",
+      "text": "Canyons, natural pools and lemurs."
+    },
+    {
       "href": "/guides/madagascar/andasibe-mantadia",
       "label": "Andasibe-Mantadia",
       "text": "Indri lemurs and rainforest."
-    },
-    {
-      "href": "/guides/madagascar/nosy-be",
-      "label": "Nosy Be",
-      "text": "Beaches, islands and whale sharks."
     }
   ],
   "links": []
@@ -347,14 +326,14 @@ export default function Page() {
         <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
           <div className="max-w-4xl">
             <Link
-              href="/guides"
+              href="/guides/madagascar"
               className="text-sm font-semibold text-amber-300 hover:underline"
             >
-              ← Travel Guides
+              ← Madagascar Travel Guide
             </Link>
 
             <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
-              Madagascar Travel Guide
+              Madagascar Destination Guide
             </p>
 
             <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
@@ -645,10 +624,10 @@ export default function Page() {
             </Link>
 
             <Link
-              href="/guides"
+              href="/guides/madagascar"
               className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
             >
-              Travel Guides
+              Madagascar Travel Guide
             </Link>
           </div>
         </section>
@@ -700,10 +679,10 @@ export default function Page() {
 
         <section className="border-t pt-8">
           <Link
-            href="/guides"
+            href="/guides/madagascar"
             className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
           >
-            ← Back to Travel Guides
+            ← Back to Madagascar Travel Guide
           </Link>
         </section>
       </div>
