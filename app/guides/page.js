@@ -93,6 +93,12 @@ const GUIDES = [
   img: 'https://images.unsplash.com/photo-1514471244491-6fb96fcdf04f?q=80&w=800&auto=format&fit=crop',
 },
 {
+  href: '/guides/south-africa',
+  title: "South Africa Travel Guide",
+  blurb: "Kruger safaris, Cape Town and Table Mountain, the Garden Route, the Drakensberg and practical travel information for South Africa.",
+  img: 'https://images.unsplash.com/photo-1740409894797-01a1c6ceeb2a?q=80&w=800&auto=format&fit=crop',
+},
+{
   href: '/guides/botswana/chobe-national-park',
   title: "Chobe National Park Guide",
   blurb: "Elephant herds and river safaris on the Chobe River.",
