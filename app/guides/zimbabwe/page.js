@@ -1,617 +1,696 @@
 import Link from 'next/link'
-import { buildMetadata } from '@/lib/seo'
 import GuideTripCta from '../GuideTripCta'
+import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: 'Zimbabwe Travel Guide — Victoria Falls, Safari, Wildlife & Travel Information | OSARE',
-  description:
-    'Practical Zimbabwe travel information covering Victoria Falls, national parks, wildlife, entry requirements, destinations, transport, accommodation, costs, safety and travel planning.',
+  title: "Zimbabwe Travel Guide: Victoria Falls, Hwange, Mana Pools & Great Zimbabwe | OSARE",
+  description: "Plan a trip to Zimbabwe: Victoria Falls, Hwange elephants, Mana Pools walking safaris, Matobo Hills and Great Zimbabwe, with best time, visas, itineraries and FAQs.",
   path: '/guides/zimbabwe',
 })
 
-export default function ZimbabweGuidePage() {
+const d = {
+  "name": "Zimbabwe",
+  "shortName": "Zimbabwe",
+  "intro": "Zimbabwe is home to Victoria Falls, one of the great natural wonders of the world, together with huge elephant herds in Hwange, walking safaris along the Zambezi at Mana Pools, granite hills full of rock art at Matobo and the stone ruins of Great Zimbabwe. It has five UNESCO World Heritage sites and some of Africa’s best guides.",
+  "heroImage": "https://images.unsplash.com/photo-1759164882609-58b00ec3b09a?q=80&w=1600&auto=format&fit=crop",
+  "heroAlt": "Victoria Falls at sunrise in Zimbabwe",
+  "facts": [
+    {
+      "icon": "📍",
+      "title": "Location",
+      "value": "Southern Africa, bordering Zambia, Botswana, South Africa and Mozambique"
+    },
+    {
+      "icon": "🏙️",
+      "title": "Capital",
+      "value": "Harare"
+    },
+    {
+      "icon": "💦",
+      "title": "Icon",
+      "value": "Victoria Falls, 108 m high and 1,708 m wide"
+    },
+    {
+      "icon": "🏛️",
+      "title": "UNESCO sites",
+      "value": "Five: Victoria Falls, Mana Pools, Matobo Hills, Great Zimbabwe and Khami"
+    },
+    {
+      "icon": "🐘",
+      "title": "Wildlife",
+      "value": "Hwange holds between 45,000 and 60,000 elephants"
+    },
+    {
+      "icon": "🛂",
+      "title": "Visa",
+      "value": "Visa on arrival or e-visa for most visitors; KAZA Univisa for Zimbabwe and Zambia"
+    },
+    {
+      "icon": "💵",
+      "title": "Money",
+      "value": "US dollars are widely used, so carry cash"
+    },
+    {
+      "icon": "☀️",
+      "title": "Best months",
+      "value": "May to October for wildlife"
+    }
+  ],
+  "why": [
+    "Zimbabwe packs a great deal into one country. Victoria Falls is the largest curtain of falling water on Earth, Hwange has one of Africa’s biggest elephant populations, Mana Pools lets you walk among wildlife beside the Zambezi, and the Matobo Hills hold the largest collection of rock paintings in southern Africa.",
+    "It is also a country of guides. Zimbabwean safari guides have a reputation for being among the best and most passionate in the business, and walking safaris and canoe trips are a speciality.",
+    "Victoria Falls makes an easy start. The town has an airport, many hotels and a long list of activities, and from there you can add Hwange, a river trip on the Zambezi or a short crossing to Zambia."
+  ],
+  "activitiesIntro": "Most trips combine Victoria Falls with a park such as Hwange or Mana Pools.",
+  "activities": [
+    {
+      "icon": "💦",
+      "title": "See Victoria Falls",
+      "text": "Walk the rainforest path along the cliffs facing the falls and cross the old bridge over the Zambezi.",
+      "color": "blue"
+    },
+    {
+      "icon": "🐘",
+      "title": "Hwange game drives",
+      "text": "Watch elephants, lions and giraffes around waterholes on game drives and walks.",
+      "color": "green"
+    },
+    {
+      "icon": "🛶",
+      "title": "Zambezi canoeing",
+      "text": "Paddle past hippos and elephants on the Zambezi at Mana Pools with an expert guide.",
+      "color": "blue"
+    },
+    {
+      "icon": "🥾",
+      "title": "Walking safari",
+      "text": "Walk with a licensed guide through Mana Pools or a private concession near Hwange.",
+      "color": "green"
+    },
+    {
+      "icon": "🎨",
+      "title": "Matobo rock art",
+      "text": "Visit caves with ancient paintings and track rhinos on foot.",
+      "color": "amber"
+    },
+    {
+      "icon": "🏛️",
+      "title": "Great Zimbabwe",
+      "text": "Explore the walls and enclosures of the medieval stone city near Masvingo.",
+      "color": "amber"
+    }
+  ],
+  "photos": [
+    {
+      "src": "https://images.unsplash.com/photo-1759164882609-58b00ec3b09a?q=80&w=800&auto=format&fit=crop",
+      "alt": "Victoria Falls at sunrise in Zimbabwe",
+      "caption": "Victoria Falls at sunrise"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1488158302608-a31885ac02ff?q=80&w=800&auto=format&fit=crop",
+      "alt": "A herd of elephants drinking at a lake in Hwange National Park",
+      "caption": "Elephants drinking at a waterhole in Hwange"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1653046693456-72e55468c386?q=80&w=800&auto=format&fit=crop",
+      "alt": "A lion yawning at Mana Pools National Park",
+      "caption": "A lion at Mana Pools National Park"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1657644894968-cc7dd0c56842?q=80&w=800&auto=format&fit=crop",
+      "alt": "A giraffe eating from a tree in Hwange National Park",
+      "caption": "A giraffe feeding in Hwange National Park"
+    }
+  ],
+  "highlightsTitle": "Top Places",
+  "highlightsIntro": "The destinations most visitors include.",
+  "highlights": [
+    {
+      "icon": "💦",
+      "title": "Victoria Falls",
+      "text": "The Smoke That Thunders, on the Zambezi."
+    },
+    {
+      "icon": "🐘",
+      "title": "Hwange National Park",
+      "text": "Zimbabwe’s largest park, famous for elephants."
+    },
+    {
+      "icon": "🛶",
+      "title": "Mana Pools",
+      "text": "Walking and canoe safaris on the Zambezi."
+    },
+    {
+      "icon": "🪨",
+      "title": "Matobo Hills",
+      "text": "Granite hills, rock art and rhinos."
+    },
+    {
+      "icon": "🏛️",
+      "title": "Great Zimbabwe",
+      "text": "Medieval stone ruins near Masvingo."
+    },
+    {
+      "icon": "🌊",
+      "title": "Lake Kariba",
+      "text": "A huge lake on the Zambezi with houseboats and fishing."
+    }
+  ],
+  "seasonsIntro": "The dry months from May to October are the best time for wildlife. Victoria Falls is fullest after the rains.",
+  "seasons": [
+    {
+      "months": "May to October",
+      "title": "Dry season",
+      "text": "The best time for wildlife. Animals gather at waterholes and rivers, the bush is thinner and days are comfortable."
+    },
+    {
+      "months": "November to December",
+      "title": "Hot, first rains",
+      "text": "Hot days as the rains start. Green landscapes and good birding, but some roads become difficult."
+    },
+    {
+      "months": "January to April",
+      "title": "Green season",
+      "text": "Lush scenery, fewer visitors and lower prices. Victoria Falls is at its fullest from February to May."
+    },
+    {
+      "months": "Year-round",
+      "title": "Victoria Falls",
+      "text": "The falls can be seen all year, with a very full flow in the wet season and clearer views later in the year."
+    }
+  ],
+  "gettingIntro": "Most visitors fly to Victoria Falls or Harare.",
+  "getting": [
+    {
+      "icon": "✈️",
+      "title": "By air",
+      "text": "Victoria Falls International Airport and Harare have regional and international flights. Many travellers also arrive from Livingstone in Zambia or Kasane in Botswana."
+    },
+    {
+      "icon": "🛂",
+      "title": "Visa",
+      "text": "Many visitors can buy a visa on arrival or apply for an e-visa at evisa.gov.zw. The KAZA Univisa costs US$50, covers Zimbabwe and Zambia and is valid for 30 days. Carry US dollars in cash for fees."
+    },
+    {
+      "icon": "🚗",
+      "title": "By road",
+      "text": "Roads link Victoria Falls, Hwange, Bulawayo and Harare. Self-drive is possible, but many visitors prefer a driver-guide."
+    },
+    {
+      "icon": "🛩️",
+      "title": "Domestic flights",
+      "text": "Light aircraft serve remote camps such as those at Mana Pools and Lake Kariba."
+    }
+  ],
+  "itineraries": [
+    {
+      "title": "Victoria Falls Break",
+      "sub": "3 days",
+      "days": [
+        "Arrive at Victoria Falls and walk the cliff path.",
+        "Zambezi sunset cruise or an adventure activity.",
+        "Hwange day trip or a visit to the Zambian side."
+      ]
+    },
+    {
+      "title": "Falls and Hwange",
+      "sub": "6 days",
+      "days": [
+        "Arrive at Victoria Falls.",
+        "Victoria Falls and the Zambezi.",
+        "Drive to Hwange.",
+        "Game drives and a walk.",
+        "Game drives.",
+        "Return to Victoria Falls and depart."
+      ]
+    },
+    {
+      "title": "Zimbabwe Highlights",
+      "sub": "10 days",
+      "days": [
+        "Arrive at Victoria Falls.",
+        "Victoria Falls.",
+        "Drive to Hwange.",
+        "Hwange game drives.",
+        "Travel to Matobo.",
+        "Matobo rock art and rhino tracking.",
+        "Travel to Great Zimbabwe.",
+        "Great Zimbabwe.",
+        "Fly to Mana Pools or return to Harare.",
+        "Depart."
+      ]
+    }
+  ],
+  "stayIntro": "Zimbabwe has everything from historic hotels to remote tented camps.",
+  "stay": [
+    {
+      "icon": "🏨",
+      "title": "Hotels and lodges",
+      "text": "Victoria Falls has hotels for every budget, including historic ones."
+    },
+    {
+      "icon": "⛺",
+      "title": "Safari camps",
+      "text": "Tented camps in Hwange and Mana Pools, often with guided walks."
+    },
+    {
+      "icon": "🚤",
+      "title": "Houseboats",
+      "text": "Floating stays on Lake Kariba."
+    }
+  ],
+  "prep": [
+    "Carry US dollars in cash, in small notes, for fees and tips.",
+    "Apply for your e-visa online or bring cash for a visa on arrival.",
+    "Bring a rain jacket for Victoria Falls in the wet season.",
+    "Pack neutral colours, a hat and sunscreen for safari.",
+    "Ask your doctor about malaria prevention and vaccinations.",
+    "Book camps early for July to October."
+  ],
+  "faqs": [
+    {
+      "q": "When is the best time to visit Zimbabwe?",
+      "a": "May to October for wildlife, when animals gather at water. Victoria Falls is fullest from February to May."
+    },
+    {
+      "q": "Do I need a visa?",
+      "a": "Most visitors need one. You can get a visa on arrival at major entry points or apply for an e-visa online. The KAZA Univisa covers Zimbabwe and Zambia."
+    },
+    {
+      "q": "How many days do I need?",
+      "a": "Three days covers Victoria Falls. A week adds Hwange, and ten days or more adds Matobo and Great Zimbabwe or Mana Pools."
+    },
+    {
+      "q": "Which currency should I bring?",
+      "a": "US dollars in cash are widely used."
+    },
+    {
+      "q": "Can I visit Zimbabwe and Zambia together?",
+      "a": "Yes. The border at Victoria Falls is open all day and night, and the KAZA Univisa allows travel between the two countries."
+    },
+    {
+      "q": "Should I check current conditions before booking?",
+      "a": "It is sensible to check with your operator for the latest on routes and park access before you go."
+    }
+  ],
+  "related": [
+    {
+      "href": "/guides/zimbabwe/victoria-falls",
+      "label": "Victoria Falls",
+      "text": "The largest curtain of falling water on Earth."
+    },
+    {
+      "href": "/guides/zimbabwe/hwange-national-park",
+      "label": "Hwange National Park",
+      "text": "Zimbabwe’s largest park and its great elephant herds."
+    },
+    {
+      "href": "/guides/zimbabwe/mana-pools-national-park",
+      "label": "Mana Pools",
+      "text": "Walking safaris and canoeing on the Zambezi."
+    },
+    {
+      "href": "/guides/zimbabwe/matobo-hills",
+      "label": "Matobo Hills",
+      "text": "Granite hills, rock art and rhino tracking."
+    }
+  ],
+  "links": []
+}
+
+export default function Page() {
   return (
     <main className="min-h-screen bg-stone-50">
-      {/* HERO */}
-      <header className="bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 px-6 py-16 text-white">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
-            Southern Africa Travel Guide
-          </p>
-
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
-            Zimbabwe Travel Guide
-          </h1>
-
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50">
-            Explore Zimbabwe's spectacular waterfalls, national parks,
-            wildlife, ancient landscapes, rivers, lakes and rich cultural
-            heritage. This guide brings together practical information for
-            travelers planning a journey through Zimbabwe.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3 text-4xl">
-            <span>🐘</span>
-            <span>🦁</span>
-            <span>🦒</span>
-            <span>🦓</span>
-            <span>🦛</span>
-            <span>🐊</span>
-            <span>💦</span>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
+        {d.heroImage && (
+          <div className="absolute inset-0">
+            <img
+              src={d.heroImage}
+              alt={d.heroAlt}
+              className="h-full w-full object-cover opacity-40"
+            />
           </div>
+        )}
 
-          <div className="mt-8 rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-            <p className="text-sm leading-6 text-green-50">
-              <strong className="text-white">Information status:</strong>{' '}
-              This guide provides practical travel information using
-              recognized tourism and travel-information sources. Entry
-              requirements, health information, security conditions, park
-              rules and other time-sensitive requirements should always be
-              verified before travelling.
+        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
+          <div className="max-w-4xl">
+            <Link
+              href="/guides"
+              className="text-sm font-semibold text-amber-300 hover:underline"
+            >
+              ← Travel Guides
+            </Link>
+
+            <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+              Zimbabwe Travel Guide
             </p>
+
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+              {d.name}
+            </h1>
+
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50 sm:text-xl">
+              {d.intro}
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#plan"
+                className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
+              >
+                Plan this trip
+              </a>
+              <a
+                href="#faq"
+                className="rounded-xl border border-white/30 px-6 py-3 font-semibold hover:bg-white/10"
+              >
+                Common questions
+              </a>
+            </div>
           </div>
         </div>
-      </header>
+      </section>
 
       <div className="mx-auto max-w-6xl px-6 py-12">
-
-        {/* QUICK FACTS */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Quick Facts"
-            title="Zimbabwe at a Glance"
-            description="Essential information for travelers planning a trip to Zimbabwe."
-          />
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <FactCard
-              emoji="🏙️"
-              title="Capital"
-              value="Harare"
-              color="green"
-            />
-
-            <FactCard
-              emoji="🌍"
-              title="Region"
-              value="Southern Africa"
-              color="blue"
-            />
-
-            <FactCard
-              emoji="💰"
-              title="Currency"
-              value="Zimbabwean currency and other accepted currencies"
-              color="amber"
-            />
-
-            <FactCard
-              emoji="🗣️"
-              title="Languages"
-              value="English, Shona, Ndebele and other local languages"
-              color="purple"
-            />
-          </div>
-        </section>
-
-        {/* WHY VISIT */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Discover Zimbabwe"
-            title="Why Visit Zimbabwe?"
-            description="Zimbabwe combines major waterfalls, exceptional wildlife areas, dramatic landscapes and important cultural heritage."
-          />
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <FeatureCard
-              emoji="💦"
-              title="Victoria Falls"
-              text="Experience one of Africa's most famous natural attractions on the Zambezi River."
-              color="blue"
-            />
-
-            <FeatureCard
-              emoji="🐘"
-              title="Wildlife & Safari"
-              text="Explore national parks and conservation areas with elephants, lions, buffalo, hippos, crocodiles and many other species."
-              color="green"
-            />
-
-            <FeatureCard
-              emoji="🏛️"
-              title="History & Heritage"
-              text="Discover Great Zimbabwe, ancient stone architecture, cultural traditions and historic landscapes."
-              color="amber"
-            />
-          </div>
-        </section>
-
-        {/* TRAVEL PLANNING */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Plan Your Journey"
-            title="Zimbabwe Travel Information"
-            description="Important topics to consider before and during your trip."
-          />
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <GuideCard
-              emoji="🛂"
-              title="Entry & Visa"
-              description="Check passport, visa and entry requirements before travelling to Zimbabwe."
-              color="blue"
-            />
-
-            <GuideCard
-              emoji="📅"
-              title="When to Visit"
-              description="Understand Zimbabwe's seasons and how they affect wildlife, waterfalls and travel conditions."
-              color="green"
-            />
-
-            <GuideCard
-              emoji="☀️"
-              title="Weather & Climate"
-              description="Learn about seasonal rainfall, temperatures and regional climate differences."
-              color="amber"
-            />
-
-            <GuideCard
-              emoji="🐘"
-              title="National Parks & Wildlife"
-              description="Explore Zimbabwe's major parks, reserves and wildlife areas."
-              color="green"
-            />
-
-            <GuideCard
-              emoji="📍"
-              title="Major Destinations"
-              description="Discover Victoria Falls, Harare, Bulawayo, Hwange, Great Zimbabwe and more."
-              color="purple"
-            />
-
-            <GuideCard
-              emoji="🦁"
-              title="Safari & Wildlife"
-              description="Plan wildlife experiences in some of Zimbabwe's major conservation areas."
-              color="red"
-            />
-
-            <GuideCard
-              emoji="🏨"
-              title="Accommodation"
-              description="Explore hotels, lodges, camps, guesthouses and safari accommodation."
-              color="blue"
-            />
-
-            <GuideCard
-              emoji="🚗"
-              title="Transport & Getting Around"
-              description="Understand driving, transfers, domestic flights and other travel options."
-              color="amber"
-            />
-
-            <GuideCard
-              emoji="🚌"
-              title="Local & Intercity Transport"
-              description="Information about buses, taxis, transfers and movement between destinations."
-              color="red"
-            />
-
-            <GuideCard
-              emoji="💵"
-              title="Money & Costs"
-              description="Plan your budget, payments, accommodation and safari expenses."
-              color="purple"
-            />
-
-            <GuideCard
-              emoji="🩺"
-              title="Health & Safety"
-              description="Review current health, safety and emergency information before travelling."
-              color="red"
-            />
-
-            <GuideCard
-              emoji="🤝"
-              title="Culture & Etiquette"
-              description="Learn about Zimbabwean culture, customs, traditions and respectful travel."
-              color="green"
-            />
-
-            <GuideCard
-              emoji="👨‍👩‍👧"
-              title="Travel With Children"
-              description="Consider family-friendly accommodation, activities and transport."
-              color="blue"
-            />
-
-            <GuideCard
-              emoji="📱"
-              title="Connectivity & Internet"
-              description="Plan mobile communication, internet access and connectivity while travelling."
-              color="purple"
-            />
-
-            <GuideCard
-              emoji="🌱"
-              title="Responsible Tourism"
-              description="Travel responsibly and help protect Zimbabwe's wildlife, communities and heritage."
-              color="green"
-            />
-          </div>
-        </section>
-
-        {/* WILDLIFE */}
-        <section className="mb-16 rounded-3xl bg-gradient-to-br from-green-950 to-emerald-800 p-8 text-white sm:p-10">
-          <p className="text-sm font-bold uppercase tracking-widest text-amber-300">
-            Wildlife & Nature
+        {/* Information status */}
+        <div className="mb-12 rounded-2xl border border-green-200 bg-green-50 p-6">
+          <p className="text-sm leading-6 text-green-900">
+            <strong>Information status:</strong> Fees, flight schedules, camp
+            openings and access conditions change. Use this page for planning,
+            and confirm current details with your operator and the park
+            authority before you travel.
           </p>
+        </div>
 
-          <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">
-            Zimbabwe's Wildlife
-          </h2>
+        {d.notice && (
+          <div className="mb-12 rounded-2xl border border-amber-300 bg-amber-50 p-6">
+            <h2 className="text-lg font-bold text-amber-900">
+              Check current conditions before you plan
+            </h2>
+            <p className="mt-2 leading-7 text-amber-900">{d.notice}</p>
+          </div>
+        )}
 
-          <p className="mt-4 max-w-3xl leading-7 text-green-50">
-            Zimbabwe has extensive wildlife areas and diverse ecosystems,
-            from the Zambezi River and Victoria Falls region to Hwange,
-            Mana Pools and the southern Matobo landscapes.
-          </p>
+        {/* At a glance */}
+        <section className="mb-14">
+          <SectionHeading icon="📌" title={`${d.name} at a Glance`} />
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <AnimalCard emoji="🐘" name="Elephants" />
-            <AnimalCard emoji="🦁" name="Lions" />
-            <AnimalCard emoji="🐃" name="Buffalo" />
-            <AnimalCard emoji="🦒" name="Giraffes" />
-            <AnimalCard emoji="🦓" name="Zebras" />
-            <AnimalCard emoji="🦛" name="Hippos" />
-            <AnimalCard emoji="🐊" name="Crocodiles" />
-            <AnimalCard emoji="🐆" name="Leopards" />
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.facts.map((f) => (
+              <FactCard key={f.title} icon={f.icon} title={f.title} value={f.value} />
+            ))}
           </div>
         </section>
 
-        {/* NATIONAL PARKS */}
-        <section className="mb-16">
+        {/* Why visit */}
+        <section className="mb-14">
+          <SectionHeading icon="🌍" title={`Why Visit ${d.shortName}`} />
+
+          <div className="mt-6 space-y-5 text-lg leading-8 text-gray-700">
+            {d.why.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
+          </div>
+        </section>
+
+        {/* What to do */}
+        <section className="mb-14">
           <SectionHeading
-            eyebrow="Nature & Wildlife"
-            title="National Parks & Wildlife Areas"
-            description="Zimbabwe offers several major wildlife and conservation destinations."
+            icon="🧭"
+            title="What to Do"
+            description={d.activitiesIntro}
           />
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <DestinationCard
-              emoji="🐘"
-              title="Hwange National Park"
-              description="Zimbabwe's largest national park and an important wildlife destination, particularly known for large elephant populations."
-              color="green"
-            />
-
-            <DestinationCard
-              emoji="🌊"
-              title="Mana Pools National Park"
-              description="A spectacular Zambezi Valley wilderness known for wildlife, river landscapes and exceptional safari experiences."
-              color="blue"
-            />
-
-            <DestinationCard
-              emoji="🦏"
-              title="Matobo National Park"
-              description="A dramatic landscape of granite formations, wildlife and important cultural and archaeological heritage."
-              color="purple"
-            />
-
-            <DestinationCard
-              emoji="🌿"
-              title="Gonarezhou National Park"
-              description="A vast wilderness area in southeastern Zimbabwe known for elephants, baobabs and remote landscapes."
-              color="amber"
-            />
-          </div>
-        </section>
-
-        {/* DESTINATIONS */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Places to Explore"
-            title="Major Zimbabwe Destinations"
-            description="Cities, waterfalls, wildlife areas and cultural attractions to consider when planning your journey."
-          />
-
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <PlaceCard
-              emoji="💦"
-              title="Victoria Falls"
-              text="The country's most famous tourism destination and gateway to the Zambezi River and Victoria Falls."
-            />
-
-            <PlaceCard
-              emoji="🏙️"
-              title="Harare"
-              text="Zimbabwe's capital and an important starting point for cultural, business and national travel."
-            />
-
-            <PlaceCard
-              emoji="🏛️"
-              title="Great Zimbabwe"
-              text="A remarkable archaeological and cultural site associated with the historic Great Zimbabwe civilization."
-            />
-
-            <PlaceCard
-              emoji="🐘"
-              title="Hwange"
-              text="Gateway to Hwange National Park and one of Zimbabwe's major safari regions."
-            />
-
-            <PlaceCard
-              emoji="🪨"
-              title="Matobo"
-              text="Known for dramatic granite landscapes, wildlife, caves and important heritage sites."
-            />
-
-            <PlaceCard
-              emoji="🌊"
-              title="Lake Kariba"
-              text="A huge reservoir on the Zambezi with fishing, boating, wildlife and lakeside experiences."
-            />
-
-            <PlaceCard
-              emoji="🌿"
-              title="Mana Pools"
-              text="A remote Zambezi wilderness destination renowned for wildlife and river scenery."
-            />
-
-            <PlaceCard
-              emoji="🏙️"
-              title="Bulawayo"
-              text="Zimbabwe's second-largest city and an important cultural and historical center."
-            />
-
-            <PlaceCard
-              emoji="🌳"
-              title="Gonarezhou"
-              text="A large wilderness area offering remote safari experiences and spectacular southeastern landscapes."
-            />
-          </div>
-        </section>
-
-        {/* VICTORIA FALLS */}
-        <section className="mb-16 rounded-3xl bg-gradient-to-r from-sky-700 to-cyan-600 p-8 text-white sm:p-10">
-          <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-3xl">
-              <p className="text-sm font-bold uppercase tracking-widest text-cyan-100">
-                Zimbabwe Icon
-              </p>
-
-              <h2 className="mt-2 text-3xl font-extrabold">
-                Victoria Falls
-              </h2>
-
-              <p className="mt-4 leading-7 text-cyan-50">
-                Victoria Falls is one of Zimbabwe's most internationally
-                recognized attractions. The falls lie on the Zambezi River
-                and form part of the shared natural landscape between
-                Zimbabwe and Zambia.
-              </p>
-
-              <p className="mt-4 leading-7 text-cyan-50">
-                Visitors can combine the falls with wildlife, river
-                activities, adventure experiences and nearby safari
-                destinations.
-              </p>
-            </div>
-
-            <div className="rounded-2xl bg-white/15 p-6 text-center backdrop-blur">
-              <div className="text-6xl">💦</div>
-
-              <p className="mt-3 font-bold">
-                Victoria Falls
-              </p>
-
-              <p className="text-sm text-cyan-100">
-                Zambezi River
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* GREAT ZIMBABWE */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Heritage"
-            title="Great Zimbabwe"
-            description="One of Zimbabwe's most important archaeological and cultural heritage sites."
-          />
-
-          <div className="mt-8 rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50 to-yellow-50 p-8">
-            <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-              <div>
-                <h3 className="text-2xl font-extrabold text-amber-950">
-                  Ancient Stone Architecture
-                </h3>
-
-                <p className="mt-4 leading-7 text-amber-900">
-                  Great Zimbabwe is an important archaeological site
-                  featuring monumental dry-stone architecture. It provides
-                  visitors with an opportunity to learn about the history
-                  and heritage of the civilizations that developed in the
-                  region.
-                </p>
-
-                <p className="mt-4 leading-7 text-amber-900">
-                  The site is located near Masvingo in southeastern
-                  Zimbabwe.
-                </p>
-              </div>
-
-              <div className="text-center text-7xl">
-                🏛️
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CULTURE */}
-        <section className="mb-16">
-          <SectionHeading
-            eyebrow="Culture"
-            title="Zimbabwe's Cultural Heritage"
-            description="Zimbabwe offers cultural experiences alongside its wildlife and natural attractions."
-          />
-
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            <FeatureCard
-              emoji="🎨"
-              title="Arts & Crafts"
-              text="Discover stone sculpture, basketry, textiles, traditional arts and contemporary Zimbabwean creativity."
-              color="amber"
-            />
-
-            <FeatureCard
-              emoji="🥁"
-              title="Music & Dance"
-              text="Traditional music, dance and cultural performances are important parts of Zimbabwe's heritage."
-              color="purple"
-            />
-
-            <FeatureCard
-              emoji="🏛️"
-              title="History & Heritage"
-              text="Explore archaeological sites, museums, historic cities and cultural landscapes."
-              color="blue"
-            />
-          </div>
-        </section>
-
-        {/* SAFETY */}
-        <section className="mb-16 rounded-3xl border border-amber-200 bg-amber-50 p-8">
-          <div className="flex gap-4">
-            <div className="text-4xl">⚠️</div>
-
-            <div>
-              <p className="text-sm font-bold uppercase tracking-widest text-amber-700">
-                Important Travel Information
-              </p>
-
-              <h2 className="mt-2 text-2xl font-extrabold text-amber-950">
-                Check Current Safety & Entry Advice
-              </h2>
-
-              <p className="mt-4 leading-7 text-amber-900">
-                Travelers should check current government travel advice,
-                entry requirements, health recommendations and local
-                conditions before departure. Requirements can change and
-                may differ depending on nationality, destination and
-                planned activities.
-              </p>
-
-              <p className="mt-4 text-sm font-semibold text-amber-800">
-                OSARE provides travel information but does not replace
-                official government travel advice.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* OFFICIAL INFORMATION */}
-        <section className="mb-16 rounded-3xl border border-green-200 bg-gradient-to-br from-green-50 to-emerald-50 p-8 sm:p-10">
-          <p className="text-sm font-bold uppercase tracking-widest text-green-700">
-            Official Information
-          </p>
-
-          <h2 className="mt-2 text-3xl font-extrabold text-green-950">
-            Official Tourism Information
-          </h2>
-
-          <p className="mt-4 max-w-3xl leading-7 text-green-900">
-            Zimbabwe's national tourism authority provides information
-            about destinations, attractions, accommodation, activities
-            and tourism services. Travelers should verify time-sensitive
-            requirements with the appropriate official authority.
-          </p>
 
           <div className="mt-6 grid gap-5 md:grid-cols-2">
-            <SourceCard
-              title="Zimbabwe Tourism Authority"
-              text="National tourism organization responsible for promoting and supporting tourism in Zimbabwe."
-            />
-
-            <SourceCard
-              title="Zimbabwe Parks and Wildlife Management Authority"
-              text="Official authority responsible for Zimbabwe's national parks and wildlife management."
-            />
+            {d.activities.map((a) => (
+              <InfoCard
+                key={a.title}
+                icon={a.icon}
+                title={a.title}
+                text={a.text}
+                color={a.color}
+              />
+            ))}
           </div>
         </section>
 
-        {/* USEFUL CONTACTS */}
-        <section className="mb-12">
+        {/* Photos */}
+        {d.photos.length > 0 && (
+          <section className="mb-14">
+            <SectionHeading icon="📸" title={`${d.shortName} in Pictures`} />
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {d.photos.map((p) => (
+                <PhotoCard key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Highlights */}
+        <section className="mb-14">
           <SectionHeading
-            eyebrow="Useful Contacts"
-            title="Travel Information Sources"
-            description="Use official sources for current requirements and travel information."
+            icon="🦁"
+            title={d.highlightsTitle}
+            description={d.highlightsIntro}
           />
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <ContactCard
-              emoji="🏛️"
-              title="Tourism Authority"
-              text="Zimbabwe Tourism Authority"
-            />
-
-            <ContactCard
-              emoji="🦁"
-              title="Parks Authority"
-              text="Zimbabwe Parks and Wildlife Management Authority"
-            />
-
-            <ContactCard
-              emoji="🛂"
-              title="Immigration"
-              text="Zimbabwe immigration authorities for current entry requirements"
-            />
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {d.highlights.map((h) => (
+              <div
+                key={h.title}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <div className="text-2xl">{h.icon}</div>
+                <h3 className="mt-3 font-bold text-gray-900">{h.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{h.text}</p>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* SOURCE RECORD */}
-        <section className="mb-12 rounded-2xl border bg-white p-6 shadow-sm">
-          <h2 className="text-xl font-bold text-gray-900">
-            Zimbabwe Guide Source Record
+        {/* Seasons */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗓️"
+            title="Best Time to Visit"
+            description={d.seasonsIntro}
+          />
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {d.seasons.map((s) => (
+              <div
+                key={s.months}
+                className="rounded-2xl border border-amber-200 bg-amber-50 p-5"
+              >
+                <p className="text-sm font-bold uppercase tracking-wide text-amber-800">
+                  {s.months}
+                </p>
+                <h3 className="mt-1 text-lg font-bold text-gray-900">{s.title}</h3>
+                <p className="mt-2 leading-7 text-gray-700">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Getting there */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🚙"
+            title="How to Get There"
+            description={d.gettingIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {d.getting.map((g) => (
+              <InfoCard
+                key={g.title}
+                icon={g.icon}
+                title={g.title}
+                text={g.text}
+                color="blue"
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Itineraries */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗺️"
+            title="Sample Itineraries"
+            description="Ideas to adapt with your operator. Flight days and weather can change the order."
+          />
+
+          <div className="mt-6 grid gap-5 lg:grid-cols-3">
+            {d.itineraries.map((it) => (
+              <div
+                key={it.title}
+                className="rounded-2xl border border-green-200 bg-white p-6 shadow-sm"
+              >
+                <h3 className="text-xl font-bold text-gray-900">{it.title}</h3>
+                <p className="mt-1 text-sm text-gray-500">{it.sub}</p>
+                <ol className="mt-4 space-y-3">
+                  {it.days.map((day, i) => (
+                    <li key={day} className="flex gap-3 text-sm leading-6 text-gray-700">
+                      <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-green-700 text-xs font-bold text-white">
+                        {i + 1}
+                      </span>
+                      <span>{day}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Where to stay */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🏕️"
+            title="Where to Stay"
+            description={d.stayIntro}
+          />
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {d.stay.map((s) => (
+              <InfoCard
+                key={s.title}
+                icon={s.icon}
+                title={s.title}
+                text={s.text}
+                color="green"
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* Health and packing */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🎒"
+            title="Health, Safety and Packing"
+            description="Simple preparation that makes the trip easier."
+          />
+
+          <div className="mt-6 rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
+            <ul className="space-y-3">
+              {d.prep.map((t) => (
+                <li key={t} className="flex gap-3 leading-7 text-gray-700">
+                  <span className="text-green-700">✔</span>
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="mb-14">
+          <SectionHeading icon="❓" title="Common Questions" />
+
+          <div className="mt-6 space-y-3">
+            {d.faqs.map((f) => (
+              <details
+                key={f.q}
+                className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <summary className="cursor-pointer list-none font-semibold text-gray-900">
+                  {f.q}
+                </summary>
+                <p className="mt-3 leading-7 text-gray-700">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* Plan CTA */}
+        <section
+          id="plan"
+          className="mb-14 rounded-3xl bg-green-950 p-8 text-white sm:p-10"
+        >
+          <p className="text-sm font-bold uppercase tracking-widest text-amber-300">
+            Plan your trip
+          </p>
+
+          <h2 className="mt-2 text-3xl font-bold">
+            Ready to plan {d.shortName}?
           </h2>
 
-          <div className="mt-4 space-y-3 text-sm text-gray-600">
-            <p>
-              <strong>Tourism information:</strong> Zimbabwe Tourism Authority
-            </p>
+          <p className="mt-4 max-w-3xl leading-7 text-green-100">
+            Compare tourism businesses on OSARE and send an enquiry on
+            WhatsApp. Tell them your dates and how many days you have, and ask
+            for current park fees and transfer prices.
+          </p>
 
-            <p>
-              <strong>Wildlife information:</strong> Zimbabwe Parks and
-              Wildlife Management Authority
-            </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/safari"
+              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
+            >
+              Find Travel Providers
+            </Link>
 
-            <p>
-              <strong>Travel requirements:</strong> Verify current
-              requirements with the relevant official authority before travel.
-            </p>
-
-            <p>
-              <strong>Last reviewed:</strong> September 2026
-            </p>
+            <Link
+              href="/guides"
+              className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
+            >
+              Travel Guides
+            </Link>
           </div>
         </section>
 
-        <GuideTripCta
-          country="Zimbabwe"
-          links={[
-            { label: 'Zimbabwe Tourism Authority', href: 'https://www.zimbabwetourism.net' },
-            { label: 'Zimbabwe e-Visa', href: 'https://www.evisa.gov.zw' },
-            { label: 'Zimbabwe Parks & Wildlife (ZimParks)', href: 'https://www.zimparks.org.zw' },
-          ]}
-        />
+        {/* Related */}
+        <section className="mb-14">
+          <SectionHeading icon="🔗" title="Explore More" />
 
-        {/* NAVIGATION */}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.related.map((r) => (
+              <Link
+                key={r.href}
+                href={r.href}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+              >
+                <h3 className="font-bold text-green-800">{r.label}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{r.text}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {d.vendors && d.vendors.length > 0 && (
+          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
+            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
+              Book this trek with a vendor on OSARE
+            </h2>
+            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
+              These vendors list this kind of trip. Open a listing to see the
+              details and send an enquiry.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {d.vendors.map((v) => (
+                <Link
+                  key={v.href}
+                  href={v.href}
+                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h3 className="font-bold text-gray-900">{v.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
+                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <GuideTripCta country="Zimbabwe" links={d.links} />
+
         <section className="border-t pt-8">
           <Link
             href="/guides"
-            className="font-bold text-green-700 transition hover:text-green-900 hover:underline"
+            className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
           >
             ← Back to Travel Guides
           </Link>
@@ -621,158 +700,73 @@ export default function ZimbabweGuidePage() {
   )
 }
 
-/* ---------- COMPONENTS ---------- */
-
-function SectionHeading({ eyebrow, title, description }) {
+function SectionHeading({ icon, title, description }) {
   return (
     <div>
-      <p className="text-sm font-bold uppercase tracking-widest text-green-700">
-        {eyebrow}
-      </p>
+      <div className="flex items-center gap-3">
+        <span className="text-3xl">{icon}</span>
 
-      <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-        {title}
-      </h2>
-
-      <p className="mt-3 max-w-3xl leading-7 text-gray-600">
-        {description}
-      </p>
-    </div>
-  )
-}
-
-function FactCard({ emoji, title, value, color }) {
-  const colors = {
-    green: 'border-green-200 bg-green-50',
-    blue: 'border-blue-200 bg-blue-50',
-    amber: 'border-amber-200 bg-amber-50',
-    purple: 'border-purple-200 bg-purple-50',
-  }
-
-  return (
-    <div
-      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${colors[color]}`}
-    >
-      <div className="text-3xl">{emoji}</div>
-
-      <h3 className="mt-4 font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-gray-600">{value}</p>
-    </div>
-  )
-}
-
-function FeatureCard({ emoji, title, text, color }) {
-  const colors = {
-    green: 'border-green-200 bg-green-50',
-    blue: 'border-blue-200 bg-blue-50',
-    amber: 'border-amber-200 bg-amber-50',
-    purple: 'border-purple-200 bg-purple-50',
-    red: 'border-red-200 bg-red-50',
-  }
-
-  return (
-    <article
-      className={`rounded-2xl border p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg ${colors[color]}`}
-    >
-      <div className="text-4xl">{emoji}</div>
-
-      <h3 className="mt-5 text-xl font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-3 leading-7 text-gray-600">{text}</p>
-    </article>
-  )
-}
-
-function GuideCard({ emoji, title, description, color }) {
-  const colors = {
-    green: 'border-green-200 hover:border-green-400',
-    blue: 'border-blue-200 hover:border-blue-400',
-    amber: 'border-amber-200 hover:border-amber-400',
-    purple: 'border-purple-200 hover:border-purple-400',
-    red: 'border-red-200 hover:border-red-400',
-  }
-
-  return (
-    <article
-      className={`rounded-2xl border bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${colors[color]}`}
-    >
-      <div className="flex items-start gap-4">
-        <div className="text-3xl">{emoji}</div>
-
-        <div>
-          <h3 className="font-bold text-gray-900">{title}</h3>
-
-          <p className="mt-2 text-sm leading-6 text-gray-600">
-            {description}
-          </p>
-        </div>
+        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+          {title}
+        </h2>
       </div>
-    </article>
-  )
-}
 
-function AnimalCard({ emoji, name }) {
-  return (
-    <div className="rounded-2xl bg-white/10 p-5 text-center backdrop-blur transition hover:bg-white/20">
-      <div className="text-4xl">{emoji}</div>
-
-      <p className="mt-3 font-semibold">{name}</p>
+      {description && (
+        <p className="mt-3 max-w-3xl leading-7 text-gray-600">
+          {description}
+        </p>
+      )}
     </div>
   )
 }
 
-function DestinationCard({ emoji, title, description, color }) {
+function FactCard({ icon, title, value }) {
+  return (
+    <div className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <div className="text-3xl">{icon}</div>
+
+      <h3 className="mt-4 font-semibold text-gray-900">{title}</h3>
+
+      <p className="mt-2 text-gray-600">{value}</p>
+    </div>
+  )
+}
+
+function InfoCard({ icon, title, text, color }) {
   const colors = {
     green: 'border-green-200 bg-green-50',
-    blue: 'border-blue-200 bg-blue-50',
     amber: 'border-amber-200 bg-amber-50',
+    blue: 'border-sky-200 bg-sky-50',
+    red: 'border-red-200 bg-red-50',
     purple: 'border-purple-200 bg-purple-50',
   }
 
   return (
     <article
-      className={`rounded-2xl border p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${colors[color]}`}
+      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${
+        colors[color] || colors.green
+      }`}
     >
-      <div className="text-4xl">{emoji}</div>
+      <div className="text-3xl">{icon}</div>
 
-      <h3 className="mt-5 text-xl font-bold text-gray-900">{title}</h3>
+      <h3 className="mt-4 text-xl font-bold text-gray-900">{title}</h3>
 
-      <p className="mt-3 leading-7 text-gray-600">{description}</p>
+      <p className="mt-3 leading-7 text-gray-700">{text}</p>
     </article>
   )
 }
 
-function PlaceCard({ emoji, title, text }) {
+function PhotoCard({ src, alt, caption }) {
   return (
-    <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <div className="text-3xl">{emoji}</div>
-
-      <h3 className="mt-4 text-lg font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
-    </article>
-  )
-}
-
-function SourceCard({ title, text }) {
-  return (
-    <div className="rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
-      <h3 className="font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
-    </div>
-  )
-}
-
-function ContactCard({ emoji, title, text }) {
-  return (
-    <div className="rounded-2xl border bg-white p-6 shadow-sm">
-      <div className="text-3xl">{emoji}</div>
-
-      <h3 className="mt-4 font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
+    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="aspect-[4/3] overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+      </div>
+      <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
   )
 }
