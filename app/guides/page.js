@@ -93,6 +93,36 @@ const GUIDES = [
   img: 'https://images.unsplash.com/photo-1523027425231-692d4c697160?q=80&w=800&auto=format&fit=crop',
 },
 {
+  href: '/guides/zimbabwe/victoria-falls',
+  title: "Victoria Falls Guide",
+  blurb: "The largest curtain of falling water on Earth, on the Zambezi.",
+  img: 'https://images.unsplash.com/photo-1759164882609-58b00ec3b09a?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/zimbabwe/hwange-national-park',
+  title: "Hwange National Park Guide",
+  blurb: "Zimbabwe’s largest park, with some of Africa’s biggest elephant herds.",
+  img: 'https://images.unsplash.com/photo-1488158302608-a31885ac02ff?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/zimbabwe/mana-pools-national-park',
+  title: "Mana Pools Guide",
+  blurb: "Walking safaris and canoeing on the Zambezi.",
+  img: 'https://images.unsplash.com/photo-1792133604406-35c60b4e14da?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/zimbabwe/matobo-hills',
+  title: "Matobo Hills Guide",
+  blurb: "Granite domes, ancient rock art and rhino tracking.",
+  img: 'https://images.unsplash.com/photo-1629407553769-38d2be5879f6?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/zimbabwe/great-zimbabwe-ruins',
+  title: "Great Zimbabwe Guide",
+  blurb: "The medieval stone city that gave the country its name.",
+  img: 'https://images.unsplash.com/photo-1759164882609-58b00ec3b09a?q=80&w=800&auto=format&fit=crop',
+},
+{
   href: '/guides/zambia',
   title: "Zambia Travel Guide",
   blurb: "Victoria Falls, South Luangwa walking safaris, the Lower Zambezi and travel information for Zambia.",
