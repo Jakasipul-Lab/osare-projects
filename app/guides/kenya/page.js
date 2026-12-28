@@ -377,6 +377,13 @@ export default function KenyaGuidePage() {
             description="Lions, black rhinos and giraffes with the city skyline behind them."
             icon="🦏"
           />
+
+          <DestinationCard
+            title="Kisumu"
+            href="/guides/kenya/kisumu"
+            description="Lake Victoria sunsets, fishing villages, Kit Mikayi and Kakamega Forest."
+            icon="🌅"
+          />
         </div>
       </section>
 
