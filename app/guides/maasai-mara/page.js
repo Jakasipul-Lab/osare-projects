@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { buildMetadata, buildFAQSchema } from '@/lib/seo'
 import GuideTripCta from '../GuideTripCta'
-import GuidePhotos from '../GuidePhotos'
 export const dynamic = 'force-dynamic'
 import MaraBestTime from '@/components/MaraBestTime'
 
@@ -11,6 +10,19 @@ export const metadata = buildMetadata({
     'When to go, how many days you need, how to get there from Nairobi, and what to check before you book. Then enquire with partner operators.',
   path: '/guides/maasai-mara',
 })
+
+// Photos: free Unsplash License, all taken in the Maasai Mara unless the caption says otherwise.
+const photo = (id, width) =>
+  `https://images.unsplash.com/${id}?q=75&w=${width}&auto=format&fit=crop`
+
+const GALLERY = [
+  { id: 'photo-1518459384564-ecfd8e80721f', alt: 'A large herd of wildebeest running across the Maasai Mara plains', caption: 'The Great Migration on the Mara plains', wide: true },
+  { id: 'photo-1786708949981-2916772e8a59', alt: 'A leopard resting on a tree branch in the Maasai Mara', caption: 'A leopard resting in a tree' },
+  { id: 'photo-1618123305218-c1fa44178634', alt: 'A cheetah walking through brown grass in the Maasai Mara', caption: 'A cheetah on the move' },
+  { id: 'photo-1518709594023-6eab9bab7b23', alt: 'A herd of zebras in the grass of the Maasai Mara', caption: 'Zebras on the savannah' },
+  { id: 'photo-1620693776767-e929c5724b49', alt: 'Silhouette of a giraffe in the Maasai Mara with a low sun', caption: 'A giraffe against the low sun' },
+  { id: 'photo-1650936374671-6d6f95c0bbb7', alt: 'A group of elephants in front of a sunset in the Maasai Mara', caption: 'Elephants at sunset', wide: true },
+]
 
 const FAQS = [
   {
@@ -67,10 +79,15 @@ export default async function MaasaiMaraGuide() {
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#7c4a03] via-[#b5651d] to-[#e08a2b] text-white">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-yellow-200/20 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl" />
+        <img
+          src={photo('photo-1519659528534-7fd733a832a0', 1800)}
+          alt="A hot air balloon over a herd of zebras in the Maasai Mara"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#3b2302]/90 via-[#3b2302]/60 to-[#3b2302]/20" />
 
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+        <div className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-36">
           <div className="mb-6 flex flex-wrap gap-3 text-sm font-semibold">
             <span className="rounded-full bg-white/15 px-4 py-2 backdrop-blur">
               🇰🇪 KENYA
@@ -115,8 +132,6 @@ export default async function MaasaiMaraGuide() {
           </div>
         </div>
       </section>
-
-           <GuidePhotos keywords={['mara']} title="Maasai Mara trips on OSARE" />
 
       {/* QUICK NAVIGATION */}
       <section className="border-b border-slate-200 bg-white">
@@ -220,6 +235,40 @@ export default async function MaasaiMaraGuide() {
         </div>
       </section>
 
+      {/* PHOTO GALLERY */}
+      <section className="bg-[#fbf7f0]">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+          <p className="font-bold uppercase tracking-widest text-emerald-700">
+            See it for yourself
+          </p>
+
+          <h2 className="mt-3 text-4xl font-black text-[#7c4a03]">
+            The Maasai Mara in pictures
+          </h2>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {GALLERY.map((p) => (
+              <figure
+                key={p.id}
+                className={`group relative h-72 overflow-hidden rounded-3xl bg-[#e9d8bd] shadow-sm ${
+                  p.wide ? 'sm:col-span-2' : ''
+                }`}
+              >
+                <img
+                  src={photo(p.id, p.wide ? 1200 : 800)}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pb-4 pt-12 text-sm font-bold text-white">
+                  {p.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* WHY VISIT */}
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
@@ -241,37 +290,52 @@ export default async function MaasaiMaraGuide() {
               {
                 icon: '🐆',
                 title: 'Big Cats',
+                image: 'photo-1554990772-0bea55d510d5',
+                alt: 'A pride of lions in the Maasai Mara',
                 text: 'Some of the highest densities of lion, leopard and cheetah in Africa.',
                 bg: 'bg-emerald-50',
               },
               {
                 icon: '🐘',
                 title: 'The Big Five',
+                image: 'photo-1582552848181-e14dfec85f7f',
+                alt: 'An African buffalo in the Maasai Mara',
                 text: 'Lion, leopard, elephant, buffalo and (with luck) rhino, all in one reserve.',
                 bg: 'bg-orange-50',
               },
               {
                 icon: '🌾',
                 title: 'The Great Migration',
+                image: 'photo-1564101160531-4838e8a5f4e7',
+                alt: 'Wildebeest crossing the Mara River on the Serengeti side',
                 text: 'Over a million wildebeest and zebra cross the Mara River, usually July to October.',
                 bg: 'bg-yellow-50',
               },
               {
                 icon: '🎈',
                 title: 'Balloon Safaris',
+                image: 'photo-1517846875602-2371528547d4',
+                alt: 'Two hot air balloons over the Maasai Mara in the early morning',
                 text: 'Float over the plains at sunrise, followed by a bush breakfast.',
                 bg: 'bg-cyan-50',
               },
             ].map((item) => (
               <div
                 key={item.title}
-                className={`rounded-3xl ${item.bg} p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg`}
+                className={`overflow-hidden rounded-3xl ${item.bg} shadow-sm transition hover:-translate-y-1 hover:shadow-lg`}
               >
-                <div className="text-4xl">{item.icon}</div>
-                <h3 className="mt-5 text-xl font-black text-[#7c4a03]">
-                  {item.title}
-                </h3>
-                <p className="mt-3 leading-7 text-slate-600">{item.text}</p>
+                <img
+                  src={photo(item.image, 700)}
+                  alt={item.alt}
+                  loading="lazy"
+                  className="h-48 w-full object-cover"
+                />
+                <div className="p-6">
+                  <h3 className="text-xl font-black text-[#7c4a03]">
+                    {item.icon} {item.title}
+                  </h3>
+                  <p className="mt-3 leading-7 text-slate-600">{item.text}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -343,9 +407,15 @@ export default async function MaasaiMaraGuide() {
       <section className="bg-gradient-to-br from-[#fef9e7] to-[#fef3c7]">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="rounded-3xl bg-[#b45309] p-8 text-white shadow-xl">
-              <div className="text-6xl">🛡️</div>
-              <h2 className="mt-5 text-3xl font-black">
+            <div className="self-start overflow-hidden rounded-3xl bg-[#b45309] text-white shadow-xl">
+              <img
+                src={photo('photo-1610982330184-b26f7ea46541', 900)}
+                alt="Maasai people in the Maasai Mara, Kenya"
+                loading="lazy"
+                className="h-72 w-full object-cover"
+              />
+              <div className="p-8">
+              <h2 className="text-3xl font-black">
                 The Maasai people
               </h2>
               <p className="mt-4 leading-7 text-orange-50">
@@ -354,6 +424,7 @@ export default async function MaasaiMaraGuide() {
                 Many communities near the reserve welcome visitors to
                 learn about their culture directly.
               </p>
+              </div>
             </div>
 
             <div>
