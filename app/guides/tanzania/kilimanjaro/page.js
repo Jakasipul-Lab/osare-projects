@@ -30,10 +30,15 @@ export default function KilimanjaroGuidePage() {
   return (
     <main className="min-h-screen bg-stone-50">
       {/* HERO */}
-            <header className="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-violet-900 to-orange-700 px-6 py-16 text-white">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-amber-300/30 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl" />
-        <div className="relative mx-auto max-w-6xl">
+      <header className="relative isolate flex min-h-[85vh] items-end overflow-hidden bg-indigo-950 text-white">
+        <img
+          src="https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/15-tents-sunrise.jpg"
+          alt="Tents at sunrise above the clouds on Kilimanjaro"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-indigo-950/60 via-transparent to-transparent" />
+        <div className="relative mx-auto w-full max-w-6xl px-6 pb-20 pt-32">
           <div className="mb-6 flex flex-wrap gap-3 text-sm font-semibold">
             <span className="rounded-full bg-white/15 px-4 py-2 backdrop-blur">
               🇹🇿 TANZANIA
@@ -49,7 +54,7 @@ export default function KilimanjaroGuidePage() {
             Tanzania · Climbing Guide
           </p>
 
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+          <h1 className="text-5xl font-extrabold tracking-tight sm:text-7xl">
             Mount Kilimanjaro Climbing Guide
           </h1>
 
@@ -60,9 +65,15 @@ export default function KilimanjaroGuidePage() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#trips-stays"
+              className="rounded-full bg-amber-400 px-6 py-3 font-bold text-slate-900 transition hover:bg-amber-300"
+            >
+              See Trips & Stays
+            </a>
             <Link
               href="/request-a-trip?destination=Kilimanjaro"
-              className="rounded-full bg-amber-400 px-6 py-3 font-bold text-slate-900 transition hover:bg-amber-300"
+              className="rounded-full border border-white/40 bg-white/10 px-6 py-3 font-bold text-white backdrop-blur transition hover:bg-white/20"
             >
               Request a Kilimanjaro climb
             </Link>
@@ -91,6 +102,18 @@ export default function KilimanjaroGuidePage() {
           <Fact title="Gateway towns" value="Moshi and Arusha" />
           <Fact title="Nearest airport" value="Kilimanjaro International (JRO)" />
         </section>
+
+        {/* TRIPS AND STAYS (moved up) */}
+        <div id="trips-stays" className="mb-16 scroll-mt-6">
+          <GuideTripCta
+            country="Tanzania"
+            links={[
+              { label: 'Tanzania National Parks (TANAPA)', href: 'https://www.tanzaniaparks.go.tz' },
+              { label: 'Tanzania e-Visa (Immigration)', href: 'https://visa.immigration.go.tz' },
+              { label: 'Tanzania Tourist Board', href: 'https://www.tanzaniatourism.go.tz' },
+            ]}
+          />
+        </div>
 
         {/* ROUTES */}
         <section id="routes" className="mb-16 scroll-mt-24">
@@ -258,6 +281,16 @@ export default function KilimanjaroGuidePage() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand
+        src="https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/16-summit-sign-couple.jpg"
+        alt="Climbers at the Uhuru Peak sign on Kilimanjaro"
+        kicker="Uhuru Peak, 5,895 m"
+        title="The roof of Africa"
+      />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* WHEN */}
         <section className="mb-16">
           <Heading
@@ -344,6 +377,16 @@ export default function KilimanjaroGuidePage() {
           </p>
         </section>
 
+      </div>
+
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1439792675105-701e6a4ab6f0?q=80&w=1600&auto=format&fit=crop"
+        alt="Mount Meru silhouetted against the sky near Arusha"
+        kicker="Also near Arusha"
+        title="Mount Meru, a quieter warm-up climb"
+      />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* MERU */}
         <section id="mount-meru" className="mb-16 scroll-mt-24 rounded-3xl bg-gradient-to-br from-emerald-900 to-green-800 p-8 text-white sm:p-10">
           <p className="text-sm font-bold uppercase tracking-widest text-amber-300">Also near Arusha</p>
@@ -361,15 +404,6 @@ export default function KilimanjaroGuidePage() {
             Request a Mount Meru climb
           </Link>
         </section>
-
-        <GuideTripCta
-          country="Tanzania"
-          links={[
-            { label: 'Tanzania National Parks (TANAPA)', href: 'https://www.tanzaniaparks.go.tz' },
-            { label: 'Tanzania e-Visa (Immigration)', href: 'https://visa.immigration.go.tz' },
-            { label: 'Tanzania Tourist Board', href: 'https://www.tanzaniatourism.go.tz' },
-          ]}
-        />
 
         {/* NAVIGATION */}
         <section className="flex flex-wrap gap-5 border-t pt-8">
@@ -424,5 +458,26 @@ function Nudge({ text }) {
         Plan my climb
       </Link>
     </div>
+  )
+}
+
+function CinemaBand({ src, alt, kicker, title }) {
+  return (
+    <section className="relative isolate my-4 flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-indigo-950">
+      <img
+        src={src}
+        alt={alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {title}
+        </h2>
+      </div>
+    </section>
   )
 }
