@@ -13,22 +13,22 @@ export default function UgandaGuidePage() {
   return (
     <main className="min-h-screen bg-stone-50">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1672932238132-3cf53963c73c?q=80&w=1600&auto=format&fit=crop"
-            alt="Mountain gorilla in Bwindi Impenetrable Forest, Uganda"
-            className="h-full w-full object-cover opacity-30"
-          />
-        </div>
+      <section className="relative isolate flex min-h-[85vh] items-end overflow-hidden bg-green-950 text-white">
+        <img
+          src="https://images.unsplash.com/photo-1672932238132-3cf53963c73c?q=80&w=1600&auto=format&fit=crop"
+          alt="Mountain gorilla in Bwindi Impenetrable Forest, Uganda"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-green-950/60 via-transparent to-transparent" />
 
-        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-20">
+        <div className="relative mx-auto w-full max-w-6xl px-6 pb-20 pt-32">
           <div className="max-w-4xl">
             <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
               East Africa Travel Guide
             </p>
 
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+            <h1 className="text-5xl font-extrabold tracking-tight sm:text-7xl">
               Uganda Travel Guide
             </h1>
 
@@ -37,6 +37,15 @@ export default function UgandaGuidePage() {
               gorillas. Learn how gorilla permits work, what they cost, how to
               get your visa and how to plan the rest of your trip.
             </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#trips-stays"
+                className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 shadow-lg transition hover:bg-amber-300"
+              >
+                See Trips & Stays
+              </a>
+            </div>
 
             <div className="mt-8 flex flex-wrap gap-3 text-3xl">
               <span title="Gorilla">🦍</span>
@@ -55,8 +64,8 @@ export default function UgandaGuidePage() {
         {/* Information Status */}
         <div className="mb-12 rounded-2xl border border-green-200 bg-green-50 p-6">
           <p className="text-sm leading-6 text-green-900">
-            <strong>Information status:</strong> Prices on this page are 2026
-            rates. Permit prices and entry rules can change, so confirm them
+            <strong>Information status:</strong> Prices on this page are the
+            rates from 1 January 2027. Permit prices and entry rules can change, so confirm them
             with your operator and the official authorities before you travel.
           </p>
         </div>
@@ -76,6 +85,18 @@ export default function UgandaGuidePage() {
             <FactCard icon="🗣️" title="Main Language" value="English and Kiswahili" />
           </div>
         </section>
+
+        {/* Trips and stays (moved up) */}
+        <div id="trips-stays" className="mb-14 scroll-mt-6">
+          <GuideTripCta
+          country="Uganda"
+          links={[
+            { label: 'Uganda Tourism Board', href: 'https://www.visituganda.com' },
+            { label: 'Uganda e-Visa (Immigration)', href: 'https://visas.immigration.go.ug' },
+            { label: 'Uganda Wildlife Authority', href: 'https://www.ugandawildlife.org' },
+          ]}
+        />
+        </div>
 
         {/* Why Visit */}
         <section className="mb-14">
@@ -106,6 +127,16 @@ export default function UgandaGuidePage() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1742328336691-c885d9e46df5?q=80&w=1600&auto=format&fit=crop"
+        alt="A monkey sitting on a branch in Kibale National Park, Uganda"
+        kicker="Kibale"
+        title="The forest is alive with primates"
+      />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Photo gallery */}
         <section className="mb-14">
           <SectionHeading
@@ -114,9 +145,10 @@ export default function UgandaGuidePage() {
             description="A glimpse of what awaits."
           />
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-3">
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <PhotoCard
-              src="https://images.unsplash.com/photo-1672932238132-3cf53963c73c?q=80&w=800&auto=format&fit=crop"
+              wide
+              src="https://images.unsplash.com/photo-1672932238132-3cf53963c73c?q=80&w=1600&auto=format&fit=crop"
               alt="Mountain gorilla resting in the shade in Bwindi Impenetrable Forest"
               caption="Mountain gorilla, Bwindi"
             />
@@ -137,7 +169,7 @@ export default function UgandaGuidePage() {
         <section className="mb-14">
           <SectionHeading
             icon="🎟️"
-            title="Gorilla Permit Prices (2026)"
+            title="Gorilla Permit Prices"
             description="A gorilla trekking permit is issued by the Uganda Wildlife Authority and gives you one hour with a habituated gorilla family in Bwindi or Mgahinga."
           />
 
@@ -150,10 +182,13 @@ export default function UgandaGuidePage() {
 
           <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-6">
             <p className="leading-7 text-amber-950">
-              The price for foreign non-residents is announced to rise to USD
-              1,000 from 1 January 2027. Ask your operator which price applies
-              to your travel date. The permit does not include lodging, meals,
-              transport, tips for rangers and porters, or visa fees.
+              Standard gorilla trekking stays at USD 800 for foreign
+              non-residents. The longer gorilla habituation experience in
+              Bwindi costs USD 1,800 for foreign non-residents from 1 January
+              2027. Low-season discounts apply in April, May and November, so
+              ask your operator which price applies to your travel date. The
+              permit does not include lodging, meals, transport, tips for
+              rangers and porters, or visa fees.
             </p>
           </div>
         </section>
@@ -211,6 +246,16 @@ export default function UgandaGuidePage() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1551357141-f73a8402ceb3?q=80&w=1600&auto=format&fit=crop"
+        alt="Aerial view of hills and trees at Lake Bunyonyi, Uganda"
+        kicker="South-west Uganda"
+        title="Lakes and green hills above the forest"
+      />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Wildlife */}
         <section className="mb-14 overflow-hidden rounded-3xl bg-green-950 text-white">
           <div className="p-8 sm:p-10">
@@ -308,18 +353,9 @@ export default function UgandaGuidePage() {
           <div className="mt-7 grid gap-4 sm:grid-cols-3">
             <SourceCard title="Visa" value="visas.immigration.go.ug" />
             <SourceCard title="Gorilla permits" value="Uganda Wildlife Authority" />
-            <SourceCard title="Prices shown" value="2026 rates" />
+            <SourceCard title="Prices shown" value="2027 rates" />
           </div>
         </section>
-
-        <GuideTripCta
-          country="Uganda"
-          links={[
-            { label: 'Uganda Tourism Board', href: 'https://www.visituganda.com' },
-            { label: 'Uganda e-Visa (Immigration)', href: 'https://visas.immigration.go.ug' },
-            { label: 'Uganda Wildlife Authority', href: 'https://www.ugandawildlife.org' },
-          ]}
-        />
 
         {/* Navigation */}
         <section className="border-t pt-8">
@@ -413,10 +449,15 @@ function GuideCard({ icon, title, description, color }) {
   )
 }
 
-function PhotoCard({ src, alt, caption }) {
+function PhotoCard({ src, alt, caption, wide = false }) {
   return (
-    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div className="aspect-[4/3] overflow-hidden">
+    <div
+      className={
+        'group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm ' +
+        (wide ? 'sm:col-span-2' : '')
+      }
+    >
+      <div className={(wide ? 'aspect-[21/9]' : 'aspect-[4/3]') + ' overflow-hidden'}>
         <img
           src={src}
           alt={alt}
@@ -427,6 +468,27 @@ function PhotoCard({ src, alt, caption }) {
         {caption}
       </p>
     </div>
+  )
+}
+
+function CinemaBand({ src, alt, kicker, title }) {
+  return (
+    <section className="relative isolate my-4 flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-green-950">
+      <img
+        src={src}
+        alt={alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {title}
+        </h2>
+      </div>
+    </section>
   )
 }
 
