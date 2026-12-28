@@ -347,10 +347,10 @@ export default function Page() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="#plan"
+                href="#trips-stays"
                 className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
               >
-                Plan this trip
+                See Trips & Stays
               </a>
               <a
                 href="#faq"
@@ -393,6 +393,11 @@ export default function Page() {
             ))}
           </div>
         </section>
+
+        {/* Trips and stays (moved up) */}
+        <div id="trips-stays" className="mb-14 scroll-mt-6">
+          <GuideTripCta country="Kenya" links={d.links} />
+        </div>
 
         {/* Why visit */}
         <section className="mb-14">
@@ -676,7 +681,6 @@ export default function Page() {
           </section>
         )}
 
-        <GuideTripCta country="Kenya" links={d.links} />
 
         <section className="border-t pt-8">
           <Link
