@@ -110,6 +110,16 @@ const d = {
       "src": "https://images.unsplash.com/photo-1737748932065-72ad714316b2?q=80&w=800&auto=format&fit=crop",
       "alt": "A sailboat on Lake Victoria at Kisumu, Kenya",
       "caption": "Sailing on Lake Victoria"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1751568928692-29cd75fe607f?q=80&w=800&auto=format&fit=crop",
+      "alt": "A boat sailing into the sunset at Dunga Beach, Kisumu",
+      "caption": "Sunset at Dunga Beach"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1751561484224-71ecfb3086d9?q=80&w=800&auto=format&fit=crop",
+      "alt": "Fishermen sailing a boat on Lake Victoria at Kisumu, Kenya",
+      "caption": "Fishing boat on Lake Victoria"
     }
   ],
   "highlightsTitle": "What You Can See",
@@ -264,6 +274,20 @@ const d = {
       "a": "It is sensible to check with your operator for the latest on roads, access and park conditions before you go."
     }
   ],
+  "bands": [
+    {
+      "src": "https://images.unsplash.com/photo-1751568928236-84a0989ef9e9?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A bird sitting on a boat at sunset, Dunga Beach, Kisumu",
+      "kicker": "Lake birds",
+      "title": "A paradise for birdwatchers"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1751568928692-29cd75fe607f?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A boat sailing into the sunset at Dunga Beach, Kisumu",
+      "kicker": "Winam Gulf",
+      "title": "Open water and quiet islands"
+    }
+  ],
   "related": [
     {
       "href": "/guides/kenya/kisumu",
@@ -293,7 +317,7 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-stone-50">
       {/* Hero */}
-      <section className="relative isolate flex min-h-[75vh] items-end overflow-hidden bg-green-950 text-white">
+      <section className="relative isolate flex min-h-[85vh] items-end overflow-hidden bg-green-950 text-white">
         {d.heroImage && (
           <img
             src={d.heroImage}
@@ -411,6 +435,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[0]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Photos */}
         {d.photos.length > 0 && (
           <section className="mb-14">
@@ -446,6 +475,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[1]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Seasons */}
         <section className="mb-14">
           <SectionHeading
@@ -743,5 +777,26 @@ function PhotoCard({ src, alt, caption }) {
       </div>
       <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
+  )
+}
+
+function CinemaBand({ band }) {
+  return (
+    <section className="relative isolate my-4 flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-green-950">
+      <img
+        src={band.src}
+        alt={band.alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {band.kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {band.title}
+        </h2>
+      </div>
+    </section>
   )
 }
