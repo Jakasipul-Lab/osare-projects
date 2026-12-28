@@ -13,49 +13,61 @@ export default function TanzaniaGuidePage() {
   return (
     <main className="min-h-screen bg-stone-50">
             {/* HERO */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-green-900 via-emerald-800 to-teal-700 px-6 py-16 text-white">
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?q=80&w=1600&auto=format&fit=crop"
-            alt="Wildebeest migration in the Serengeti, Tanzania"
-            className="h-full w-full object-cover opacity-30"
-          />
-        </div>
-               <div className="relative mx-auto max-w-6xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-amber-200">
-            East Africa Travel Guide
-          </p>
+      <header className="relative isolate flex min-h-[85vh] items-end overflow-hidden bg-green-950 text-white">
+        <img
+          src="https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?q=80&w=1600&auto=format&fit=crop"
+          alt="Wildebeest migration in the Serengeti, Tanzania"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-green-950/60 via-transparent to-transparent" />
 
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-            Tanzania Travel Guide
-          </h1>
-
-          <p className="mt-5 max-w-4xl text-lg leading-8 text-green-50">
-            Discover Tanzania through safari, wildlife, mountains, beaches,
-            islands, culture and adventure. From the Serengeti and Ngorongoro
-            to Mount Kilimanjaro and Zanzibar, Tanzania offers some of East
-            Africa&apos;s most diverse travel experiences.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-4 text-4xl">
-            <span>🦁</span>
-            <span>🐘</span>
-            <span>🦒</span>
-            <span>🦓</span>
-            <span>🦏</span>
-            <span>🏔️</span>
-            <span>🌴</span>
-            <span>🏝️</span>
-            <span>🐬</span>
-          </div>
-
-          <div className="mt-8 max-w-4xl rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-            <p className="text-sm leading-6 text-green-50">
-              <strong className="text-white">Travel information:</strong>{' '}
-              Entry requirements, visa rules, park conditions, health advice
-              and other time-sensitive information should always be checked
-              against the relevant official authority before travelling.
+        <div className="relative mx-auto w-full max-w-6xl px-6 pb-20 pt-32">
+          <div className="max-w-4xl">
+            <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+              East Africa Travel Guide
             </p>
+
+            <h1 className="text-5xl font-extrabold tracking-tight sm:text-7xl">
+              Tanzania Travel Guide
+            </h1>
+
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50 sm:text-xl">
+              Discover Tanzania through safari, wildlife, mountains, beaches,
+              islands, culture and adventure. From the Serengeti and Ngorongoro
+              to Mount Kilimanjaro and Zanzibar, Tanzania offers some of East
+              Africa&apos;s most diverse travel experiences.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#trips-stays"
+                className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 shadow-lg transition hover:bg-amber-300"
+              >
+                See Trips & Stays
+              </a>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-4 text-4xl">
+              <span>🦁</span>
+              <span>🐘</span>
+              <span>🦒</span>
+              <span>🦓</span>
+              <span>🦏</span>
+              <span>🏔️</span>
+              <span>🌴</span>
+              <span>🏝️</span>
+              <span>🐬</span>
+            </div>
+
+            <div className="mt-8 max-w-3xl rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur">
+              <p className="text-sm leading-6 text-green-50">
+                <strong className="text-white">Travel information:</strong>{' '}
+                Entry requirements, visa rules, park conditions, health advice
+                and other time-sensitive information should always be checked
+                against the relevant official authority before travelling.
+              </p>
+            </div>
           </div>
         </div>
       </header>
@@ -100,6 +112,50 @@ export default function TanzaniaGuidePage() {
           </div>
         </section>
 
+        {/* TRIPS AND STAYS (moved up) */}
+        <div id="trips-stays" className="mb-14 scroll-mt-6">
+          <GuideTripCta
+            country="Tanzania"
+            links={[
+              { label: 'Tanzania Tourist Board', href: 'https://www.tanzaniatourism.go.tz' },
+              { label: 'Tanzania e-Visa (Immigration)', href: 'https://visa.immigration.go.tz' },
+              { label: 'Tanzania National Parks (TANAPA)', href: 'https://www.tanzaniaparks.go.tz' },
+            ]}
+          />
+        </div>
+
+        {/* DESTINATION GUIDES (moved up) */}
+        <section className="mb-14">
+          <SectionHeading
+            eyebrow="Destination Guides"
+            title="Explore Tanzania in Detail"
+            description="Go deeper into the places travellers ask about most."
+          />
+
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { href: '/guides/tanzania/serengeti', icon: '🦁', title: 'Serengeti Travel Guide', text: 'The Great Migration, when to go and where to stay.' },
+              { href: '/guides/tanzania/ngorongoro', icon: '🦏', title: 'Ngorongoro Crater Guide', text: 'Best time, rim or Karatu, and how to combine it with the Serengeti.' },
+              { href: '/guides/tanzania/arusha', icon: '🏙️', title: 'Arusha Guide', text: 'The gateway to the northern circuit: airports, how long to stay, what to do.' },
+              { href: '/guides/tanzania/kilimanjaro', icon: '🏔️', title: 'Kilimanjaro Guide', text: 'Routes, costs, best time and how to choose an operator.' },
+              { href: '/guides/tanzania/kilimanjaro/machame', icon: '⛰️', title: 'Machame Route', text: 'The scenic Whiskey route, day by day.' },
+              { href: '/guides/tanzania/kilimanjaro/marangu', icon: '🥾', title: 'Marangu Route', text: 'The hut route, day by day.' },
+              { href: '/guides/tanzania/zanzibar', icon: '🏝️', title: 'Zanzibar Guide', text: 'Beaches, Stone Town and spice islands.' },
+              { href: '/guides/tanzania/dar-es-salaam', icon: '🏙️', title: 'Dar es Salaam Guide', text: 'Tanzania\'s largest city and coastal gateway.' },
+            ].map((g) => (
+              <Link
+                key={g.href}
+                href={g.href}
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="text-3xl">{g.icon}</div>
+                <h3 className="mt-3 text-lg font-bold text-gray-900">{g.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-gray-600">{g.text}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* WHY TANZANIA */}
         <section className="mb-14">
           <SectionHeading
@@ -132,7 +188,7 @@ export default function TanzaniaGuidePage() {
           </div>
         </section>
 
-          {/* PHOTO GALLERY */}
+        {/* PHOTO GALLERY */}
         <section className="mb-14">
           <SectionHeading
             eyebrow="Tanzania in pictures"
@@ -142,6 +198,12 @@ export default function TanzaniaGuidePage() {
 
           <div className="mt-7 grid gap-5 sm:grid-cols-2">
             <PhotoCard
+              wide
+              src="https://images.unsplash.com/photo-1763675848759-9cdf601bfbc4?q=80&w=1600&auto=format&fit=crop"
+              alt="Wildebeest migration in the Serengeti, Tanzania"
+              caption="The Great Migration, Serengeti"
+            />
+            <PhotoCard
               src="https://images.unsplash.com/photo-1502452302126-a987e1f3fea4?q=80&w=800&auto=format&fit=crop"
               alt="Aerial view of Stone Town, Zanzibar, Tanzania"
               caption="Stone Town, Zanzibar"
@@ -150,6 +212,16 @@ export default function TanzaniaGuidePage() {
               src="https://images.unsplash.com/photo-1664270734194-256bbb732959?q=80&w=800&auto=format&fit=crop"
               alt="Elephants in Tarangire National Park, Tanzania"
               caption="Elephants in Tarangire National Park"
+            />
+            <PhotoCard
+              src="https://images.unsplash.com/photo-1737553108420-0005ff0d8323?q=80&w=800&auto=format&fit=crop"
+              alt="A herd of hippos in Nyerere National Park"
+              caption="Hippos in Nyerere"
+            />
+            <PhotoCard
+              src="https://images.unsplash.com/photo-1695304908397-d1163c4e70f7?q=80&w=800&auto=format&fit=crop"
+              alt="A lion cub in Nyerere National Park"
+              caption="A lion cub in Nyerere"
             />
           </div>
         </section>
@@ -299,6 +371,16 @@ export default function TanzaniaGuidePage() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1736867851542-d50b93b641c2?q=80&w=1600&auto=format&fit=crop"
+        alt="A young male lion in Ruaha National Park"
+        kicker="Southern Tanzania"
+        title="Vast wilderness, few other vehicles"
+      />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* NATIONAL PARKS */}
         <section className="mb-14">
           <SectionHeading
@@ -382,6 +464,16 @@ export default function TanzaniaGuidePage() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1516466094808-e1b2ab1694bc?q=80&w=1600&auto=format&fit=crop"
+        alt="A lioness and her cub in Katavi National Park"
+        kicker="Western Tanzania"
+        title="Remote parks for travellers who want space"
+      />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* DESTINATIONS */}
         <section className="mb-14">
           <SectionHeading
@@ -694,6 +786,16 @@ export default function TanzaniaGuidePage() {
           </p>
         </section>
 
+      </div>
+
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1464388474525-cd889bc76db4?q=80&w=1600&auto=format&fit=crop"
+        alt="Chimpanzee mother and child in Mahale Mountains National Park"
+        kicker="Lake Tanganyika"
+        title="Chimpanzees on the lakeshore"
+      />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* MONEY */}
         <section className="mb-14">
           <SectionHeading
@@ -1125,47 +1227,6 @@ export default function TanzaniaGuidePage() {
           </div>
         </section>
 
-        <GuideTripCta
-          country="Tanzania"
-          links={[
-            { label: 'Tanzania Tourist Board', href: 'https://www.tanzaniatourism.go.tz' },
-            { label: 'Tanzania e-Visa (Immigration)', href: 'https://visa.immigration.go.tz' },
-            { label: 'Tanzania National Parks (TANAPA)', href: 'https://www.tanzaniaparks.go.tz' },
-          ]}
-        />
-
-        {/* DESTINATION GUIDES */}
-        <section className="mb-14">
-          <SectionHeading
-            eyebrow="Destination Guides"
-            title="Explore Tanzania in Detail"
-            description="Go deeper into the places travellers ask about most."
-          />
-
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { href: '/guides/tanzania/serengeti', icon: '🦁', title: 'Serengeti Travel Guide', text: 'The Great Migration, when to go and where to stay.' },
-              { href: '/guides/tanzania/ngorongoro', icon: '🦏', title: 'Ngorongoro Crater Guide', text: 'Best time, rim or Karatu, and how to combine it with the Serengeti.' },
-              { href: '/guides/tanzania/arusha', icon: '🏙️', title: 'Arusha Guide', text: 'The gateway to the northern circuit: airports, how long to stay, what to do.' },
-              { href: '/guides/tanzania/kilimanjaro', icon: '🏔️', title: 'Kilimanjaro Guide', text: 'Routes, costs, best time and how to choose an operator.' },
-              { href: '/guides/tanzania/kilimanjaro/machame', icon: '⛰️', title: 'Machame Route', text: 'The scenic Whiskey route, day by day.' },
-              { href: '/guides/tanzania/kilimanjaro/marangu', icon: '🥾', title: 'Marangu Route', text: 'The hut route, day by day.' },
-              { href: '/guides/tanzania/zanzibar', icon: '🏝️', title: 'Zanzibar Guide', text: 'Beaches, Stone Town and spice islands.' },
-              { href: '/guides/tanzania/dar-es-salaam', icon: '🏙️', title: 'Dar es Salaam Guide', text: 'Tanzania\'s largest city and coastal gateway.' },
-            ].map((g) => (
-              <Link
-                key={g.href}
-                href={g.href}
-                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <div className="text-3xl">{g.icon}</div>
-                <h3 className="mt-3 text-lg font-bold text-gray-900">{g.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600">{g.text}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-
         {/* NAVIGATION */}
         <section className="border-t pt-8">
           <div className="flex flex-wrap gap-5">
@@ -1261,10 +1322,15 @@ function AnimalCard({ emoji, title }) {
     </div>
   )
 }
-function PhotoCard({ src, alt, caption }) {
+function PhotoCard({ src, alt, caption, wide = false }) {
   return (
-    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div className="aspect-[4/3] overflow-hidden">
+    <div
+      className={
+        'group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm ' +
+        (wide ? 'sm:col-span-2' : '')
+      }
+    >
+      <div className={(wide ? 'aspect-[21/9]' : 'aspect-[4/3]') + ' overflow-hidden'}>
         <img
           src={src}
           alt={alt}
@@ -1275,6 +1341,27 @@ function PhotoCard({ src, alt, caption }) {
         {caption}
       </p>
     </div>
+  )
+}
+
+function CinemaBand({ src, alt, kicker, title }) {
+  return (
+    <section className="relative isolate my-4 flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-green-950">
+      <img
+        src={src}
+        alt={alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {title}
+        </h2>
+      </div>
+    </section>
   )
 }
 
