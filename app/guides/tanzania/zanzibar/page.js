@@ -14,11 +14,16 @@ export default function ZanzibarPage() {
     <main className="min-h-screen bg-[#f5fbfb] text-slate-800">
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0c4a6e] via-[#0891b2] to-[#22c3d4] text-white">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-cyan-200/20 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-orange-400/20 blur-3xl" />
+      <section className="relative isolate flex min-h-[85vh] items-end overflow-hidden bg-[#0c4a6e] text-white">
+        <img
+          src="https://images.unsplash.com/photo-1760970962933-59e374b70cdc?q=80&w=1600&auto=format&fit=crop"
+          alt="A person silhouetted by the ocean at sunset in Zanzibar"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0c4a6e]/60 via-transparent to-transparent" />
 
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-20 pt-32 lg:px-8">
           <div className="mb-6 flex flex-wrap gap-3 text-sm font-semibold">
             <span className="rounded-full bg-white/15 px-4 py-2 backdrop-blur">
               🇹🇿 TANZANIA
@@ -37,7 +42,7 @@ export default function ZanzibarPage() {
                 Tanzania's island paradise
               </p>
 
-              <h1 className="max-w-4xl text-5xl font-black leading-tight sm:text-6xl lg:text-7xl">
+              <h1 className="max-w-4xl text-5xl font-black leading-tight sm:text-7xl lg:text-8xl">
                 Zanzibar
                 <span className="block text-orange-300">Travel Guide</span>
               </h1>
@@ -50,6 +55,13 @@ export default function ZanzibarPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
+                <a
+                  href="#trips-stays"
+                  className="rounded-2xl bg-amber-400 px-7 py-4 font-black text-[#0c4a6e] shadow-xl transition hover:bg-amber-300"
+                >
+                  See Trips & Stays
+                </a>
+
                 <Link
                   href="/search"
                   className="rounded-2xl bg-orange-400 px-7 py-4 font-black text-white shadow-xl transition hover:bg-orange-500"
@@ -143,6 +155,19 @@ export default function ZanzibarPage() {
           </Link>
         </div>
       </section>
+
+      {/* TRIPS AND STAYS (moved up) */}
+      <div id="trips-stays" className="scroll-mt-6">
+        <GuideTripCta
+          country="Tanzania"
+          wide
+          links={[
+            { label: 'Tanzania Tourist Board', href: 'https://www.tanzaniatourism.go.tz' },
+            { label: 'Tanzania e-Visa (Immigration)', href: 'https://visa.immigration.go.tz' },
+            { label: 'Tanzania National Parks (TANAPA)', href: 'https://www.tanzaniaparks.go.tz' },
+          ]}
+        />
+      </div>
 
       {/* INTRO */}
       <section className="bg-[#fff8e7]">
@@ -256,6 +281,13 @@ export default function ZanzibarPage() {
         </div>
       </section>
 
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1688905185748-d0672e4a4270?q=80&w=1600&auto=format&fit=crop"
+        alt="A jetty leading into the turquoise Indian Ocean in Zanzibar"
+        kicker="Indian Ocean"
+        title="Warm, clear, turquoise water"
+      />
+
       {/* AREAS */}
       <section className="bg-[#eef9fa]">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
@@ -314,6 +346,13 @@ export default function ZanzibarPage() {
           </div>
         </div>
       </section>
+
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1502452302126-a987e1f3fea4?q=80&w=1600&auto=format&fit=crop"
+        alt="Aerial view of Stone Town, Zanzibar"
+        kicker="Stone Town"
+        title="A UNESCO-listed old town by the sea"
+      />
 
       {/* CULTURE & HISTORY */}
       <section className="bg-gradient-to-br from-[#fff7d6] to-[#fef3c7]">
@@ -454,6 +493,13 @@ export default function ZanzibarPage() {
           </div>
         </div>
       </section>
+
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1646668072507-b2215b873c70?q=80&w=1600&auto=format&fit=crop"
+        alt="A hammock between two palm trees on a Zanzibar beach"
+        kicker="Slow down"
+        title="A few unhurried days on the island"
+      />
 
       {/* GETTING THERE */}
       <section className="bg-[#eef9fa]">
@@ -766,17 +812,27 @@ export default function ZanzibarPage() {
           Routes &amp; Discovery
         </p>
       </section>
-
-      <GuideTripCta
-        country="Tanzania"
-        wide
-        links={[
-          { label: 'Tanzania Tourist Board', href: 'https://www.tanzaniatourism.go.tz' },
-          { label: 'Tanzania e-Visa (Immigration)', href: 'https://visa.immigration.go.tz' },
-          { label: 'Tanzania National Parks (TANAPA)', href: 'https://www.tanzaniaparks.go.tz' },
-        ]}
-      />
-
     </main>
+  )
+}
+
+function CinemaBand({ src, alt, kicker, title }) {
+  return (
+    <section className="relative isolate flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-[#0c4a6e]">
+      <img
+        src={src}
+        alt={alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-7xl px-6 pb-12 text-white lg:px-8">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {title}
+        </h2>
+      </div>
+    </section>
   )
 }
