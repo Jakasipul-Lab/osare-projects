@@ -50,19 +50,17 @@ export default function KenyaGuidePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-           {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-900 to-amber-900 text-white">
-        <div className="absolute inset-0">
-          <img
-                        src="https://images.unsplash.com/photo-1679546397515-b914d6601234?q=80&w=1600&auto=format&fit=crop"
-            alt="Kenyan savannah landscape"
-            className="h-full w-full object-cover opacity-30"
-          />
-        </div>
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-amber-300/20 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl" />
+      {/* HERO */}
+      <section className="relative isolate flex min-h-[85vh] items-end overflow-hidden bg-green-950 text-white">
+        <img
+          src="https://images.unsplash.com/photo-1679546397515-b914d6601234?q=80&w=1600&auto=format&fit=crop"
+          alt="Elephants walking across a green field in Kenya"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-green-950/60 via-transparent to-transparent" />
 
-        <div className="relative mx-auto max-w-7xl px-6 py-16 lg:py-20">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-24 pt-32 lg:pb-28">
           <div className="max-w-4xl">
             <div className="mb-4 flex flex-wrap gap-3 text-sm font-semibold">
               <span className="rounded-full bg-white/15 px-4 py-2 backdrop-blur">
@@ -77,7 +75,7 @@ export default function KenyaGuidePage() {
               East Africa Travel Guide
             </p>
 
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
               Kenya Travel Guide
             </h1>
 
@@ -89,9 +87,16 @@ export default function KenyaGuidePage() {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#trips-stays"
+                className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 shadow-lg transition hover:bg-amber-300"
+              >
+                See Trips & Stays
+              </a>
+
               <Link
                 href="/search"
-                className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 shadow-lg transition hover:bg-amber-300"
+                className="rounded-xl border border-white/40 bg-white/10 px-6 py-3 text-center font-semibold text-white backdrop-blur transition hover:bg-white/20"
               >
                 Search Travel Routes
               </Link>
@@ -108,7 +113,7 @@ export default function KenyaGuidePage() {
       </section>
 
       {/* QUICK FACTS */}
-      <section className="mx-auto max-w-7xl px-6 py-12">
+      <section className="relative z-10 mx-auto -mt-12 max-w-7xl px-6 pb-12">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <FactCard
             title="Capital"
@@ -157,6 +162,18 @@ export default function KenyaGuidePage() {
         </div>
       </section>
 
+      {/* TRIPS & STAYS (moved up) */}
+      <div id="trips-stays" className="scroll-mt-6">
+        <GuideTripCta
+          country="Kenya"
+          wide
+          links={[
+            { label: 'Magical Kenya (Kenya Tourism Board)', href: 'https://www.magicalkenya.com' },
+            { label: 'Kenya eTA — entry authorisation', href: 'https://www.etakenya.go.ke' },
+            { label: 'Kenya Wildlife Service', href: 'https://www.kws.go.ke' },
+          ]}
+        />
+      </div>
 
       {/* KENYA AT A GLANCE */}
       <section className="mx-auto max-w-7xl px-6 pb-14">
@@ -200,8 +217,18 @@ export default function KenyaGuidePage() {
         </div>
       </section>
 
-            {/* PHOTO GALLERY */}
-      <section className="mx-auto max-w-7xl px-6 pb-16">
+      {/* CINEMA BAND: AMBOSELI */}
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1592670130129-4388cdb9d76e?q=80&w=1600&auto=format&fit=crop"
+        alt="Elephants walking along a trail in Amboseli with Mount Kilimanjaro on the right"
+        kicker="Amboseli"
+        title="Elephants beneath Kilimanjaro"
+        href="/guides/kenya/amboseli"
+        link="Explore Amboseli"
+      />
+
+      {/* PHOTO GALLERY */}
+      <section className="mx-auto max-w-7xl px-6 py-16">
         <p className="text-sm font-bold uppercase tracking-wider text-green-700">
           Kenya in pictures
         </p>
@@ -210,9 +237,10 @@ export default function KenyaGuidePage() {
           A glimpse of what awaits
         </h2>
 
-                <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
           <PhotoCard
-            src="https://images.unsplash.com/photo-1679546397515-b914d6601234?q=80&w=800&auto=format&fit=crop"
+            wide
+            src="https://images.unsplash.com/photo-1679546397515-b914d6601234?q=80&w=1600&auto=format&fit=crop"
             alt="Elephants walking across a green field in Kenya"
             caption="Elephants on the move"
           />
@@ -220,6 +248,11 @@ export default function KenyaGuidePage() {
             src="https://images.unsplash.com/photo-1745885909535-58c453688cb4?q=80&w=800&auto=format&fit=crop"
             alt="Lions crossing the savannah"
             caption="Kenya's iconic wildlife"
+          />
+          <PhotoCard
+            src="https://images.unsplash.com/photo-1535940360221-641a69c43bac?q=80&w=800&auto=format&fit=crop"
+            alt="Acacia trees on a golden savannah in the Masai Mara"
+            caption="Golden savannah in the Masai Mara"
           />
         </div>
       </section>
@@ -346,6 +379,16 @@ export default function KenyaGuidePage() {
           />
         </div>
       </section>
+
+      {/* CINEMA BAND: MARA */}
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1599921777960-ac7c40d1bc60?q=80&w=1600&auto=format&fit=crop"
+        alt="An acacia tree silhouetted at sunset in the Masai Mara"
+        kicker="Maasai Mara"
+        title="Sunset on the savannah"
+        href="/guides/maasai-mara"
+        link="Explore Maasai Mara"
+      />
 
       {/* TRAVEL PLANNING */}
       <section className="bg-green-50">
@@ -505,6 +548,16 @@ export default function KenyaGuidePage() {
         </div>
       </section>
 
+      {/* CINEMA BAND: COAST */}
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1685380518106-308ed23847a4?q=80&w=1600&auto=format&fit=crop"
+        alt="A sandy beach with trees in the background at Nyali Beach, Kenya"
+        kicker="Kenya Coast"
+        title="Safari first, then the Indian Ocean"
+        href="/guides/kenya/coast"
+        link="Explore the Kenya coast"
+      />
+
       {/* USEFUL GUIDES */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
         <h2 className="text-3xl font-bold">
@@ -662,17 +715,7 @@ export default function KenyaGuidePage() {
         </div>
       </section>
 
-      <GuideTripCta
-          country="Kenya"
-          wide
-          links={[
-            { label: 'Magical Kenya (Kenya Tourism Board)', href: 'https://www.magicalkenya.com' },
-            { label: 'Kenya eTA — entry authorisation', href: 'https://www.etakenya.go.ke' },
-            { label: 'Kenya Wildlife Service', href: 'https://www.kws.go.ke' },
-          ]}
-        />
-
-        {/* NAVIGATION */}
+      {/* NAVIGATION */}
       <section className="mx-auto max-w-7xl px-6 pb-12">
         <Link
           href="/guides"
@@ -776,10 +819,15 @@ function MiniCard({ text, icon }) {
   )
 }
 
-function PhotoCard({ src, alt, caption }) {
+function PhotoCard({ src, alt, caption, wide = false }) {
   return (
-    <div className="group overflow-hidden rounded-2xl border border-gray-200 shadow-sm">
-      <div className="aspect-[4/3] overflow-hidden">
+    <div
+      className={
+        'group overflow-hidden rounded-2xl border border-gray-200 shadow-sm ' +
+        (wide ? 'sm:col-span-2' : '')
+      }
+    >
+      <div className={(wide ? 'aspect-[21/9]' : 'aspect-[4/3]') + ' overflow-hidden'}>
         <img
           src={src}
           alt={alt}
@@ -790,6 +838,33 @@ function PhotoCard({ src, alt, caption }) {
         {caption}
       </p>
     </div>
+  )
+}
+
+function CinemaBand({ src, alt, kicker, title, href, link }) {
+  return (
+    <section className="relative isolate my-4 flex h-[60vh] min-h-[380px] items-end overflow-hidden bg-green-950">
+      <img
+        src={src}
+        alt={alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-7xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {title}
+        </h2>
+        <Link
+          href={href}
+          className="mt-5 inline-block rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 transition hover:bg-amber-300"
+        >
+          {link} →
+        </Link>
+      </div>
+    </section>
   )
 }
 
