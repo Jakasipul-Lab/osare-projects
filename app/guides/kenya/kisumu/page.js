@@ -294,6 +294,19 @@ const d = {
       "a": "It is sensible to check with your operator for the latest on roads, access and park conditions before you go."
     }
   ],
+  "operatorsTitle": "Tour Operators Around Kisumu and Homa Bay",
+  "operatorsIntro": "Local operators who can plan your lake, forest and village trips.",
+  "operators": [
+    {
+      "name": "Zaira Tours Travel Co. Ltd",
+      "tag": "Safari tour operator",
+      "town": "Kisumu",
+      "text": "Safari and local trips from Kisumu.",
+      "href": "/safari/zaira-tours-travel-co-ltd-zaira-tours-travel-co-ltd-05dda753",
+      "price": ""
+    }
+  ],
+  "operatorsNote": "More operators in Kisumu and Homa Bay are being added.",
   "bands": [
     {
       "src": "https://images.unsplash.com/photo-1737748932065-72ad714316b2?q=80&w=1600&auto=format&fit=crop",
@@ -422,6 +435,41 @@ export default function Page() {
         <div id="trips-stays" className="mb-14 scroll-mt-6">
           <GuideTripCta country="Kenya" links={d.links} />
         </div>
+
+        {d.operators && d.operators.length > 0 && (
+          <section id="local-operators" className="mb-14 scroll-mt-6">
+            <SectionHeading icon="🧭" title={d.operatorsTitle} />
+            <p className="mb-6 text-gray-600">{d.operatorsIntro}</p>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {d.operators.map((o) => (
+                <a
+                  key={o.href}
+                  href={o.href}
+                  className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-lg"
+                >
+                  <div className="flex h-28 items-center justify-center bg-gradient-to-br from-green-800 to-green-600 text-5xl font-extrabold text-white/90">
+                    {o.name.charAt(0)}
+                  </div>
+                  <div className="p-5">
+                    <p className="text-xs font-bold uppercase tracking-wide text-orange-600">
+                      {o.tag}
+                    </p>
+                    <h3 className="mt-1 text-lg font-bold text-gray-900">{o.name}</h3>
+                    <p className="mt-1 text-sm text-gray-500">📍 {o.town}</p>
+                    <p className="mt-2 text-sm text-gray-600">{o.text}</p>
+                    {o.price && (
+                      <p className="mt-3 text-sm font-bold text-green-700">From {o.price}</p>
+                    )}
+                    <span className="mt-4 inline-block rounded-xl bg-green-700 px-4 py-2 text-sm font-bold text-white group-hover:bg-green-800">
+                      Request a quote
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+            <p className="mt-4 text-sm text-gray-500">{d.operatorsNote}</p>
+          </section>
+        )}
 
         {/* Why visit */}
         <section className="mb-14">
