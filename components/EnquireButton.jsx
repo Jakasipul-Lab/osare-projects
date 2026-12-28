@@ -2,6 +2,26 @@
 import { useRef, useState } from 'react'
 import { validatePhone } from '@/lib/phone'
 
+// Counts a saved enquiry in the site tracking, with the same source as the visit (Google, ChatGPT, Facebook...).
+// No name, phone number or other personal data is sent. Your own browser (opened /admin once) is not counted.
+function countEnquiry() {
+  try {
+    if (localStorage.getItem('osare-no-track') === '1') return
+    const saved = JSON.parse(sessionStorage.getItem('osare-visit-tags') || 'null') || {}
+    fetch('/api/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        event: 'click_request',
+        path: window.location.pathname,
+        source: saved.source || '',
+        campaign: saved.campaign || '',
+      }),
+    }).catch(() => {})
+  } catch (e) {}
+}
+
 export default function EnquireButton({ listingId }) {
   const [phone, setPhone] = useState('')
   const [name, setName] = useState('')
@@ -46,6 +66,7 @@ export default function EnquireButton({ listingId }) {
         return
       }
       setSent({ url: data.whatsappUrl, code: (data.lead && data.lead.code) || '' })
+      countEnquiry()
       const w = window.open(data.whatsappUrl, '_blank')
       if (!w) window.location.href = data.whatsappUrl
     } catch (e) {
