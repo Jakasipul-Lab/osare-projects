@@ -68,11 +68,16 @@ export default async function ArushaGuide() {
       />
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#1e3a8a] via-[#0f766e] to-[#4d7c0f] text-white">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-yellow-200/20 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-sky-300/20 blur-3xl" />
+      <section className="relative isolate flex min-h-[85vh] items-end overflow-hidden bg-[#0f2a5c] text-white">
+        <img
+          src="https://images.unsplash.com/photo-1439792675105-701e6a4ab6f0?q=80&w=1600&auto=format&fit=crop"
+          alt="Mount Meru silhouetted against the sky near Arusha, Tanzania"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0f2a5c]/60 via-transparent to-transparent" />
 
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-20 pt-32 lg:px-8">
           <div className="mb-6 flex flex-wrap gap-3 text-sm font-semibold">
             <span className="rounded-full bg-white/15 px-4 py-2 backdrop-blur">🇹🇿 TANZANIA</span>
             <span className="rounded-full bg-emerald-500 px-4 py-2 text-white">🦁 SAFARI HUB</span>
@@ -83,7 +88,7 @@ export default async function ArushaGuide() {
             Where northern Tanzania begins
           </p>
 
-          <h1 className="max-w-4xl text-5xl font-black leading-tight sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-4xl text-5xl font-black leading-tight sm:text-7xl lg:text-8xl">
             Arusha
             <span className="block text-yellow-200">Travel Guide</span>
           </h1>
@@ -95,6 +100,9 @@ export default async function ArushaGuide() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4">
+            <a href="#trips-stays" className="rounded-2xl bg-amber-400 px-7 py-4 font-black text-[#1e3a8a] shadow-xl transition hover:bg-amber-300">
+              See Trips & Stays
+            </a>
             <Link href="/safari" className="rounded-2xl bg-yellow-400 px-7 py-4 font-black text-[#1e3a8a] shadow-xl transition hover:bg-yellow-300">
               🔎 Browse Safaris on OSARE
             </Link>
@@ -115,6 +123,19 @@ export default async function ArushaGuide() {
           <Link href="/guides/tanzania/kilimanjaro" className="rounded-full bg-yellow-50 px-5 py-2 font-semibold text-yellow-800 transition hover:bg-yellow-100">🏔️ Kilimanjaro</Link>
         </div>
       </section>
+
+      {/* TRIPS AND STAYS (moved up) */}
+      <div id="trips-stays" className="scroll-mt-6">
+        <GuideTripCta
+          country="Tanzania"
+          wide
+          links={[
+            { label: 'Tanzania Tourist Board', href: 'https://www.tanzaniatourism.go.tz' },
+            { label: 'Tanzania e-Visa (Immigration)', href: 'https://visa.immigration.go.tz' },
+            { label: 'Tanzania National Parks (TANAPA)', href: 'https://www.tanzaniaparks.go.tz' },
+          ]}
+        />
+      </div>
 
       {/* INTRO + FACTS */}
       <section className="bg-white">
@@ -208,6 +229,13 @@ export default async function ArushaGuide() {
         </div>
       </section>
 
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1703934169695-9c91c8bc69c3?q=80&w=1600&auto=format&fit=crop"
+        alt="A giraffe running through a field next to trees in Tanzania"
+        kicker="Northern Tanzania"
+        title="Wildlife is closer than you think"
+      />
+
       {/* THINGS TO DO */}
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
@@ -230,6 +258,13 @@ export default async function ArushaGuide() {
           </div>
         </div>
       </section>
+
+      <CinemaBand
+        src="https://images.unsplash.com/photo-1664270734194-256bbb732959?q=80&w=1600&auto=format&fit=crop"
+        alt="Elephants in Tarangire National Park, Tanzania"
+        kicker="Next stop: Tarangire"
+        title="Elephants and baobabs, a short drive away"
+      />
 
       {/* PLANNING */}
       <section className="bg-[#f0fdf4]">
@@ -339,15 +374,27 @@ export default async function ArushaGuide() {
       <section className="bg-[#1e3a8a] px-6 py-8 text-center text-sm text-sky-100">
         <p>© {new Date().getFullYear()} eaSafariRoutes — East Africa Travel, Routes &amp; Discovery</p>
       </section>
-      <GuideTripCta
-        country="Tanzania"
-        wide
-        links={[
-          { label: 'Tanzania Tourist Board', href: 'https://www.tanzaniatourism.go.tz' },
-          { label: 'Tanzania e-Visa (Immigration)', href: 'https://visa.immigration.go.tz' },
-          { label: 'Tanzania National Parks (TANAPA)', href: 'https://www.tanzaniaparks.go.tz' },
-        ]}
-      />
     </main>
+  )
+}
+
+function CinemaBand({ src, alt, kicker, title }) {
+  return (
+    <section className="relative isolate flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-[#0f2a5c]">
+      <img
+        src={src}
+        alt={alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-7xl px-6 pb-12 text-white lg:px-8">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {title}
+        </h2>
+      </div>
+    </section>
   )
 }
