@@ -574,6 +574,34 @@ export default function OsareAiPage() {
         )}
       </section>
 
+      <section className="rounded-xl border border-slate-200 border-l-8 border-emerald-600 bg-white p-5 shadow-md">
+        <h2 className="text-lg font-bold text-blue-900">Taps per page (last 30 days)</h2>
+        <p className="mt-1 text-xs text-slate-500">Which page people were on when they pressed a request or WhatsApp button. Pages with taps come first, then the pages with the most views from search and AI. Enquiries sent with the form on a listing page are not in here, they are under Latest enquiries.</p>
+        {Array.isArray(data.tapPages) && data.tapPages.length ? (
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead><tr className="text-left text-slate-500"><th className="py-1 pr-3">Page</th><th className="pr-3">All views</th><th className="pr-3">From search</th><th className="pr-3">From AI (ChatGPT)</th><th className="pr-3">From Facebook</th><th className="pr-3">Request taps</th><th className="pr-3">WhatsApp taps</th><th>Taps from search + AI</th></tr></thead>
+              <tbody>
+                {data.tapPages.map((p) => (
+                  <tr key={p.path} className="border-t border-slate-100">
+                    <td className="break-all py-1 pr-3"><a href={p.path} target="_blank" rel="noopener noreferrer" className="text-blue-800 hover:underline">{p.path}</a></td>
+                    <td className="font-semibold">{p.views}</td>
+                    <td>{p.search_views}</td>
+                    <td>{p.ai_views}</td>
+                    <td>{p.facebook_views}</td>
+                    <td className={p.request_taps > 0 ? 'font-semibold text-green-700' : ''}>{p.request_taps}</td>
+                    <td className={p.whatsapp_taps > 0 ? 'font-semibold text-green-700' : ''}>{p.whatsapp_taps}</td>
+                    <td className={p.search_ai_taps > 0 ? 'font-semibold text-green-700' : ''}>{p.search_ai_taps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="mt-3 text-sm text-slate-600">No page numbers yet. This fills in after the updated data route is deployed.</p>
+        )}
+      </section>
+
       <section className="rounded-xl border border-slate-200 border-l-8 border-slate-700 bg-white p-5 shadow-md">
         <h2 className="text-lg font-bold text-blue-900">Latest enquiries</h2>
         <p className="mt-1 text-xs text-slate-500">Mark what happened to each enquiry, so the numbers above show real results. Choose Test for your own tests. Status: {byStatus.map((s) => `${s.status} ${s.n}`).join(' · ')}</p>
