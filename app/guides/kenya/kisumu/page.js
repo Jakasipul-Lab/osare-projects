@@ -304,6 +304,14 @@ const d = {
       "text": "Safari and local trips from Kisumu.",
       "href": "/safari/zaira-tours-travel-co-ltd-zaira-tours-travel-co-ltd-05dda753",
       "price": ""
+    },
+    {
+      "name": "Lukundo Safaris",
+      "tag": "Safari operator",
+      "town": "Homa Bay",
+      "text": "Safari trips from Homa Bay, close to Ruma National Park and Lake Victoria.",
+      "href": "/safari/lukundo-safaris-lukundo-safaris-98928cad",
+      "price": ""
     }
   ],
   "operatorsNote": "More operators in Kisumu and Homa Bay are being added.",
