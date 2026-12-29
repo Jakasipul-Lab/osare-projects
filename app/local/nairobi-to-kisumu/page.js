@@ -2,9 +2,9 @@ import Link from 'next/link'
 import { buildFAQSchema } from '@/lib/seo'
 
 export const metadata = {
-  title: 'Nairobi to Kisumu Bus Fare 2026: KES 1,700–1,900, 6–8 Hours',
+  title: 'Nairobi to Kisumu Bus Fare: KES 1,700–1,900, 6–8 Hours',
   description:
-    'Nairobi to Kisumu by bus: Easy Coach KES 1,900, ENA Coach KES 1,700 (2026 fares). About 6 to 8 hours by road. Where to board in Nairobi and where you arrive in Kisumu.',
+    'Nairobi to Kisumu by bus: Easy Coach KES 1,900, ENA Coach KES 1,700 (reported fares). About 6 to 8 hours by road, or about 1 hour by air. Where to board in Nairobi and where you arrive in Kisumu.',
   alternates: { canonical: 'https://www.easafariroutes.com/local/nairobi-to-kisumu' },
 }
 
@@ -29,6 +29,10 @@ const FAQS = [
   {
     question: 'Where do matatus from Nairobi stop in Kisumu?',
     answer: 'Matatus from Nairobi are directed to the Nyamasaria Bus Terminus on the edge of the city. From there you can continue by boda boda, taxi or local matatu.',
+  },
+  {
+    question: 'Can I fly from Nairobi to Kisumu?',
+    answer: 'Yes. Direct flights connect Nairobi and Kisumu in about 50 minutes to 1 hour. Jambojet, Kenya Airways and other airlines fly the route, with flights most days. Compare fares on the airline websites for your date.',
   },
   {
     question: 'Is there a train from Nairobi to Kisumu?',
@@ -84,7 +88,7 @@ export default function NairobiToKisumuPage() {
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-xl font-bold text-slate-900">At a glance</h2>
           <ul className="mt-3 space-y-2 text-slate-700">
-            <li><strong>Journey time:</strong> about 6 to 8 hours by road.</li>
+            <li><strong>Journey time:</strong> about 6 to 8 hours by road, or about 1 hour by air.</li>
             <li><strong>Leaving Nairobi:</strong> the Accra Road area and the Kenya Bus terminus.</li>
             <li><strong>Arriving in Kisumu:</strong> long-distance buses stop at the bus station in town. Matatus from Nairobi were directed to the Nyamasaria Bus Terminus, outside the town centre.</li>
             <li><strong>How often:</strong> several companies run this route and vehicles leave often. Matatus leave when they are full, so there is no fixed timetable.</li>
@@ -116,6 +120,13 @@ export default function NairobiToKisumuPage() {
         </section>
 
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-slate-900">By air</h2>
+          <p className="mt-3 text-slate-700">
+            Direct flights connect Nairobi and Kisumu in about 50 minutes to 1 hour. Jambojet, Kenya Airways and other airlines fly the route, with flights most days from Jomo Kenyatta International Airport. Fares depend on the date, so compare prices on the airline websites before you book.
+          </p>
+        </section>
+
+        <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-xl font-bold text-slate-900">By matatu</h2>
           <p className="mt-3 text-slate-700">
             Matatus on this route leave when the vehicle is full, so there is no timetable. Fares are paid to the conductor or driver. Fares change, so ask at the stage before you board and agree the price first.
@@ -134,6 +145,27 @@ export default function NairobiToKisumuPage() {
           <p className="mt-3 text-slate-700">
             Since 2021, matatus from Nairobi, Kisii, Homa Bay, Migori and Kericho have been directed to the Nyamasaria Bus Terminus on the edge of the city, and matatus are not allowed into the town centre. From the terminus you can continue by boda boda, taxi or local matatu.
           </p>
+        </section>
+
+        <section className="rounded-xl bg-gradient-to-br from-[#1e3a8a] to-[#15803d] p-6 text-white shadow-sm">
+          <h2 className="text-xl font-bold">Visiting Kisumu as a traveller?</h2>
+          <p className="mt-3 text-white/90">
+            Lake Victoria sunsets, Hippo Point, the Impala Sanctuary, Kit Mikayi rocks and Kakamega Forest are all within reach of the city. Read the Kisumu travel guide and meet the local tour operators who can plan your trips.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link
+              href="/guides/kenya/kisumu"
+              className="rounded-md bg-white px-5 py-3 text-sm font-semibold text-[#1e3a8a] hover:bg-slate-100"
+            >
+              Kisumu travel guide
+            </Link>
+            <Link
+              href="/guides/kenya/kisumu#local-operators"
+              className="rounded-md border border-white/50 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+            >
+              Tour operators in Kisumu
+            </Link>
+          </div>
         </section>
 
         <section className="rounded-xl border-2 border-green-300 bg-green-50 p-6 shadow-sm">
