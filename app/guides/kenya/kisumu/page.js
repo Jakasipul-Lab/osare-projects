@@ -312,6 +312,14 @@ const d = {
       "text": "Safari trips from Homa Bay, close to Ruma National Park and Lake Victoria.",
       "href": "/safari/lukundo-safaris-lukundo-safaris-98928cad",
       "price": ""
+    },
+    {
+      "name": "Calvin Tours and Safaris Ltd",
+      "tag": "Tour company",
+      "town": "Kisumu",
+      "text": "Local and international air ticketing and tours from Kisumu.",
+      "href": "/safari/calvin-tours-and-safaris-ltd-calvin-tours-and-safaris-ltd-6fbd99b8",
+      "price": ""
     }
   ],
   "operatorsNote": "More operators in Kisumu and Homa Bay are being added.",
