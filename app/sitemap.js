@@ -15,6 +15,7 @@ export default async function sitemap() {
   const staticRoutes = [
     { url: `${baseUrl}/`, lastModified: '2026-12-08', changeFrequency: 'weekly', priority: 1 },
     { url: `${baseUrl}/safari`, lastModified: '2026-12-29', changeFrequency: 'daily', priority: 0.9 },
+    { url: `${baseUrl}/travel-offers`, lastModified: '2026-12-29', changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/kilimanjaro`, lastModified: '2026-11-04', changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/local`, lastModified: '2026-10-10', changeFrequency: 'daily', priority: 0.8 },
     { url: `${baseUrl}/local/nairobi-to-kisumu`, lastModified: '2026-11-16', changeFrequency: 'monthly', priority: 0.7 },
