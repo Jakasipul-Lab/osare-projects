@@ -175,6 +175,48 @@ export default function KenyaGuidePage() {
         />
       </div>
 
+      {/* TOP PACKAGES */}
+      <div className="mx-auto max-w-7xl px-6 pb-14">
+        <PackageCards
+          title="Popular Kenya Trips From Our Operators"
+          intro="Real packages from operators listed on OSARE. Send a free request and they reply with dates and the final price."
+          items={[
+  {
+    "operator": "Jiggle Tours and Travel",
+    "title": "3 Days Masai Mara Group Joining Safari",
+    "location": "Maasai Mara",
+    "price": "From USD 220 per person sharing",
+    "href": "/safari/jiggle-tours-and-travel-3-days-masai-mara-group-joining-safari-mara-flair-camp-62beeafd",
+    "icon": "🦁"
+  },
+  {
+    "operator": "Jiggle Tours and Travel",
+    "title": "3 Days Amboseli Private Safari",
+    "location": "Amboseli National Park",
+    "price": "From USD 680 per person sharing",
+    "href": "/safari/jiggle-tours-and-travel-3-days-amboseli-private-safari-nyati-safari-camp-7f7cc5cf",
+    "icon": "🐘"
+  },
+  {
+    "operator": "Oria Kenya Safaris",
+    "title": "Tsavo East Safari",
+    "location": "Tsavo East National Park",
+    "price": "$350",
+    "href": "/safari/oria-kenya-safaris-tsavo-east-safari-9546a7ac",
+    "icon": "🌅"
+  },
+  {
+    "operator": "Oria Kenya Safaris",
+    "title": "Funzi Island Tour",
+    "location": "Funzi Island, coast",
+    "price": "$80",
+    "href": "/safari/oria-kenya-safaris-funzi-island-tour-4446ef6b",
+    "icon": "🏝️"
+  }
+]}
+        />
+      </div>
+
       {/* KENYA AT A GLANCE */}
       <section className="mx-auto max-w-7xl px-6 pb-14">
         <p className="text-3xl font-extrabold uppercase tracking-wide text-green-800 sm:text-4xl">
@@ -935,5 +977,37 @@ function FaqItem({ q, a }) {
         {a}
       </p>
     </details>
+  )
+}
+
+function PackageCards({ title, intro, items }) {
+  return (
+    <section id="packages" className="scroll-mt-6">
+      <h2 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">{title}</h2>
+      <p className="mt-2 mb-6 text-gray-600">{intro}</p>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((p) => (
+          <a
+            key={p.href}
+            href={p.href}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-lg"
+          >
+            <div className="flex h-24 items-center justify-center bg-gradient-to-br from-green-800 to-green-600 text-5xl">
+              {p.icon}
+            </div>
+            <div className="flex flex-1 flex-col p-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-orange-600">{p.operator}</p>
+              <h3 className="mt-1 text-base font-bold text-gray-900">{p.title}</h3>
+              <p className="mt-1 text-sm text-gray-500">📍 {p.location}</p>
+              <p className="mt-3 text-lg font-extrabold text-green-700">{p.price}</p>
+              <span className="mt-4 inline-block self-start rounded-xl bg-green-700 px-4 py-2 text-sm font-bold text-white group-hover:bg-green-800">
+                Request a quote
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p className="mt-4 text-sm text-gray-500">Prices are set by each operator, who confirms the final price and dates with you. A request is free.</p>
+    </section>
   )
 }
