@@ -492,6 +492,8 @@ function Home({ go }) {
               { name: 'Click Expedition', place: 'Arusha, Tanzania', text: 'Kilimanjaro and Meru climbs with prices per route.', href: '/vendors/click-expedition' },
               { name: 'Altezza Travel', place: 'Moshi, Tanzania', text: 'Kilimanjaro climbs and safaris.', href: '/vendors/altezza-travel' },
               { name: 'Kameraz of Afrika', place: 'Kenya', text: 'Festive packages for Amboseli, Diani, Mombasa, Watamu and more.', href: '/vendors/kameraz-of-afrika' },
+              { name: 'Jiggle Tours and Travel', place: 'Nairobi, Kenya', text: 'Masai Mara and Amboseli safaris from USD 220, plus festive packages.', href: '/vendors/jiggle-tours-and-travel' },
+              { name: 'Oria Kenya Safaris', place: 'Kenya', text: 'Tsavo East, Masai Mara and Diani coast tours.', href: '/vendors/oria-kenya-safaris' },
             ].map((v, i) => (
               <a key={i} href={v.href} className="block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md">
                 <h3 className="text-lg font-bold text-slate-900">{v.name}</h3>
