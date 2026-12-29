@@ -124,6 +124,48 @@ export default function TanzaniaGuidePage() {
           />
         </div>
 
+        {/* TOP PACKAGES */}
+        <div className="mb-14">
+          <PackageCards
+            title="Popular Tanzania Trips From Our Operators"
+            intro="Real packages from operators listed on OSARE. Send a free request and they reply with dates and the final price."
+            items={[
+  {
+    "operator": "Altezza Travel",
+    "title": "Kilimanjaro Marangu Route, 5 to 6 days",
+    "location": "Moshi, Kilimanjaro",
+    "price": "From USD 1,956 per person",
+    "href": "/safari/altezza-travel-kilimanjaro-marangu-route-5-to-6-days-trek-f9574fd9",
+    "icon": "🏔️"
+  },
+  {
+    "operator": "Altezza Travel",
+    "title": "Kilimanjaro Machame Route, 6 to 7 days",
+    "location": "Moshi, Kilimanjaro",
+    "price": "From USD 2,364 per person",
+    "href": "/safari/altezza-travel-kilimanjaro-machame-route-6-to-7-days-trek-e261bbc6",
+    "icon": "🏔️"
+  },
+  {
+    "operator": "Altezza Travel",
+    "title": "Kilimanjaro Lemosho Route, 6 to 8 days",
+    "location": "Moshi, Kilimanjaro",
+    "price": "From USD 2,422 per person",
+    "href": "/safari/altezza-travel-kilimanjaro-lemosho-route-6-to-8-days-trek-5964c24d",
+    "icon": "🏔️"
+  },
+  {
+    "operator": "Altezza Travel",
+    "title": "Kilimanjaro Climbs & Safaris",
+    "location": "Moshi, Kilimanjaro",
+    "price": "Request a quote",
+    "href": "/safari/altezza-travel-kilimanjaro-climbs-safaris-altezza-travel-4db1c3e7",
+    "icon": "🦒"
+  }
+]}
+          />
+        </div>
+
         {/* DESTINATION GUIDES (moved up) */}
         <section className="mb-14">
           <SectionHeading
@@ -1480,5 +1522,37 @@ function ContactCard({ icon, title, text }) {
 
       <p className="mt-2 text-sm leading-6 text-gray-600">{text}</p>
     </div>
+  )
+}
+
+function PackageCards({ title, intro, items }) {
+  return (
+    <section id="packages" className="scroll-mt-6">
+      <h2 className="text-2xl font-extrabold text-gray-900 sm:text-3xl">{title}</h2>
+      <p className="mt-2 mb-6 text-gray-600">{intro}</p>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((p) => (
+          <a
+            key={p.href}
+            href={p.href}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:shadow-lg"
+          >
+            <div className="flex h-24 items-center justify-center bg-gradient-to-br from-green-800 to-green-600 text-5xl">
+              {p.icon}
+            </div>
+            <div className="flex flex-1 flex-col p-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-orange-600">{p.operator}</p>
+              <h3 className="mt-1 text-base font-bold text-gray-900">{p.title}</h3>
+              <p className="mt-1 text-sm text-gray-500">📍 {p.location}</p>
+              <p className="mt-3 text-lg font-extrabold text-green-700">{p.price}</p>
+              <span className="mt-4 inline-block self-start rounded-xl bg-green-700 px-4 py-2 text-sm font-bold text-white group-hover:bg-green-800">
+                Request a quote
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p className="mt-4 text-sm text-gray-500">Prices are set by each operator, who confirms the final price and dates with you. A request is free.</p>
+    </section>
   )
 }
