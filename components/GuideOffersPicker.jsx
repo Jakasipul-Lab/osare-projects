@@ -32,6 +32,15 @@ const PLACES = {
   '/guides/tanzania/ruaha': { name: 'Ruaha', words: /\b(ruaha|iringa)\b/i },
   '/guides/tanzania/serengeti': { name: 'Serengeti', words: /\bserengeti\b/i },
   '/guides/tanzania/zanzibar': { name: 'Zanzibar', words: /\b(zanzibar|nungwi|kendwa|paje|stone town)\b/i },
+  '/guides/kenya/kisumu': { name: 'Kisumu', words: /\b(kisumu|homa bay|kakamega)\b/i },
+  '/guides/kenya/kisumu/hippo-point-dunga': { name: 'Kisumu', words: /\b(kisumu|homa bay|kakamega)\b/i },
+  '/guides/kenya/kisumu/kakamega-forest': { name: 'Kisumu', words: /\b(kisumu|homa bay|kakamega)\b/i },
+  '/guides/kenya/kisumu/kisumu-impala-sanctuary': { name: 'Kisumu', words: /\b(kisumu|homa bay|kakamega)\b/i },
+  '/guides/kenya/kisumu/kit-mikayi': { name: 'Kisumu', words: /\b(kisumu|homa bay|kakamega)\b/i },
+  '/guides/kenya/kisumu/ndere-island-national-park': { name: 'Kisumu', words: /\b(kisumu|homa bay|kakamega)\b/i },
+  '/guides/rwanda/kigali': { name: 'Kigali', words: /\bkigali\b/i },
+  '/guides/rwanda/akagera': { name: 'Akagera', words: /\bakagera\b/i },
+  '/guides/rwanda/nyungwe': { name: 'Nyungwe and Lake Kivu', words: /\b(nyungwe|kivu)\b/i },
   '/guides/uganda/jinja': { name: 'Jinja', words: /\bjinja\b/i },
   '/guides/uganda/kampala': { name: 'Kampala and Entebbe', words: /\b(kampala|entebbe)\b/i },
   '/guides/uganda/kibale': { name: 'Kibale', words: /\bkibale\b/i },
@@ -46,6 +55,7 @@ const HAS_OWN_OFFERS = [
   '/guides/tanzania/kilimanjaro',
   '/guides/tanzania/kilimanjaro/lemosho',
   '/guides/uganda/bwindi',
+  '/guides/rwanda/volcanoes',
 ]
 
 // One offer per operator first. Only if that gives fewer than 3, add more from the same operators.
