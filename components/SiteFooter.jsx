@@ -23,8 +23,44 @@ function ThreadsIcon({ className }) {
   )
 }
 
+// Quick launch: the most important pages as big buttons, on every page of the site.
+const QUICK_LINKS = [
+  { icon: '🎁', label: 'Travel Offers', href: '/travel-offers' },
+  { icon: '🦁', label: 'Safaris', href: '/safari' },
+  { icon: '🌅', label: 'Maasai Mara', href: '/maasai-mara-safari-operators' },
+  { icon: '🏔️', label: 'Kilimanjaro', href: '/kilimanjaro-climbing-companies' },
+  { icon: '🗺️', label: 'Travel Guides', href: '/guides' },
+  { icon: '✉️', label: 'Request a Trip', href: '/request-a-trip', strong: true },
+]
+
+export function QuickLaunch() {
+  return (
+    <nav aria-label="Quick launch" className="border-t border-slate-800 bg-slate-950 py-8 text-white">
+      <div className="mx-auto max-w-7xl px-5">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-400">Quick launch</p>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {QUICK_LINKS.map((q) => (
+            <Link
+              key={q.href}
+              href={q.href}
+              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold transition ${
+                q.strong ? 'bg-[#f97316] hover:bg-orange-600' : 'bg-white/10 hover:bg-white/20'
+              }`}
+            >
+              <span aria-hidden="true" className="text-xl">{q.icon}</span>
+              {q.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </nav>
+  )
+}
+
 export default function SiteFooter() {
   return (
+    <>
+    <QuickLaunch />
     <footer className="border-t border-slate-200 bg-slate-900 py-10 text-slate-300">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-4">
         <div>
@@ -49,11 +85,13 @@ export default function SiteFooter() {
             <li><Link href="/how-it-works" className="hover:text-white">How It Works</Link></li>
             <li><Link href="/guides" className="hover:text-white">Travel Guides</Link></li>
             <li><Link href="/blog" className="hover:text-white">Blog</Link></li>
+            <li><Link href="/list-your-business" className="hover:text-white">List Your Business</Link></li>
           </ul>
         </div>
         <div>
           <h4 className="font-semibold text-white">Popular searches</h4>
           <ul className="mt-3 space-y-2 text-sm">
+            <li><Link href="/travel-offers" className="hover:text-white">East Africa Travel Offers</Link></li>
             <li><Link href="/kilimanjaro-climbing-companies" className="hover:text-white">Kilimanjaro Climbing Companies</Link></li>
             <li><Link href="/maasai-mara-safari-operators" className="hover:text-white">Maasai Mara Safari Operators</Link></li>
             <li><Link href="/mombasa-transport-services" className="hover:text-white">Mombasa Transport Services</Link></li>
@@ -72,5 +110,6 @@ export default function SiteFooter() {
       </div>
       <p className="mt-8 text-center text-xs text-slate-500">&copy; {new Date().getFullYear()} OSARE — East Africa Safari Routes</p>
     </footer>
+    </>
   )
 }
