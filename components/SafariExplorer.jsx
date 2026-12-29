@@ -250,6 +250,14 @@ export default function SafariExplorer({ listings }) {
             </button>
           </div>
         ) : null}
+
+        {items.length > PER_PAGE ? (
+          <div className="mt-6 text-center">
+            <Link href="/advertise" className="font-bold text-green-700 underline hover:text-green-900">
+              See all {items.length} offers on one page →
+            </Link>
+          </div>
+        ) : null}
       </section>
 
       {/* NOT SURE */}
@@ -271,13 +279,14 @@ export default function SafariExplorer({ listings }) {
   )
 }
 
-function OfferCard({ item }) {
+// compact = smaller card, two next to each other on a phone (used on the page with all offers).
+export function OfferCard({ item, compact = false }) {
   const [broken, setBroken] = useState(false)
   const href = `/safari/${item.slug}`
 
   return (
     <article className="group flex w-full flex-col overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition hover:shadow-xl">
-      <Link href={href} className="relative block h-56 overflow-hidden bg-[#1e3a8a]">
+      <Link href={href} className={`relative block overflow-hidden bg-[#1e3a8a] ${compact ? 'h-36 sm:h-48' : 'h-56'}`}>
         {item.image && !broken ? (
           <img
             src={item.image}
@@ -287,11 +296,11 @@ function OfferCard({ item }) {
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (
-          <span className="flex h-full items-center justify-center p-6 text-center text-xl font-bold text-white">
+          <span className={`flex h-full items-center justify-center text-center font-bold text-white ${compact ? 'p-3 text-base' : 'p-6 text-xl'}`}>
             {item.vendor}
           </span>
         )}
-        {item.category ? (
+        {item.category && !compact ? (
           <span className="absolute left-3 top-3 rounded-full bg-[#f97316] px-3 py-1 text-xs font-bold text-white shadow">
             {item.category}
           </span>
@@ -301,25 +310,25 @@ function OfferCard({ item }) {
             ✓ OSARE Verified
           </span>
         ) : null}
-        {item.offPeak ? (
+        {item.offPeak && !compact ? (
           <span className="absolute right-3 top-3 rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold text-white shadow">
             Off-peak {item.offPeak}
           </span>
         ) : null}
       </Link>
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-lg font-bold leading-snug text-gray-900">
+      <div className={`flex flex-1 flex-col ${compact ? 'p-3 sm:p-4' : 'p-5'}`}>
+        <h3 className={`font-bold leading-snug text-gray-900 ${compact ? 'text-sm sm:text-base' : 'text-lg'}`}>
           <Link href={href} className="hover:text-[#f97316]">
             {item.title}
           </Link>
         </h3>
-        <p className="mt-1 text-sm font-semibold text-[#1e3a8a]">By {item.vendor}</p>
-        {item.location ? <p className="mt-1 text-sm text-gray-500">📍 {item.location}</p> : null}
-        {item.text ? <p className="mt-3 line-clamp-2 text-sm leading-6 text-gray-600">{item.text}</p> : null}
+        <p className={`mt-1 font-semibold text-[#1e3a8a] ${compact ? 'text-xs' : 'text-sm'}`}>By {item.vendor}</p>
+        {item.location && !compact ? <p className="mt-1 text-sm text-gray-500">📍 {item.location}</p> : null}
+        {item.text && !compact ? <p className="mt-3 line-clamp-2 text-sm leading-6 text-gray-600">{item.text}</p> : null}
 
         <div className="mt-auto pt-4">
-          <p className="text-lg font-extrabold leading-snug text-emerald-700">{item.price || 'Ask for the price'}</p>
+          <p className={`font-extrabold leading-snug text-emerald-700 ${compact ? 'text-sm sm:text-base' : 'text-lg'}`}>{item.price || 'Ask for the price'}</p>
           {item.season ? <p className="text-xs text-gray-500">{item.season}</p> : null}
           {item.resident ? (
             <p
@@ -331,9 +340,11 @@ function OfferCard({ item }) {
           ) : null}
           <Link
             href={`${href}#enquire`}
-            className="mt-4 block rounded-xl bg-[#25d366] px-4 py-3 text-center font-bold text-white hover:bg-[#1ebe5b]"
+            className={`block rounded-xl bg-[#25d366] text-center font-bold text-white hover:bg-[#1ebe5b] ${
+              compact ? 'mt-3 px-2 py-2 text-sm' : 'mt-4 px-4 py-3'
+            }`}
           >
-            Send a free enquiry
+            {compact ? 'Enquire free' : 'Send a free enquiry'}
           </Link>
         </div>
       </div>
