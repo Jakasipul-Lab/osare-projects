@@ -97,6 +97,7 @@ function RouteCard({ route, trip }) {
 const ROUTE_GUIDES = [
   { href: '/local/nairobi-to-kisumu', label: 'Nairobi to Kisumu', towns: ['nairobi', 'kisumu'] },
   { href: '/local/nairobi-to-dar-es-salaam', label: 'Nairobi to Dar es Salaam', towns: ['nairobi', 'dar'] },
+  { href: '/local/nairobi-to-kampala', label: 'Nairobi to Kampala', towns: ['nairobi', 'kampala'] },
 ]
 
 function findRouteGuide(from, to) {
