@@ -67,15 +67,17 @@ export function HeroSlider({ slides, children, className = 'min-h-[85vh]' }) {
             alt={i === current ? s.alt : ''}
             aria-hidden={i !== current}
             fetchPriority={i === 0 ? 'high' : 'low'}
-            className={`absolute inset-0 -z-10 h-full w-full object-cover transition-opacity duration-1000 ${
+            className={`absolute inset-0 -z-10 h-full w-full object-cover saturate-[1.2] transition-opacity duration-1000 ${
               i === current ? 'opacity-100' : 'opacity-0'
             }`}
           />
         ) : null
       )}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/45 to-black/25" />
+      {/* Colour layer: safari green behind the text only, so the photo keeps its own colours. */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#064e3b]/95 via-[#064e3b]/65 to-transparent sm:via-[#064e3b]/40" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#064e3b]/60 via-[#064e3b]/10 to-transparent" />
 
-      {children}
+      <div className="[text-shadow:0_2px_10px_rgba(2,44,34,0.85)] [&_a]:[text-shadow:none]">{children}</div>
 
       {total > 1 ? (
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 pb-6">
