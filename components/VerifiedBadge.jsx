@@ -2,7 +2,7 @@ export default function VerifiedBadge({ className = '' }) {
   return (
     <span
       title="Details confirmed by the operator"
-      className={`inline-block h-[72px] w-[72px] drop-shadow-md ${className}`}
+      className={`inline-block h-[50px] w-[50px] drop-shadow-md ${className}`}
     >
       <svg viewBox="0 0 100 100" className="h-full w-full" role="img" aria-label="OSARE verified">
         <defs>
