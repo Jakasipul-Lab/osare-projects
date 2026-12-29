@@ -133,7 +133,7 @@ export default async function TravelOffersPage() {
   })
 
   return (
-    <div className="bg-white text-gray-900">
+    <div className="bg-orange-50 text-gray-900">
       {/* ROLLING BANNER */}
       <HeroSlider slides={SLIDES} className="min-h-[75vh]">
         <div className="mx-auto w-full max-w-7xl px-6 pb-6 pt-24">
@@ -177,11 +177,14 @@ export default async function TravelOffersPage() {
 
       {/* VERIFIED PARTNERS FIRST */}
       {top.length ? (
-        <section id="top" className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-14 sm:px-6">
-          <h2 className="text-2xl font-extrabold text-green-950 sm:text-4xl">Top offers from verified partners</h2>
-          <p className="mt-3 max-w-3xl leading-7 text-gray-600">
+        <section id="top" className="scroll-mt-16 bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
+          <h2 className="text-2xl font-extrabold text-white sm:text-4xl" style={{ textShadow: '0 2px 8px rgba(124, 45, 18, 0.6)' }}>
+            ⭐ Top offers from verified partners
+          </h2>
+          <p className="mt-3 w-fit rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-orange-900">
             These operators confirmed their details with us.{' '}
-            <Link href="/verified" className="font-semibold text-blue-800 underline">
+            <Link href="/verified" className="text-blue-800 underline">
               What does this mean?
             </Link>
           </p>
@@ -192,6 +195,7 @@ export default async function TravelOffersPage() {
               ))}
             </SwipeStrip>
           </div>
+          </div>
         </section>
       ) : null}
 
@@ -199,16 +203,17 @@ export default async function TravelOffersPage() {
       {festive.length ? (
         <OfferSection
           id="festive"
-          title="Festive season and coast offers"
+          title="🌴 Festive season and coast offers"
           text="From Kameraz of Afrika, December to the end of February. Dates differ per hotel, so check the offer. Prices marked “Resident rate” are in KES for East Africa residents."
           groups={festive}
+          theme={OCEAN}
         />
       ) : null}
 
       {/* HELP IN THE MIDDLE OF THE PAGE */}
       {offers.length ? (
-        <section className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col items-center justify-between gap-5 rounded-3xl bg-[#1e3a8a] p-8 text-center text-white md:flex-row md:text-left">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+          <div className="flex flex-col items-center justify-between gap-5 rounded-3xl bg-gradient-to-r from-[#1e3a8a] to-violet-700 p-8 text-center text-white md:flex-row md:text-left">
             <div>
               <h2 className="text-2xl font-extrabold">Too many to choose from?</h2>
               <p className="mt-2 text-blue-100">Tell us what you want and we put you in touch with the right operator. It is free.</p>
@@ -234,17 +239,18 @@ export default async function TravelOffersPage() {
       {more.length ? (
         <OfferSection
           id="more"
-          title="Safaris, climbs, hotels and tours"
+          title="🦁 Safaris, climbs, hotels and tours"
           text="All other operators on OSARE. Verified partners come first in each group."
           groups={more}
+          theme={SAFARI}
         />
       ) : null}
 
       {/* FOR BUSINESSES */}
-      <section className="bg-green-950 text-white">
+      <section className="bg-gradient-to-br from-violet-700 via-fuchsia-700 to-orange-600 text-white">
         <div className="mx-auto max-w-4xl px-6 py-14 text-center">
           <h2 className="text-3xl font-extrabold">Do you own a hotel or safari company?</h2>
-          <p className="mt-3 text-lg text-green-50">Show your offer here. Listing is free, with no monthly fee.</p>
+          <p className="mt-3 text-lg text-white">Show your offer here. Listing is free, with no monthly fee.</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href="/list-your-business" className="rounded-xl bg-amber-400 px-7 py-3 font-bold text-green-950 hover:bg-amber-300">
               List your business
@@ -264,34 +270,63 @@ export default async function TravelOffersPage() {
   )
 }
 
-function OfferSection({ id, title, text, groups }) {
+// The colours of the two big sections. "head" is the title band, "body" the area behind the cards.
+const OCEAN = {
+  head: 'from-sky-600 via-cyan-600 to-teal-500',
+  body: 'bg-cyan-50',
+  button: 'text-cyan-900',
+  labels: ['bg-sky-600', 'bg-teal-600', 'bg-rose-600', 'bg-violet-600', 'bg-orange-600', 'bg-cyan-700'],
+}
+const SAFARI = {
+  head: 'from-emerald-700 via-green-600 to-lime-600',
+  body: 'bg-lime-50',
+  button: 'text-emerald-900',
+  labels: ['bg-emerald-700', 'bg-orange-600', 'bg-rose-600', 'bg-sky-700', 'bg-violet-600', 'bg-amber-700'],
+}
+
+function OfferSection({ id, title, text, groups, theme }) {
   return (
-    <section id={id} className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-14 sm:px-6">
-      <h2 className="text-2xl font-extrabold text-green-950 sm:text-4xl">{title}</h2>
-      <p className="mt-3 max-w-3xl leading-7 text-gray-600">{text}</p>
-
-      <div className="mt-5 flex flex-wrap gap-2">
-        {groups.map((g) => (
-          <a
-            key={g.id}
-            href={`#${g.id}`}
-            className="rounded-full border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
-          >
-            {g.name} ({g.list.length})
-          </a>
-        ))}
-      </div>
-
-      {groups.map((g) => (
-        <div key={g.id} id={g.id} className="scroll-mt-20 pb-12 pt-10">
-          <h3 className="text-xl font-bold text-green-950 sm:text-2xl">{g.name}</h3>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {g.list.map((o) => (
-              <OfferCard key={o.slug} item={o} compact />
+    <section id={id} className={`scroll-mt-16 ${theme.body}`}>
+      <div className={`bg-gradient-to-r text-white ${theme.head}`}>
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+          <h2 className="text-2xl font-extrabold sm:text-4xl" style={{ textShadow: '0 2px 8px rgba(0, 0, 0, 0.35)' }}>
+            {title}
+          </h2>
+          <p className="mt-3 max-w-3xl font-medium leading-7" style={{ textShadow: '0 1px 4px rgba(0, 0, 0, 0.45)' }}>
+            {text}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {groups.map((g) => (
+              <a
+                key={g.id}
+                href={`#${g.id}`}
+                className={`rounded-full bg-white px-4 py-2 text-sm font-bold shadow hover:bg-amber-200 ${theme.button}`}
+              >
+                {g.name} ({g.list.length})
+              </a>
             ))}
           </div>
         </div>
-      ))}
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 pb-6 sm:px-6">
+        {groups.map((g, i) => (
+          <div key={g.id} id={g.id} className="scroll-mt-20 pb-6 pt-10">
+            <h3
+              className={`inline-block rounded-xl px-5 py-2 text-lg font-extrabold text-white shadow sm:text-2xl ${
+                theme.labels[i % theme.labels.length]
+              }`}
+            >
+              {g.name}
+            </h3>
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+              {g.list.map((o) => (
+                <OfferCard key={o.slug} item={o} compact />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }
