@@ -94,6 +94,37 @@ export default function DestinationGuide({ d }) {
       </section>
 
       <div className="mx-auto max-w-6xl px-6 py-12">
+        {/* Trips and stays: near the top, so readers see the operators first */}
+        <div id="trips-stays" className="scroll-mt-6">
+          <GuideOffers country={country} />
+        </div>
+
+        {/* Operators chosen by hand for this guide */}
+        {d.vendors && d.vendors.length > 0 && (
+          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
+            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
+              Book this trek with a vendor on OSARE
+            </h2>
+            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
+              These vendors list this kind of trip. Open a listing to see the
+              details and send an enquiry.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {d.vendors.map((v) => (
+                <Link
+                  key={v.href}
+                  href={v.href}
+                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h3 className="font-bold text-gray-900">{v.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
+                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Overview with photo */}
         {d.overview && d.overview.length > 0 && (
           <section className="mb-14 grid items-center gap-8 md:grid-cols-2">
@@ -197,9 +228,6 @@ export default function DestinationGuide({ d }) {
             </div>
           </section>
         )}
-
-        {/* Matching offers from OSARE operators */}
-        <GuideOffers country={country} />
 
         {/* Itinerary */}
         {d.itinerary && d.itinerary.days && d.itinerary.days.length > 0 && (
@@ -340,32 +368,6 @@ export default function DestinationGuide({ d }) {
             </Link>
           </div>
         </section>
-
-        {/* Operators chosen by hand for this guide */}
-        {d.vendors && d.vendors.length > 0 && (
-          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
-            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
-              Book this trek with a vendor on OSARE
-            </h2>
-            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
-              These vendors list this kind of trip. Open a listing to see the
-              details and send an enquiry.
-            </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {d.vendors.map((v) => (
-                <Link
-                  key={v.href}
-                  href={v.href}
-                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                >
-                  <h3 className="font-bold text-gray-900">{v.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
-                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
 
         <GuideTripCta country={country} links={d.links} offers={false} />
 
