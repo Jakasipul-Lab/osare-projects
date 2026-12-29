@@ -489,19 +489,28 @@ function Home({ go }) {
           <p className="mt-2 text-center text-sm text-slate-500">See their offers and prices. Your request goes straight to the operator on WhatsApp.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
-              { name: 'Click Expedition', place: 'Arusha, Tanzania', text: 'Kilimanjaro and Meru climbs with prices per route.', href: '/vendors/click-expedition' },
-              { name: 'Altezza Travel', place: 'Moshi, Tanzania', text: 'Kilimanjaro climbs and safaris.', href: '/vendors/altezza-travel' },
-              { name: 'Kameraz of Afrika', place: 'Kenya', text: 'Festive packages for Amboseli, Diani, Mombasa, Watamu and more.', href: '/vendors/kameraz-of-afrika' },
-              { name: 'Jiggle Tours and Travel', place: 'Nairobi, Kenya', text: 'Masai Mara and Amboseli safaris from USD 220, plus festive packages.', href: '/vendors/jiggle-tours-and-travel' },
-              { name: 'Oria Kenya Safaris', place: 'Kenya', text: 'Tsavo East, Masai Mara and Diani coast tours.', href: '/vendors/oria-kenya-safaris' },
+              { name: 'Click Expedition', place: 'Arusha, Tanzania', text: 'Kilimanjaro and Meru climbs with prices per route.', href: '/vendors/click-expedition', img: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/15-tents-sunrise.jpg', alt: 'Tents at sunrise on Mount Kilimanjaro' },
+              { name: 'Altezza Travel', place: 'Moshi, Tanzania', text: 'Kilimanjaro climbs and safaris.', href: '/vendors/altezza-travel', img: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/16-summit-sign-couple.jpg', alt: 'Climbers at the summit sign on Kilimanjaro' },
+              { name: 'Kameraz of Afrika', place: 'Kenya', text: 'Festive packages for Amboseli, Diani, Mombasa, Watamu and more.', href: '/vendors/kameraz-of-afrika', img: 'https://images.unsplash.com/photo-1685380518106-308ed23847a4?q=80&w=800&auto=format&fit=crop', alt: 'A sandy beach on the Kenya coast' },
+              { name: 'Jiggle Tours and Travel', place: 'Nairobi, Kenya', text: 'Masai Mara and Amboseli safaris from USD 220, plus festive packages.', href: '/vendors/jiggle-tours-and-travel', img: 'https://images.unsplash.com/photo-1599921777960-ac7c40d1bc60?q=80&w=800&auto=format&fit=crop', alt: 'An acacia tree at sunset in the Masai Mara' },
+              { name: 'Oria Kenya Safaris', place: 'Kenya', text: 'Tsavo East, Masai Mara and Diani coast tours.', href: '/vendors/oria-kenya-safaris', img: 'https://images.unsplash.com/photo-1745885909535-58c453688cb4?q=80&w=800&auto=format&fit=crop', alt: 'Lions crossing the savannah in Kenya' },
             ].map((v, i) => (
-              <a key={i} href={v.href} className="block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:shadow-md">
-                <h3 className="text-lg font-bold text-slate-900">{v.name}</h3>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#f97316]">{v.place}</p>
-                <p className="mt-3 text-sm text-slate-600">{v.text}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#1e3a8a]">View offers <ArrowRight className="h-4 w-4" /></span>
+              <a key={i} href={v.href} className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
+                <img src={v.img} alt={v.alt} className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-slate-900">{v.name}</h3>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[#f97316]">{v.place}</p>
+                  <p className="mt-3 text-sm text-slate-600">{v.text}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#1e3a8a]">View offers <ArrowRight className="h-4 w-4" /></span>
+                </div>
               </a>
             ))}
+            <button onClick={() => go('safari')} className="flex flex-col items-start justify-center rounded-2xl bg-gradient-to-br from-[#1e3a8a] to-[#15803d] p-8 text-left text-white shadow-sm transition hover:shadow-lg">
+              <span className="text-xs font-bold uppercase tracking-wide text-orange-300">All operators</span>
+              <h3 className="mt-2 text-2xl font-extrabold">See all offers</h3>
+              <p className="mt-3 text-sm text-white/85">Safaris, Kilimanjaro climbs, hotels, car hire and more. Free to ask, no payment now.</p>
+              <span className="mt-6 inline-flex items-center gap-1 rounded-full bg-white px-5 py-2 text-sm font-bold text-[#1e3a8a]">Browse listings <ArrowRight className="h-4 w-4" /></span>
+            </button>
           </div>
         </div>
       </div>
