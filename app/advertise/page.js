@@ -1,192 +1,239 @@
-'use client'
+import { unstable_cache } from 'next/cache'
+import Link from 'next/link'
+import { query } from '@/lib/db'
+import { mapVendorRow, sortByLevel } from '@/lib/vendorData'
+import { buildMetadata } from '@/lib/seo'
+import { HeroSlider } from '@/components/PhotoSlider'
+import { OfferCard } from '@/components/SafariExplorer'
 
-import { useState } from 'react'
-import { Megaphone, Loader2, CheckCircle2, ArrowLeft } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue
-} from '@/components/ui/select'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+export const metadata = buildMetadata({
+  title: 'All Safari, Beach & Hotel Offers in East Africa | OSARE',
+  description:
+    'Every offer on OSARE on one page: Kenya coast and festive hotel packages, safaris, Kilimanjaro climbs and tours. Compare photos and prices and send a free enquiry.',
+  path: '/advertise',
+})
 
-export default function AdvertisePage() {
-  const [form, setForm] = useState({
-    businessName: '',
-    title: '',
-    imageUrl: '',
-    link: '',
-    duration: ''
-  })
-  const [submitting, setSubmitting] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
-  const [error, setError] = useState('')
+const photo = (id, width) => `https://images.unsplash.com/${id}?q=75&w=${width}&auto=format&fit=crop`
 
-  const handleChange = (field, value) => {
-    setForm(prev => ({ ...prev, [field]: value }))
-  }
+// The rolling banner. The first photo is what most visitors see, so keep the strongest one first.
+const SLIDES = [
+  { src: photo('photo-1667935837291-1dc178866251', 1800), alt: 'Clear blue water at Kongo River Beach in Diani, Kenya', caption: 'Diani Beach, Kenya' },
+  { src: photo('photo-1633161112703-70b4751e9a97', 1800), alt: 'A sailboat on the ocean at Diani Beach, Kenya', caption: 'Sailing off Diani' },
+  { src: photo('photo-1592670130129-4388cdb9d76e', 1800), alt: 'Elephants in Amboseli with Mount Kilimanjaro behind them', caption: 'Amboseli and Kilimanjaro' },
+  { src: photo('photo-1691161510065-298039a5b51b', 1800), alt: 'Sunrise over Diani Beach with palm trees', caption: 'Sunrise at Diani Beach' },
+  { src: photo('photo-1554990772-0bea55d510d5', 1800), alt: 'A pride of lions in the Maasai Mara', caption: 'Lions of the Maasai Mara' },
+]
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setError('')
-
-    if (!form.businessName || !form.title || !form.duration) {
-      setError('Please fill in all required fields.')
-      return
-    }
-
-    setSubmitting(true)
-    try {
-      const res = await fetch('/api/ads', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          business_name: form.businessName,
-          title: form.title,
-          image_url: form.imageUrl,
-          link: form.link,
-          duration: form.duration
-        })
-      })
-      const data = await res.json()
-      if (res.ok && data.success) {
-        setSubmitted(true)
-      } else {
-        setError(data.error || 'Submission failed. Please try again.')
-      }
-    } catch (err) {
-      setError('Network error. Please try again.')
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
-  if (submitted) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
-        <Card className="max-w-md w-full border-slate-200 shadow-xl">
-          <CardContent className="p-10 text-center">
-            <div className="mx-auto h-16 w-16 rounded-full bg-green-100 flex items-center justify-center mb-6">
-              <CheckCircle2 className="h-8 w-8 text-green-600" />
-            </div>
-            <h2 className="text-2xl font-black text-slate-900">Ad Submitted for Review</h2>
-            <p className="mt-3 text-slate-500 font-medium">
-              Our team will review your advertisement and get back to you shortly.
-            </p>
-            <Button
-              onClick={() => window.location.href = '/'}
-              className="mt-8 w-full bg-[#1e3a8a] hover:bg-[#1e3a8a]/90 text-white font-bold py-6"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" /> Close & Return Home
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+// The listings are read from the database at most every 10 minutes, not on every visit.
+const getOffers = unstable_cache(
+  async () => {
+    const result = await query(
+      `SELECT id, type, category, title, vendor, location, description, price_value, currency,
+              price_label, off_peak_label, season, image, is_verified
+       FROM listings
+       WHERE type = 'safari' AND published IS DISTINCT FROM false
+       ORDER BY created_at DESC`
     )
+    // An empty answer means the database did not reply. Do not remember that.
+    if (!result?.rows?.length) throw new Error('No listings returned')
+    return sortByLevel(result.rows.map(mapVendorRow)).map(toCard)
+  },
+  ['advertise-page-v1'],
+  { revalidate: 600 }
+)
+
+const isResident = (v) => /resident rate/i.test(`${v.description || ''} ${v.priceLabel || ''}`)
+
+// Sends only what the cards and the search need, so the page stays light on phones.
+function toCard(v) {
+  const plain = (x) => (Array.isArray(x) ? x.join(' ') : String(x || ''))
+  const description = plain(v.description).replace(/\*\*/g, '').replace(/\s+/g, ' ').trim()
+  const label = plain(v.priceLabel).trim()
+  const value = Number(v.priceValue) || 0
+  const currency = plain(v.currency).trim() || 'USD'
+
+  let price = label
+  if (label && !/[a-z$]/i.test(label)) price = `From ${currency} ${label}`
+  else if (!label && value > 1) price = `From ${currency} ${value.toLocaleString('en-US')}`
+
+  return {
+    slug: v.slug,
+    title: plain(v.title).trim(),
+    vendor: plain(v.vendor).trim(),
+    category: plain(v.category).trim(),
+    location: plain(v.location).trim(),
+    text: description.slice(0, 150),
+    price,
+    season: plain(v.season).trim(),
+    offPeak: plain(v.offPeakLabel).trim(),
+    image: plain(v.image).trim(),
+    verified: v.isVerified === true,
+    resident: isResident(v),
   }
+}
+
+// The Kameraz of Afrika offers, sorted by place.
+const PLACES = [
+  ['Diani Beach', /diani|ukunda|galu/i],
+  ['Mombasa', /mombasa|nyali|bamburi|shanzu|mtwapa|kikambala/i],
+  ['Watamu, Malindi and Kilifi', /watamu|malindi|kilifi|vipingo/i],
+  ['Lamu', /lamu/i],
+  ['Safari parks and lodges', /amboseli|tsavo|ma+sai mara|\bmara\b|naivasha|nakuru|samburu|kenya|nanyuki|laikipia/i],
+]
+
+function buildGroups(offers) {
+  const partner = offers.filter((o) => /kameraz/i.test(o.vendor))
+  const others = offers.filter((o) => !/kameraz/i.test(o.vendor))
+
+  // Each offer goes into the first place that fits. The title counts first, then the location.
+  const places = new Map([...PLACES.map(([name]) => [name, []]), ['More places', []]])
+  for (const o of partner) {
+    const hit = PLACES.find(([, words]) => words.test(o.title)) || PLACES.find(([, words]) => words.test(o.location))
+    places.get(hit ? hit[0] : 'More places').push(o)
+  }
+
+  const kinds = new Map()
+  for (const o of others) {
+    const name = o.category || 'More offers'
+    if (!kinds.has(name)) kinds.set(name, [])
+    kinds.get(name).push(o)
+  }
+  // Kinds with only one or two offers go together at the end.
+  const big = [...kinds.entries()].filter(([name, list]) => list.length > 2 && name !== 'More offers')
+  const small = [...kinds.entries()].filter(([name, list]) => list.length <= 2 || name === 'More offers')
+  big.sort((a, b) => b[1].length - a[1].length)
+  const rest = small.flatMap(([, list]) => list)
+
+  const group = (prefix) => ([name, list]) => ({
+    id: `${prefix}-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    name,
+    list,
+  })
+  return {
+    festive: [...places.entries()].filter(([, list]) => list.length).map(group('place')),
+    more: [...big, ...(rest.length ? [['More offers', rest]] : [])].map(group('kind')),
+  }
+}
+
+export default async function AllOffersPage() {
+  let offers = []
+  try {
+    offers = await getOffers()
+  } catch (e) {
+    console.error('Offers page listings:', e.message)
+  }
+  const { festive, more } = buildGroups(offers)
 
   return (
-    <div className="min-h-screen bg-slate-50 py-12 px-4">
-      <div className="max-w-2xl mx-auto">
-        <div className="mb-8">
-          <a href="/" className="text-sm font-bold text-[#1e3a8a] hover:underline flex items-center gap-1">
-            <ArrowLeft className="h-4 w-4" /> Back to Home
-          </a>
+    <div className="bg-white text-gray-900">
+      {/* ROLLING BANNER */}
+      <HeroSlider slides={SLIDES} className="min-h-[75vh]">
+        <div className="mx-auto w-full max-w-7xl px-6 pb-6 pt-24">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">Beach · Safari · Mountains</p>
+          <h1 className="mt-3 max-w-4xl text-4xl font-extrabold tracking-tight sm:text-6xl">
+            All our offers on one page
+          </h1>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/90">
+            {offers.length ? `${offers.length} offers` : 'Offers'} from hotels, lodges and safari operators. Tap one to
+            see the details and send a free enquiry.
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            {festive.length ? (
+              <a href="#festive" className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 shadow-lg hover:bg-amber-300">
+                Festive and coast offers
+              </a>
+            ) : null}
+            {more.length ? (
+              <a href="#more" className="rounded-xl border border-white/40 bg-white/10 px-6 py-3 text-center font-semibold text-white backdrop-blur hover:bg-white/20">
+                Safaris, climbs and tours
+              </a>
+            ) : null}
+          </div>
         </div>
+      </HeroSlider>
 
-        <Card className="border-slate-200 shadow-xl">
-          <CardHeader className="border-b border-slate-100 bg-white p-8">
-            <div className="flex items-center gap-3 mb-2">
-              <div className="h-10 w-10 rounded-lg bg-[#f97316]/10 flex items-center justify-center">
-                <Megaphone className="h-5 w-5 text-[#f97316]" />
-              </div>
-              <CardTitle className="text-2xl font-black text-slate-900">Post Your Advertisement</CardTitle>
-            </div>
-            <p className="text-slate-500 font-medium">
-              Fill in the details below to submit your ad for review. Once approved, it will be visible to thousands of travelers on OSARE.
-            </p>
-          </CardHeader>
+      {offers.length === 0 ? (
+        <div className="mx-auto max-w-3xl px-6 py-16 text-center">
+          <p className="text-lg font-bold">The offers are loading slowly right now.</p>
+          <p className="mt-2 text-gray-600">Please refresh the page in a few minutes, or tell us what you are looking for.</p>
+          <Link href="/request-a-trip" className="mt-5 inline-block rounded-xl bg-[#f97316] px-6 py-3 font-bold text-white">
+            Request a trip
+          </Link>
+        </div>
+      ) : null}
 
-          <CardContent className="p-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="businessName" className="font-bold text-slate-700">Business Name *</Label>
-                <Input
-                  id="businessName"
-                  placeholder="e.g. Safari Adventures Ltd"
-                  value={form.businessName}
-                  onChange={(e) => handleChange('businessName', e.target.value)}
-                  className="border-slate-200"
-                />
-              </div>
+      {/* KAMERAZ OF AFRIKA */}
+      {festive.length ? (
+        <OfferSection
+          id="festive"
+          title="Festive season and coast offers"
+          text="From Kameraz of Afrika, December to the end of February. Dates differ per hotel, so check the offer. Prices marked “Resident rate” are in KES for East Africa residents."
+          groups={festive}
+        />
+      ) : null}
 
-              <div className="space-y-2">
-                <Label htmlFor="title" className="font-bold text-slate-700">Ad Title *</Label>
-                <Input
-                  id="title"
-                  placeholder="e.g. 30% Off Mara Packages This Season"
-                  value={form.title}
-                  onChange={(e) => handleChange('title', e.target.value)}
-                  className="border-slate-200"
-                />
-              </div>
+      {/* EVERYTHING ELSE */}
+      {more.length ? (
+        <OfferSection
+          id="more"
+          title="Safaris, climbs, hotels and tours"
+          text="All other operators on OSARE. Verified partners come first in each group."
+          groups={more}
+        />
+      ) : null}
 
-              <div className="space-y-2">
-                <Label htmlFor="imageUrl" className="font-bold text-slate-700">Image URL (Banner)</Label>
-                <Input
-                  id="imageUrl"
-                  placeholder="https://example.com/your-banner.jpg"
-                  value={form.imageUrl}
-                  onChange={(e) => handleChange('imageUrl', e.target.value)}
-                  className="border-slate-200"
-                />
-                <p className="text-xs text-slate-400">Recommended size: 1200×400px. Leave empty if you don't have one yet.</p>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="link" className="font-bold text-slate-700">Destination Link</Label>
-                <Input
-                  id="link"
-                  placeholder="https://yourbusiness.com"
-                  value={form.link}
-                  onChange={(e) => handleChange('link', e.target.value)}
-                  className="border-slate-200"
-                />
-                <p className="text-xs text-slate-400">Where should users go when they click your ad?</p>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="duration" className="font-bold text-slate-700">Duration *</Label>
-                <Select value={form.duration} onValueChange={(val) => handleChange('duration', val)}>
-                  <SelectTrigger className="border-slate-200">
-                    <SelectValue placeholder="Select duration" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="1 Week">1 Week</SelectItem>
-                    <SelectItem value="1 Month">1 Month</SelectItem>
-                    <SelectItem value="3 Months">3 Months</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              {error && (
-                <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm font-medium">
-                  {error}
-                </div>
-              )}
-
-              <Button
-                type="submit"
-                disabled={submitting}
-                className="w-full bg-[#f97316] hover:bg-[#ea580c] text-white font-black py-6 text-lg"
-              >
-                {submitting ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : <Megaphone className="h-5 w-5 mr-2" />}
-                {submitting ? 'Submitting...' : 'Submit Ad for Review'}
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      </div>
+      {/* FOR BUSINESSES */}
+      <section className="bg-green-950 text-white">
+        <div className="mx-auto max-w-4xl px-6 py-14 text-center">
+          <h2 className="text-3xl font-extrabold">Do you own a hotel or safari company?</h2>
+          <p className="mt-3 text-lg text-green-50">Show your offer here. Listing is free, with no monthly fee.</p>
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link href="/list-your-business" className="rounded-xl bg-amber-400 px-7 py-3 font-bold text-green-950 hover:bg-amber-300">
+              List your business
+            </Link>
+            <a
+              href={`https://wa.me/254758378729?text=${encodeURIComponent('Hello OSARE, I would like to advertise my business on your site.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl bg-[#25d366] px-7 py-3 font-bold text-white hover:bg-[#1ebe5b]"
+            >
+              Ask on WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
+  )
+}
+
+function OfferSection({ id, title, text, groups }) {
+  return (
+    <section id={id} className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-14 sm:px-6">
+      <h2 className="text-2xl font-extrabold text-green-950 sm:text-4xl">{title}</h2>
+      <p className="mt-3 max-w-3xl leading-7 text-gray-600">{text}</p>
+
+      <div className="mt-5 flex flex-wrap gap-2">
+        {groups.map((g) => (
+          <a
+            key={g.id}
+            href={`#${g.id}`}
+            className="rounded-full border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-[#1e3a8a] hover:text-[#1e3a8a]"
+          >
+            {g.name} ({g.list.length})
+          </a>
+        ))}
+      </div>
+
+      {groups.map((g) => (
+        <div key={g.id} id={g.id} className="scroll-mt-20 pb-12 pt-10">
+          <h3 className="text-xl font-bold text-green-950 sm:text-2xl">{g.name}</h3>
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {g.list.map((o) => (
+              <OfferCard key={o.slug} item={o} compact />
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
   )
 }
