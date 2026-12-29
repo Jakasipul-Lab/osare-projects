@@ -180,6 +180,19 @@ export default async function MaasaiMaraGuide() {
         </div>
       </section>
 
+      {/* TRIPS & STAYS (near the top) */}
+      <div id="trips-stays" className="scroll-mt-6 pt-12">
+        <GuideTripCta
+          country="Kenya"
+          wide
+          links={[
+            { label: 'Magical Kenya (Kenya Tourism Board)', href: 'https://www.magicalkenya.com' },
+            { label: 'Kenya eTA — entry authorisation', href: 'https://www.etakenya.go.ke' },
+            { label: 'Kenya Wildlife Service', href: 'https://www.kws.go.ke' },
+          ]}
+        />
+      </div>
+
       {/* INTRO */}
       <section className="bg-[#fff7ed]">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
@@ -876,15 +889,6 @@ export default async function MaasaiMaraGuide() {
           Routes &amp; Discovery
         </p>
       </section>
-      <GuideTripCta
-        country="Kenya"
-        wide
-        links={[
-          { label: 'Magical Kenya (Kenya Tourism Board)', href: 'https://www.magicalkenya.com' },
-          { label: 'Kenya eTA — entry authorisation', href: 'https://www.etakenya.go.ke' },
-          { label: 'Kenya Wildlife Service', href: 'https://www.kws.go.ke' },
-        ]}
-      />
 
     </main>
   )
