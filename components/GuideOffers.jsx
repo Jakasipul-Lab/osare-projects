@@ -14,6 +14,7 @@ const COUNTRY_WORDS = {
   Tanzania:
     /\b(tanzania|arusha|moshi|kilimanjaro|serengeti|ngorongoro|zanzibar|nungwi|dar es salaam|tarangire|manyara|mount meru)\b/i,
   Uganda: /\b(uganda|kampala|entebbe|jinja|bwindi|kibale|murchison|queen elizabeth)\b/i,
+  Rwanda: /\b(rwanda|kigali|musanze|akagera|nyungwe|lake kivu|gisenyi|rubavu)\b/i,
 }
 
 const LOCAL_MONEY = /\b(kes|ksh|kshs|tzs|tsh|ugx|ush)\b|resident/i
