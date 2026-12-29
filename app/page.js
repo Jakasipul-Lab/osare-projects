@@ -1,11 +1,11 @@
 'use client'
 import VerifiedBadge from '@/components/VerifiedBadge'
-import { useEffect, useState, useCallback } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import {
   Search, MapPin, Menu, X, Compass, Bus, Plane, Car, Hotel, Mountain,
   Binoculars, Building2, Phone, ShieldCheck, TrendingUp, Percent, Users,
   Leaf, Sparkles, ArrowRight, Trash2, Plus, Loader2, MessageCircle, Tag, Mail,
-  Facebook, Linkedin, Youtube
+  Facebook, Linkedin, Youtube, ChevronLeft, ChevronRight
 } from 'lucide-react'
 import AboutView from '@/components/AboutView'
 import LocationMap from '@/components/LocationMap'
@@ -358,10 +358,74 @@ function TierExplorer({ type }) {
     </div>
   )
 }
+function pickSlides(items) {
+  const withPhoto = items.filter((i) => i && i.image && i.slug && String(i.image).trim() !== '')
+  const seen = new Set()
+  const first = []
+  const rest = []
+  withPhoto.forEach((i) => {
+    if (!seen.has(i.vendor)) { seen.add(i.vendor); first.push(i) } else { rest.push(i) }
+  })
+  return [...first, ...rest].slice(0, 14)
+}
+function VendorSlider({ items }) {
+  const ref = useRef(null)
+  const [paused, setPaused] = useState(false)
+  const move = (dir) => {
+    const el = ref.current
+    if (!el) return
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 10
+    if (dir > 0 && atEnd) el.scrollTo({ left: 0, behavior: 'smooth' })
+    else el.scrollBy({ left: dir * 300, behavior: 'smooth' })
+  }
+  useEffect(() => {
+    if (!items.length || paused) return
+    const t = setInterval(() => move(1), 3500)
+    return () => clearInterval(t)
+  }, [items, paused])
+  if (!items.length) return null
+  return (
+    <div className="py-14">
+      <div className="mx-auto max-w-7xl px-5">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl font-extrabold text-slate-900">Trips from our operators</h2>
+            <p className="mt-2 text-sm text-slate-500">Swipe through real offers. Tap a photo to see the price and send a free request.</p>
+          </div>
+          <div className="hidden gap-2 sm:flex">
+            <button onClick={() => move(-1)} aria-label="Previous" className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"><ChevronLeft className="h-5 w-5" /></button>
+            <button onClick={() => move(1)} aria-label="Next" className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"><ChevronRight className="h-5 w-5" /></button>
+          </div>
+        </div>
+        <div
+          ref={ref}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onTouchStart={() => setPaused(true)}
+          className="mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {items.map((it) => (
+            <a key={it.id} href={`/safari/${it.slug}`} className="group w-72 shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-lg">
+              <div className="h-56 w-full overflow-hidden bg-slate-100">
+                <img src={it.image} alt={it.title} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+              </div>
+              <div className="p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-[#f97316]">{it.vendor}</p>
+                <h3 className="mt-1 line-clamp-2 text-base font-bold text-slate-900">{it.title}</h3>
+                <p className="mt-1 flex items-center gap-1 text-xs text-slate-500"><MapPin className="h-3 w-3" /> {it.location}</p>
+                {it.priceLabel ? <p className="mt-2 text-lg font-extrabold text-emerald-600">{it.priceLabel}</p> : null}
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
 function Home({ go }) {
   const [q, setQ] = useState('')
   const [tier, setTier] = useState('safari')
-  const [vendorCount, setVendorCount] = useState(null)
+  const [slides, setSlides] = useState([])
   const [testimonials, setTestimonials] = useState([])
   const search = () => {
     go(tier, q)
@@ -371,8 +435,7 @@ function Home({ go }) {
       .then((r) => r.json())
       .then((data) => {
         const items = Array.isArray(data) ? data : (data?.items || [])
-        const unique = new Set(items.map((i) => i.vendor).filter(Boolean))
-        if (unique.size > 0) setVendorCount(unique.size)
+        setSlides(pickSlides(items))
       })
       .catch(() => {})
   }, [])
@@ -465,24 +528,7 @@ function Home({ go }) {
           </div>
         </div>
       </div>
-      <div className="py-14">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="grid gap-8 text-center sm:grid-cols-3">
-            <div>
-              <div className="text-4xl font-extrabold text-[#1e3a8a]">{vendorCount ? `${vendorCount}+` : '—'}</div>
-              <p className="mt-1 text-sm font-semibold text-slate-500">Verified vendors</p>
-            </div>
-            <div>
-              <div className="text-4xl font-extrabold text-[#1e3a8a]">3</div>
-              <p className="mt-1 text-sm font-semibold text-slate-500">Countries — Kenya, Tanzania &amp; Uganda</p>
-            </div>
-            <div>
-              <div className="text-4xl font-extrabold text-[#1e3a8a]">0%</div>
-              <p className="mt-1 text-sm font-semibold text-slate-500">Booking fees for travelers</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      <VendorSlider items={slides} />
            <div className="bg-slate-50 py-14">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="text-center text-3xl font-extrabold text-slate-900">Featured operators</h2>
