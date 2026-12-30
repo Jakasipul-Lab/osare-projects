@@ -10,6 +10,7 @@ export default function SiteHeader() {
         </Link>
         <nav className="flex flex-wrap items-center gap-1 text-sm font-medium text-slate-600">
           <Link href="/" className="rounded-lg px-3 py-2 transition hover:bg-slate-100">Home</Link>
+          <Link href="/destinations" className="rounded-lg px-3 py-2 transition hover:bg-slate-100">Destinations</Link>
           <Link href="/guides" className="rounded-lg px-3 py-2 transition hover:bg-slate-100">Guides</Link>
           <Link href="/blog" className="rounded-lg px-3 py-2 transition hover:bg-slate-100">Blog</Link>
           <Link href="/community" className="rounded-lg px-3 py-2 transition hover:bg-slate-100">Community</Link>
