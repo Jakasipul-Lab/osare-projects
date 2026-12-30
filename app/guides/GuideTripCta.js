@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import GuideOffers from '@/components/GuideOffers'
+import ExploreDestination from '@/components/ExploreDestination'
 
 // Trip-request box + official links, shared by every country guide.
 // Usage: <GuideTripCta country="Kenya" links={[{ label: '...', href: 'https://...' }]} />
@@ -10,6 +11,8 @@ export default function GuideTripCta({ country, links = [], wide = false, offers
   return (
     <div className={wide ? 'mx-auto max-w-7xl px-6' : ''}>
       {offers ? <GuideOffers country={country} /> : null}
+
+      <ExploreDestination country={country} />
 
       <section className="mb-12 rounded-3xl bg-green-900 p-8 text-white sm:p-10">
         <h2 className="text-3xl font-extrabold">Planning a trip to {country}?</h2>
