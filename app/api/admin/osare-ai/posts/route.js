@@ -10,7 +10,7 @@ const MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash'
 const INSTRUCTIONS = `You write short social media posts for OSARE (easafariroutes.com), a directory that connects travellers with local East Africa operators. Write exactly 5 NEW posts: 3 in English (for Facebook followers in the US) and 2 in German (for X and Threads, use the polite form Sie only if you address the reader directly).
 Use ONLY these facts, never anything else:
 - Kilimanjaro via the Lemosho Route: 10 days, summit at 5,895 m.
-- Offer for November and December 2026: USD 2,500 per person (German posts: 2.500 USD pro Person).
+- No price: do not mention any price. The current price is on the page behind the link.
 - A locally owned team in Moshi, Tanzania.
 - Included: 2 hotel nights in Moshi, airport and gate transfers, guides, porters and cook, park and rescue fees, tents, all meals and purified water on the mountain, emergency oxygen.
 - Not included: flights, visa, insurance, tips.
@@ -37,7 +37,8 @@ export async function POST(request) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: INSTRUCTIONS }] },
           contents: [{ role: 'user', parts: [{ text: `Write the 5 posts now. Variation seed: ${Date.now()}` }] }],
-          generationConfig: { maxOutputTokens: 2000, temperature: 0.9 },
+          // The AI also uses this limit for thinking, so it must be far above the length of the posts.
+          generationConfig: { maxOutputTokens: 8000, temperature: 0.9 },
         }),
       }
     )
