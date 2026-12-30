@@ -1,5 +1,5 @@
 import { getVendorBySlug, getAllVendors } from '@/lib/vendorData'
-import { notFound, permanentRedirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -53,21 +53,13 @@ export default async function VendorDetailPage({ params }) {
   const { slug } = await params
   const item = await getVendorBySlug(slug)
 
-  if (!item) {
-    // No listings at all means the database did not answer. Report a temporary error,
-    // so Google tries again later instead of removing the page as "not found".
-    const all = await getAllVendors()
-    if (!all.length) throw new Error('Listings could not be loaded, please try again')
-    notFound()
-  }
-
-  // When a listing gets a new title, its address changes. Send the old address to the new one.
-  if (slug !== item.slug) permanentRedirect(`/safari/${item.slug}`)
-
-  // Link to the vendor's overview page, only when the vendor has more than one offer.
+  if (!item) notFound()
+    // Link to the vendor's overview page, only when the vendor has more than one offer.
   const toVendorSlug = (name) => String(name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
   const vendorSlug = toVendorSlug(item.vendor)
-  const vendorOffers = (await getAllVendors()).filter((v) => toVendorSlug(v.vendor) === vendorSlug).length
+  const sameVendor = (await getAllVendors()).filter((v) => toVendorSlug(v.vendor) === vendorSlug)
+  const vendorOffers = sameVendor.length
+  const moreOffers = sameVendor.filter((v) => v.id !== item.id).slice(0, 8)
 
   const pageUrl = `https://www.easafariroutes.com/safari/${item.slug}`
 
@@ -185,6 +177,30 @@ export default async function VendorDetailPage({ params }) {
                   </li>
                 ))}
               </ul>
+            </div>
+          ) : null}
+
+          {item.slug !== 'altezza-travel-kilimanjaro-climbs-safaris-altezza-travel-4db1c3e7' && moreOffers.length > 0 ? (
+            <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <h2 className="text-lg font-bold text-slate-900">More from {item.vendor}</h2>
+              <p className="mt-1 text-sm text-slate-600">Other offers from this operator. Open one to see the details and send a free request.</p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {moreOffers.map((v) => (
+                  <li key={v.id}>
+                    <Link href={`/safari/${v.slug}`} className="block rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-[#1e3a8a] hover:bg-blue-50">
+                      {v.title}
+                      {v.priceLabel ? <span className="mt-0.5 block text-xs font-medium text-emerald-700">{v.priceLabel}</span> : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {vendorOffers > moreOffers.length + 1 ? (
+                <p className="mt-3 text-sm">
+                  <Link href={`/vendors/${vendorSlug}`} className="font-semibold text-[#1e3a8a] underline hover:text-blue-950">
+                    See all {vendorOffers} offers from {item.vendor}
+                  </Link>
+                </p>
+              ) : null}
             </div>
           ) : null}
 
