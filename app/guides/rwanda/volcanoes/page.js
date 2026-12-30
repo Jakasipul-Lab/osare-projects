@@ -1,36 +1,54 @@
 import Link from 'next/link'
 import GuideTripCta from '../../GuideTripCta'
-import { buildMetadata } from '@/lib/seo'
+import { HeroSlider, SwipeStrip } from '@/components/PhotoSlider'
+import { buildMetadata, buildFAQSchema } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: "Volcanoes National Park Rwanda: Gorilla Trekking Guide, Permits & Best Time | OSARE",
-  description: "Plan a gorilla trek in Volcanoes National Park, Rwanda: permit price, how to get there from Kigali, what to wear, best time to go, sample itineraries and FAQs.",
+  title: 'Gorilla Trekking Rwanda 2027: Permit Price, Volcanoes Park Guide',
+  description:
+    'Plan a gorilla trek in Volcanoes National Park, Rwanda: permit price for 2027, the November to May offer, how to get there from Kigali, what to wear and FAQs.',
   path: '/guides/rwanda/volcanoes',
 })
 
+const photo = (id, width) => `https://images.unsplash.com/${id}?q=80&w=${width}&auto=format&fit=crop`
+
+// Banner photos at the top. They change by themselves.
+const SLIDES = [
+  { id: 'photo-1605559911928-e03606ea0dc0', alt: 'A gorilla lying on green grass in Rwanda', caption: 'Resting on the grass' },
+  { id: 'photo-1722291731448-3afe029611a6', alt: 'A mountain gorilla in a field of grass in Rwanda', caption: 'Mountain gorilla in Rwanda' },
+  { id: 'photo-1589442690840-1c2c880254ac', alt: 'A mountain gorilla on green grass in Rwanda', caption: 'A gorilla in the green' },
+  { id: 'photo-1722293104193-0f8a6cffd7f6', alt: 'A young mountain gorilla on a green slope in Rwanda', caption: 'A young gorilla' },
+  { id: 'photo-1722293094576-424bd9b4aef9', alt: 'A mountain gorilla chewing on a green plant in Rwanda', caption: 'Lunch time' },
+].map((p) => ({ ...p, src: photo(p.id, 1800) }))
+
+// All photos, shown as a row to slide at the bottom.
+const GALLERY = [
+  { id: 'photo-1722293104193-0f8a6cffd7f6', alt: 'A young mountain gorilla on a green slope in Rwanda', caption: 'A young gorilla' },
+  { id: 'photo-1722291731448-3afe029611a6', alt: 'A mountain gorilla in a field of grass in Rwanda', caption: 'Mountain gorilla in Rwanda' },
+  { id: 'photo-1722293094576-424bd9b4aef9', alt: 'A mountain gorilla chewing on a green plant in Rwanda', caption: 'Lunch time' },
+  { id: 'photo-1605559911928-e03606ea0dc0', alt: 'A gorilla lying on green grass in Rwanda', caption: 'Resting on the grass' },
+  { id: 'photo-1692019007242-36158877ec96', alt: 'A person walking through a green field near Ruhengeri, Rwanda', caption: 'Farmland near Musanze' },
+  { id: 'photo-1722293118543-c4aa084f3c91', alt: 'A mountain gorilla in the grass in Rwanda', caption: 'Hiding in the grass' },
+  { id: 'photo-1589442690840-1c2c880254ac', alt: 'A mountain gorilla on green grass in Rwanda', caption: 'A gorilla in the green' },
+  { id: 'photo-1631774991422-ccc98283d33f', alt: 'A large gorilla statue on a green lawn in Musanze, Rwanda', caption: 'Gorilla statue, Musanze' },
+]
+
+// What visitors from outside Africa pay, per person.
+const FEES = [
+  { park: 'Gorilla permit, 2027', usd: 'USD 1,500', note: 'Park entry, ranger guide and one hour with a gorilla family.' },
+  { park: 'Gorilla permit, November to May offer', usd: 'about USD 1,050', note: '30% off. Nights in Akagera or Nyungwe may be required, so ask for the current conditions.' },
+  { park: 'Golden monkeys', usd: 'about USD 100', note: 'Track playful golden monkeys in the bamboo.' },
+  { park: 'Mount Bisoke or Dian Fossey hike', usd: 'about USD 75', note: 'A crater lake hike, or the walk to Dian Fossey’s grave.' },
+]
+
+// Gorilla trips in Uganda, for travellers who compare both countries.
+const UGANDA = [
+  { name: 'Gorilla Encounters', text: 'Gorilla trekking trips.', href: '/safari/gorilla-encounters-gorilla-trekking-761c65ea' },
+  { name: 'Brovad Tours and Travel', text: 'Uganda gorilla tours.', href: '/safari/brovad-tours-and-travel-uganda-gorilla-tours-822eff45' },
+]
+
 const d = {
-  "vendors": [
-    {
-      "name": "Umurage Eco Safaris",
-      "text": "Gorilla trekking and day tours in Rwanda.",
-      "href": "/safari/umurage-eco-safaris-rwanda-gorilla-trekking-and-day-tours-309ea479"
-    },
-    {
-      "name": "Gorilla Encounters",
-      "text": "Gorilla trekking trips.",
-      "href": "/safari/gorilla-encounters-gorilla-trekking-761c65ea"
-    },
-    {
-      "name": "Brovad Tours and Travel",
-      "text": "Uganda gorilla tours.",
-      "href": "/safari/brovad-tours-and-travel-uganda-gorilla-tours-822eff45"
-    }
-  ],
-  "name": "Volcanoes National Park, Rwanda",
-  "shortName": "Volcanoes National Park",
   "intro": "Volcanoes National Park is where Rwanda’s mountain gorillas live, on the forested slopes of the Virunga volcanoes close to the Congolese and Ugandan borders. It is the country’s top attraction and one of the best places in the world to see mountain gorillas.",
-  "heroImage": "https://images.unsplash.com/photo-1792767521325-c31b323d29f6?q=80&w=1600&auto=format&fit=crop",
-  "heroAlt": "A mountain gorilla in Volcanoes National Park, Rwanda",
   "facts": [
     {
       "icon": "📍",
@@ -55,7 +73,7 @@ const d = {
     {
       "icon": "🎟️",
       "title": "Permit",
-      "value": "US$1,500 per person per trek for foreign non-residents"
+      "value": "USD 1,500 per person per trek for visitors from outside Africa"
     },
     {
       "icon": "⏱️",
@@ -74,7 +92,7 @@ const d = {
     }
   ],
   "why": [
-    "There are few wildlife experiences like sitting an arm’s length from a wild mountain gorilla family: silverbacks resting, mothers carrying babies, young gorillas playing. Volcanoes National Park makes this possible with careful rules that protect the animals and fund conservation.",
+    "There are few wildlife experiences like watching a wild mountain gorilla family up close: silverbacks resting, mothers carrying babies, young gorillas playing. Volcanoes National Park makes this possible with careful rules that protect the animals and fund conservation.",
     "Getting here is easy. Kigali is about three hours away by road, Musanze town has hotels and restaurants, and the park headquarters at Kinigi is a short drive from town. You can do a gorilla trek in a trip as short as three days.",
     "The park is also beautiful in its own right, with five volcanoes rising above bamboo forest and farmland, and a network of lava tubes at the Musanze Caves nearby."
   ],
@@ -83,53 +101,34 @@ const d = {
     {
       "icon": "🦍",
       "title": "Gorilla trekking",
-      "text": "Groups of up to eight visitors are assigned to a gorilla family at the Kinigi briefing. Trekking starts early, takes from about 2 to 7 hours depending on where the gorillas have moved, and ends with an hour of viewing time. The permit includes park entry and ranger support.",
-      "color": "green"
+      "text": "Groups of up to eight visitors are assigned to a gorilla family at the Kinigi briefing. Trekking starts early, takes from about 2 to 7 hours depending on where the gorillas have moved, and ends with an hour of viewing time. The permit includes park entry and ranger support."
     },
     {
       "icon": "🕳️",
       "title": "Musanze Caves",
-      "text": "A network of lava tubes about 2 km long near the park entrance, formed by ancient volcanic activity.",
-      "color": "amber"
+      "text": "A network of lava tubes about 2 km long near the park entrance, formed by ancient volcanic activity."
     },
     {
       "icon": "🌋",
       "title": "Volcano hikes",
-      "text": "Guided hikes lead up the Virunga volcanoes to crater lakes and summits. Ask your operator about which hikes are on offer.",
-      "color": "amber"
+      "text": "Hike with a guide to the crater lake on Mount Bisoke, or to the place where Dian Fossey worked and is buried. Each hike costs about USD 75."
     },
     {
       "icon": "🥁",
       "title": "Cultural visits",
-      "text": "Community experiences near the park share local music, crafts and farming life.",
-      "color": "blue"
+      "text": "Community experiences near the park share local music, crafts and farming life."
     },
     {
       "icon": "🎉",
       "title": "Kwita Izina",
-      "text": "Rwanda’s annual gorilla-naming ceremony celebrates conservation through music, culture and community involvement.",
-      "color": "green"
+      "text": "Rwanda’s annual gorilla-naming ceremony celebrates conservation through music, culture and community involvement."
     },
     {
       "icon": "🏨",
       "title": "Lodge life",
-      "text": "Many lodges look straight onto the volcanoes, so even a rest day has a view.",
-      "color": "blue"
+      "text": "Many lodges look straight onto the volcanoes, so even a rest day has a view."
     }
   ],
-  "photos": [
-    {
-      "src": "https://images.unsplash.com/photo-1792767521325-c31b323d29f6?q=80&w=800&auto=format&fit=crop",
-      "alt": "A mountain gorilla in Volcanoes National Park",
-      "caption": "A mountain gorilla in Volcanoes National Park"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1605559911928-e03606ea0dc0?q=80&w=800&auto=format&fit=crop",
-      "alt": "A gorilla lying on green grass in Rwanda",
-      "caption": "A gorilla resting on the grass"
-    }
-  ],
-  "highlightsTitle": "What You Can See",
   "highlightsIntro": "Gorillas, volcanoes and forest within a short drive of each other.",
   "highlights": [
     {
@@ -150,7 +149,7 @@ const d = {
     {
       "icon": "🐒",
       "title": "Golden monkeys",
-      "text": "Ask your operator about golden monkey tracking in the park."
+      "text": "Lively golden monkeys live in the bamboo. Tracking costs about USD 100."
     },
     {
       "icon": "🕳️",
@@ -271,7 +270,7 @@ const d = {
   "faqs": [
     {
       "q": "How much is the gorilla permit?",
-      "a": "US$1,500 per person per trek for foreign non-residents. Special rates exist for some local and regional visitors, so ask the Rwanda Development Board."
+      "a": "USD 1,500 per person per trek for visitors from outside Africa. From November to May a 30% offer brings it to about USD 1,050. Nights in Akagera or Nyungwe may be required, so ask your operator for the current conditions."
     },
     {
       "q": "How long do I spend with the gorillas?",
@@ -325,454 +324,328 @@ const d = {
 }
 
 export default function Page() {
+  const faqSchema = buildFAQSchema(d.faqs.map((f) => ({ question: f.q, answer: f.a })))
+
   return (
-    <main className="min-h-screen bg-stone-50">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
-        {d.heroImage && (
-          <div className="absolute inset-0">
-            <img
-              src={d.heroImage}
-              alt={d.heroAlt}
-              className="h-full w-full object-cover opacity-40"
-            />
-          </div>
-        )}
+    <main className="min-h-screen bg-orange-50 text-gray-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
 
-        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
-          <div className="max-w-4xl">
-            <Link
-              href="/guides/rwanda"
-              className="text-sm font-semibold text-amber-300 hover:underline"
-            >
-              ← Rwanda Travel Guide
-            </Link>
-
-            <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
-              Rwanda Destination Guide
-            </p>
-
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
-              {d.name}
-            </h1>
-
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50 sm:text-xl">
-              {d.intro}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#plan"
-                className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
-              >
-                Plan this trip
-              </a>
-              <a
-                href="#faq"
-                className="rounded-xl border border-white/30 px-6 py-3 font-semibold hover:bg-white/10"
-              >
-                Common questions
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-6xl px-6 py-12">
-        {/* Information status */}
-        <div className="mb-12 rounded-2xl border border-green-200 bg-green-50 p-6">
-          <p className="text-sm leading-6 text-green-900">
-            <strong>Information status:</strong> Fees, flight schedules, camp
-            openings and access conditions change. Use this page for planning,
-            and confirm current details with your operator and the park
-            authority before you travel.
+      {/* Banner */}
+      <HeroSlider slides={SLIDES}>
+        <div className="mx-auto w-full max-w-7xl px-6 pb-8 pt-32">
+          <Link href="/guides/rwanda" className="text-sm font-semibold text-amber-300 hover:underline">
+            ← Rwanda Travel Guide
+          </Link>
+          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+            🇷🇼 Volcanoes National Park
           </p>
+          <h1 className="mt-3 text-5xl font-extrabold tracking-tight sm:text-7xl">Gorilla Trekking in Rwanda</h1>
+          <p className="mt-5 max-w-3xl text-lg font-medium leading-8 text-white sm:text-xl">
+            Walk through the bamboo with a ranger and spend one hour with a wild mountain gorilla
+            family, about three hours from Kigali.
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#trips-stays"
+              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 shadow-lg hover:bg-amber-300"
+            >
+              See Trips & Stays
+            </a>
+            <a
+              href="#permit"
+              className="rounded-xl border border-white/50 bg-white/15 px-6 py-3 text-center font-semibold hover:bg-white/25"
+            >
+              Permit prices
+            </a>
+          </div>
         </div>
+      </HeroSlider>
 
-        {d.notice && (
-          <div className="mb-12 rounded-2xl border border-amber-300 bg-amber-50 p-6">
-            <h2 className="text-lg font-bold text-amber-900">
-              Check current conditions before you plan
-            </h2>
-            <p className="mt-2 leading-7 text-amber-900">{d.notice}</p>
-          </div>
-        )}
+      {/* Trips, stays and trip request, near the top */}
+      <div id="trips-stays" className="scroll-mt-16 pt-10">
+        <GuideTripCta country="Rwanda" links={d.links} wide />
+      </div>
 
-        {/* At a glance */}
-        <section className="mb-14">
-          <SectionHeading icon="📌" title={`${d.name} at a Glance`} />
+      {/* Permit prices */}
+      <Band id="permit" colors="from-amber-400 via-orange-500 to-rose-600">
+        <BandTitle title="🎟️ What the gorilla permit costs" text="For visitors from outside Africa. Transport, room and tips are extra." />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {FEES.map((f) => (
+            <div key={f.park} className="rounded-3xl bg-white p-6 text-gray-900 shadow-lg">
+              <h3 className="font-bold">{f.park}</h3>
+              <p className="mt-2 text-2xl font-extrabold text-orange-700">{f.usd}</p>
+              <p className="mt-2 leading-6 text-gray-800">{f.note}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-lg font-semibold [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">
+          Permits are limited each day. Book early for June to September and December to February.
+        </p>
+      </Band>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {d.facts.map((f) => (
-              <FactCard key={f.title} icon={f.icon} title={f.title} value={f.value} />
-            ))}
-          </div>
-        </section>
+      {/* At a glance */}
+      <Section title="📌 The park at a glance" label="bg-amber-600">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {d.facts.map((f, i) => (
+            <div key={f.title} className={`rounded-2xl p-5 ${TINTS[i % TINTS.length]}`}>
+              <div className="text-3xl">{f.icon}</div>
+              <h3 className="mt-3 font-extrabold">{f.title}</h3>
+              <p className="mt-1 leading-6 text-gray-800">{f.value}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
 
-        {/* Why visit */}
-        <section className="mb-14">
-          <SectionHeading icon="🌍" title={`Why Visit ${d.shortName}`} />
-
-          <div className="mt-6 space-y-5 text-lg leading-8 text-gray-700">
+      {/* Why visit */}
+      <Section title="🌍 Why come here" label="bg-rose-600">
+        <div className="mt-6 grid items-center gap-8 lg:grid-cols-2">
+          <div className="space-y-5 text-lg leading-8 text-gray-800">
+            <p className="font-semibold">{d.intro}</p>
             {d.why.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
           </div>
-        </section>
-
-        {/* What to do */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🧭"
-            title="What to Do"
-            description={d.activitiesIntro}
+          <img
+            src={photo('photo-1722291731448-3afe029611a6', 1200)}
+            alt="A mountain gorilla in a field of grass in Rwanda"
+            loading="lazy"
+            className="h-80 w-full rounded-3xl object-cover shadow-lg saturate-[1.2] lg:h-full"
           />
+        </div>
+      </Section>
 
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {d.activities.map((a) => (
-              <InfoCard
-                key={a.title}
-                icon={a.icon}
-                title={a.title}
-                text={a.text}
-                color={a.color}
-              />
-            ))}
-          </div>
-        </section>
+      {/* What to do */}
+      <Band id="things-to-do" colors="from-sky-600 via-cyan-600 to-teal-600">
+        <BandTitle title="🧭 What to do" text={d.activitiesIntro} />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {d.activities.map((a) => (
+            <WhiteCard key={a.title} icon={a.icon} title={a.title} text={a.text} />
+          ))}
+        </div>
+      </Band>
 
-        {/* Photos */}
-        {d.photos.length > 0 && (
-          <section className="mb-14">
-            <SectionHeading icon="📸" title={`${d.shortName} in Pictures`} />
-
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {d.photos.map((p) => (
-                <PhotoCard key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
-              ))}
+      {/* Highlights */}
+      <Section title="🌋 What you can see" label="bg-violet-600" text={d.highlightsIntro}>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {d.highlights.map((h, i) => (
+            <div key={h.title} className={`rounded-2xl p-6 ${TINTS[i % TINTS.length]}`}>
+              <div className="text-3xl">{h.icon}</div>
+              <h3 className="mt-3 text-lg font-extrabold">{h.title}</h3>
+              <p className="mt-2 leading-7 text-gray-800">{h.text}</p>
             </div>
-          </section>
-        )}
+          ))}
+        </div>
+      </Section>
 
-        {/* Highlights */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🦁"
-            title={d.highlightsTitle}
-            description={d.highlightsIntro}
-          />
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {d.highlights.map((h) => (
-              <div
-                key={h.title}
-                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
-              >
-                <div className="text-2xl">{h.icon}</div>
-                <h3 className="mt-3 font-bold text-gray-900">{h.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600">{h.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Seasons */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🗓️"
-            title="Best Time to Visit"
-            description={d.seasonsIntro}
-          />
-
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {d.seasons.map((s) => (
-              <div
-                key={s.months}
-                className="rounded-2xl border border-amber-200 bg-amber-50 p-5"
-              >
-                <p className="text-sm font-bold uppercase tracking-wide text-amber-800">
-                  {s.months}
-                </p>
-                <h3 className="mt-1 text-lg font-bold text-gray-900">{s.title}</h3>
-                <p className="mt-2 leading-7 text-gray-700">{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Getting there */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🚙"
-            title="How to Get There"
-            description={d.gettingIntro}
-          />
-
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {d.getting.map((g) => (
-              <InfoCard
-                key={g.title}
-                icon={g.icon}
-                title={g.title}
-                text={g.text}
-                color="blue"
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Itineraries */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🗺️"
-            title="Sample Itineraries"
-            description="Ideas to adapt with your operator. Flight days and weather can change the order."
-          />
-
-          <div className="mt-6 grid gap-5 lg:grid-cols-3">
-            {d.itineraries.map((it) => (
-              <div
-                key={it.title}
-                className="rounded-2xl border border-green-200 bg-white p-6 shadow-sm"
-              >
-                <h3 className="text-xl font-bold text-gray-900">{it.title}</h3>
-                <p className="mt-1 text-sm text-gray-500">{it.sub}</p>
-                <ol className="mt-4 space-y-3">
-                  {it.days.map((day, i) => (
-                    <li key={day} className="flex gap-3 text-sm leading-6 text-gray-700">
-                      <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-green-700 text-xs font-bold text-white">
-                        {i + 1}
-                      </span>
-                      <span>{day}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Where to stay */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🏕️"
-            title="Where to Stay"
-            description={d.stayIntro}
-          />
-
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {d.stay.map((s) => (
-              <InfoCard
-                key={s.title}
-                icon={s.icon}
-                title={s.title}
-                text={s.text}
-                color="green"
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Health and packing */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🎒"
-            title="Health, Safety and Packing"
-            description="Simple preparation that makes the trip easier."
-          />
-
-          <div className="mt-6 rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
-            <ul className="space-y-3">
-              {d.prep.map((t) => (
-                <li key={t} className="flex gap-3 leading-7 text-gray-700">
-                  <span className="text-green-700">✔</span>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" className="mb-14">
-          <SectionHeading icon="❓" title="Common Questions" />
-
-          <div className="mt-6 space-y-3">
-            {d.faqs.map((f) => (
-              <details
-                key={f.q}
-                className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
-              >
-                <summary className="cursor-pointer list-none font-semibold text-gray-900">
-                  {f.q}
-                </summary>
-                <p className="mt-3 leading-7 text-gray-700">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        {/* Plan CTA */}
-        <section
-          id="plan"
-          className="mb-14 rounded-3xl bg-green-950 p-8 text-white sm:p-10"
-        >
-          <p className="text-sm font-bold uppercase tracking-widest text-amber-300">
-            Plan your trip
-          </p>
-
-          <h2 className="mt-2 text-3xl font-bold">
-            Ready to plan {d.shortName}?
-          </h2>
-
-          <p className="mt-4 max-w-3xl leading-7 text-green-100">
-            Compare tourism businesses on OSARE and send an enquiry on
-            WhatsApp. Tell them your dates and how many days you have, and ask
-            for current park fees and transfer prices.
-          </p>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/safari"
-              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
-            >
-              Find Travel Providers
-            </Link>
-
-            <Link
-              href="/guides/rwanda"
-              className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
-            >
-              Rwanda Travel Guide
-            </Link>
-          </div>
-        </section>
-
-        {/* Related */}
-        <section className="mb-14">
-          <SectionHeading icon="🔗" title="Explore More" />
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {d.related.map((r) => (
-              <Link
-                key={r.href}
-                href={r.href}
-                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-              >
-                <h3 className="font-bold text-green-800">{r.label}</h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600">{r.text}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {d.vendors && d.vendors.length > 0 && (
-          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
-            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
-              Book this trek with a vendor on OSARE
-            </h2>
-            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
-              These vendors list this kind of trip. Open a listing to see the
-              details and send an enquiry.
-            </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {d.vendors.map((v) => (
-                <Link
-                  key={v.href}
-                  href={v.href}
-                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                >
-                  <h3 className="font-bold text-gray-900">{v.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
-                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <GuideTripCta country="Rwanda" links={d.links} />
-
-        <section className="border-t pt-8">
+      {/* Big photo */}
+      <section className="relative isolate flex min-h-[70vh] items-end overflow-hidden bg-green-950 text-white">
+        <img
+          src={photo('photo-1722293104193-0f8a6cffd7f6', 1800)}
+          alt="A young mountain gorilla on a green slope in Rwanda"
+          loading="lazy"
+          className="absolute inset-0 -z-10 h-full w-full object-cover saturate-[1.2]"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#064e3b]/90 via-[#064e3b]/20 to-transparent" />
+        <div className="mx-auto w-full max-w-7xl px-6 py-12">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">One hour, once found</p>
+          <h2 className="mt-2 text-3xl font-extrabold sm:text-5xl">The hour you will talk about for years</h2>
           <Link
-            href="/guides/rwanda"
-            className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
+            href="/request-a-trip?destination=Rwanda"
+            className="mt-6 inline-block rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
           >
-            ← Back to Rwanda Travel Guide
+            Request a gorilla trip
           </Link>
-        </section>
-      </div>
+        </div>
+      </section>
+
+      {/* Seasons */}
+      <Section title="🗓️ Best time to visit" label="bg-orange-600" text={d.seasonsIntro}>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {d.seasons.map((x, i) => (
+            <div key={x.months} className={`rounded-2xl p-6 ${TINTS[i % TINTS.length]}`}>
+              <p className="font-extrabold">{x.months}</p>
+              <h3 className="mt-1 text-lg font-bold">{x.title}</h3>
+              <p className="mt-2 leading-7 text-gray-800">{x.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Itineraries */}
+      <Band id="itineraries" colors="from-emerald-700 via-green-600 to-lime-700">
+        <BandTitle
+          title="🗺️ Sample itineraries"
+          text="Ideas to adapt with your operator. Flight days and weather can change the order."
+        />
+        <div className="mt-8 grid items-start gap-5 lg:grid-cols-3">
+          {d.itineraries.map((it) => (
+            <div key={it.title} className="rounded-3xl bg-white p-6 text-gray-900 shadow-lg">
+              <h3 className="text-xl font-extrabold">{it.title}</h3>
+              <p className="mt-1 font-bold text-orange-700">{it.sub}</p>
+              <ol className="mt-4 space-y-3">
+                {it.days.map((day, i) => (
+                  <li key={day} className="flex gap-3 leading-6 text-gray-800">
+                    <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-emerald-700 text-xs font-bold text-white">
+                      {i + 1}
+                    </span>
+                    <span>{day}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </Band>
+
+      {/* Getting there */}
+      <Section title="🚙 How to get there" label="bg-sky-700" text={d.gettingIntro}>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {d.getting.map((g, i) => (
+            <div key={g.title} className={`rounded-2xl p-6 ${TINTS[(i + 1) % TINTS.length]}`}>
+              <div className="text-3xl">{g.icon}</div>
+              <h3 className="mt-3 text-lg font-extrabold">{g.title}</h3>
+              <p className="mt-2 leading-7 text-gray-800">{g.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Where to stay */}
+      <Section title="🏕️ Where to stay" label="bg-emerald-700" text={d.stayIntro}>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {d.stay.map((x, i) => (
+            <div key={x.title} className={`rounded-2xl p-6 ${TINTS[(i + 2) % TINTS.length]}`}>
+              <div className="text-3xl">{x.icon}</div>
+              <h3 className="mt-3 text-lg font-extrabold">{x.title}</h3>
+              <p className="mt-2 leading-7 text-gray-800">{x.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Packing */}
+      <Section title="🎒 Packing and preparation" label="bg-amber-600">
+        <ul className="mt-6 grid gap-3 rounded-3xl bg-amber-100 p-6 sm:grid-cols-2">
+          {d.prep.map((t) => (
+            <li key={t} className="flex gap-3 leading-7 text-gray-800">
+              <span className="font-bold text-emerald-700">✔</span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Questions */}
+      <Section id="faq" title="❓ Common questions" label="bg-violet-600">
+        <div className="mt-6 space-y-3">
+          {d.faqs.map((f) => (
+            <details key={f.q} className="rounded-2xl bg-violet-100 p-5">
+              <summary className="cursor-pointer font-bold">{f.q}</summary>
+              <p className="mt-3 leading-7 text-gray-800">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </Section>
+
+      {/* Compare with Uganda and read on */}
+      <Section title="🦍 Compare and read on" label="bg-emerald-700" text="A gorilla permit in Uganda costs USD 800. These operators run gorilla trips there.">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {UGANDA.map((u) => (
+            <Link key={u.href} href={u.href} className="rounded-2xl bg-amber-200 p-6 transition hover:-translate-y-1">
+              <h3 className="text-lg font-extrabold">{u.name}</h3>
+              <p className="mt-1 text-gray-800">{u.text}</p>
+              <p className="mt-3 font-bold text-emerald-800">View offer →</p>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {d.related.map((r, i) => (
+            <Link key={r.href} href={r.href} className={`rounded-2xl p-6 transition hover:-translate-y-1 ${TINTS[(i + 1) % TINTS.length]}`}>
+              <h3 className="font-extrabold">{r.label}</h3>
+              <p className="mt-1 leading-6 text-gray-800">{r.text}</p>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      {/* All photos */}
+      <Band id="photos" colors="from-violet-700 via-fuchsia-700 to-orange-600">
+        <BandTitle title="📸 Gorilla country in pictures" text="Slide to see them all." />
+        <div className="mt-8">
+          <SwipeStrip label="Rwanda gorilla photos">
+            {GALLERY.map((p) => (
+              <figure key={p.id} className="w-full overflow-hidden rounded-3xl bg-white text-gray-900 shadow-lg">
+                <img
+                  src={photo(p.id, 900)}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover saturate-[1.2]"
+                />
+                <figcaption className="p-4 font-bold">{p.caption}</figcaption>
+              </figure>
+            ))}
+          </SwipeStrip>
+        </div>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link
+            href="/request-a-trip?destination=Rwanda"
+            className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
+          >
+            Request a gorilla trip
+          </Link>
+          <Link
+            href="/guides"
+            className="rounded-xl border border-white/50 bg-white/15 px-6 py-3 text-center font-semibold hover:bg-white/25"
+          >
+            More travel guides
+          </Link>
+        </div>
+      </Band>
     </main>
   )
 }
 
-function SectionHeading({ icon, title, description }) {
+// Soft colours for the small cards.
+const TINTS = ['bg-amber-200', 'bg-sky-200', 'bg-rose-200', 'bg-emerald-200']
+
+function Band({ id, colors, children }) {
   return (
-    <div>
-      <div className="flex items-center gap-3">
-        <span className="text-3xl">{icon}</span>
+    <section id={id} className={`scroll-mt-16 bg-gradient-to-br text-white ${colors}`}>
+      <div className="mx-auto max-w-7xl px-6 py-14">{children}</div>
+    </section>
+  )
+}
 
-        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-          {title}
-        </h2>
-      </div>
-
-      {description && (
-        <p className="mt-3 max-w-3xl leading-7 text-gray-600">
-          {description}
-        </p>
-      )}
+function BandTitle({ title, text }) {
+  return (
+    <div className="[text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">
+      <h2 className="text-3xl font-extrabold sm:text-4xl">{title}</h2>
+      {text ? <p className="mt-3 max-w-3xl text-lg font-semibold">{text}</p> : null}
     </div>
   )
 }
 
-function FactCard({ icon, title, value }) {
+function Section({ id, title, label, text, children }) {
   return (
-    <div className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <div className="text-3xl">{icon}</div>
-
-      <h3 className="mt-4 font-semibold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-gray-600">{value}</p>
-    </div>
+    <section id={id} className="mx-auto max-w-7xl scroll-mt-16 px-6 py-10">
+      <h2 className={`inline-block rounded-xl px-5 py-2 text-xl font-extrabold text-white shadow sm:text-3xl ${label}`}>
+        {title}
+      </h2>
+      {text ? <p className="mt-4 max-w-3xl text-lg leading-8 text-gray-800">{text}</p> : null}
+      {children}
+    </section>
   )
 }
 
-function InfoCard({ icon, title, text, color }) {
-  const colors = {
-    green: 'border-green-200 bg-green-50',
-    amber: 'border-amber-200 bg-amber-50',
-    blue: 'border-sky-200 bg-sky-50',
-    red: 'border-red-200 bg-red-50',
-    purple: 'border-purple-200 bg-purple-50',
-  }
-
+function WhiteCard({ icon, title, text }) {
   return (
-    <article
-      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${
-        colors[color] || colors.green
-      }`}
-    >
+    <article className="rounded-3xl bg-white p-6 text-gray-900 shadow-lg">
       <div className="text-3xl">{icon}</div>
-
-      <h3 className="mt-4 text-xl font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-3 leading-7 text-gray-700">{text}</p>
+      <h3 className="mt-3 text-xl font-extrabold">{title}</h3>
+      <p className="mt-2 leading-7 text-gray-800">{text}</p>
     </article>
-  )
-}
-
-function PhotoCard({ src, alt, caption }) {
-  return (
-    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div className="aspect-[4/3] overflow-hidden">
-        <img
-          src={src}
-          alt={alt}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
-      </div>
-      <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
-    </div>
   )
 }
