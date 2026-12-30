@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import GuideTripCta from '../GuideTripCta'
+import { HeroSlider, SwipeStrip } from '@/components/PhotoSlider'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
@@ -8,12 +9,42 @@ export const metadata = buildMetadata({
   path: '/guides/sudan',
 })
 
+const photo = (id, width) => `https://images.unsplash.com/${id}?q=80&w=${width}&auto=format&fit=crop`
+
+// Banner photos at the top. They change by themselves.
+const SLIDES = [
+  { id: 'photo-1685677821127-169deb7fb349', alt: 'The Nubian pyramids of Meroë in the Sudanese desert', caption: 'Meroë pyramids', href: '/guides/sudan/meroe-pyramids' },
+  { id: 'photo-1581011277401-9f2953225051', alt: 'Table coral in clear blue water in the Red Sea', caption: 'Red Sea', href: '/guides/sudan/red-sea-diving-port-sudan' },
+  { id: 'photo-1633215357805-310e47d9c72e', alt: 'People riding camels across the Sudanese desert', caption: 'Camels in the desert' },
+  { id: 'photo-1764685761992-a6bfb9f241ef', alt: 'Ancient pyramids rising from the desert in northern Sudan', caption: 'Northern Sudan', href: '/guides/sudan/jebel-barkal-karima' },
+  { id: 'photo-1620487792776-a257eb0c5f2c', alt: 'A boat at Tuti Island on the Nile in Khartoum', caption: 'Tuti Island, Khartoum', href: '/guides/sudan/khartoum-nile-confluence' },
+].map((p) => ({ ...p, src: photo(p.id, 1800) }))
+
+// The four Sudan guides, shown near the top.
+const PLACES = [
+  { id: 'photo-1572797014531-848668d68478', alt: 'Ancient stone pyramids in the Meroë desert', href: '/guides/sudan/meroe-pyramids', title: 'Meroë Pyramids', text: 'More than 200 pyramids in the open desert.', label: 'bg-amber-500' },
+  { id: 'photo-1764685762021-35a8cc910c6b', alt: 'Ancient stone ruins with tall pillars', href: '/guides/sudan/jebel-barkal-karima', title: 'Jebel Barkal & Karima', text: 'The sacred mountain, temples and royal pyramids.', label: 'bg-rose-600' },
+  { id: 'photo-1620487792776-a257eb0c5f2c', alt: 'A boat on Tuti Island, Khartoum', href: '/guides/sudan/khartoum-nile-confluence', title: 'Khartoum & the Nile', text: 'Where the Blue and White Nile meet.', label: 'bg-emerald-600' },
+  { id: 'photo-1581011277401-9f2953225051', alt: 'Table coral in clear blue water in the Red Sea', href: '/guides/sudan/red-sea-diving-port-sudan', title: 'Red Sea & Port Sudan', text: 'Coral reefs, diving and old Suakin.', label: 'bg-sky-600' },
+]
+
+// All photos, shown as a row to slide at the bottom.
+const GALLERY = [
+  { id: 'photo-1685677821127-169deb7fb349', alt: 'The Nubian pyramids of Meroë, Sudan', caption: 'The pyramids of Meroë' },
+  { id: 'photo-1591861597881-ccd8bb6053b6', alt: 'Small fish above a vibrant coral reef in the Red Sea', caption: 'Red Sea reef life' },
+  { id: 'photo-1764685762015-64e977de2be6', alt: 'Ancient stone lion statues in a desert landscape', caption: 'Stone lions in the desert' },
+  { id: 'photo-1633215357805-310e47d9c72e', alt: 'People riding camels across the Sudanese desert', caption: 'Camels in the desert' },
+  { id: 'photo-1705676112042-4fb11cade8d4', alt: 'An aerial view of a desert town with a mountain in the background', caption: 'Desert town and mountain' },
+  { id: 'photo-1620487792776-a257eb0c5f2c', alt: 'A boat on Tuti Island, Khartoum', caption: 'Tuti Island, Khartoum' },
+  { id: 'photo-1764685761993-4bbb0cf4ba49', alt: 'Ancient pyramids in a vast desert landscape', caption: 'Pyramids in the open desert' },
+  { id: 'photo-1764685762021-35a8cc910c6b', alt: 'Ancient stone ruins with tall pillars', caption: 'Temple pillars' },
+  { id: 'photo-1572797014531-848668d68478', alt: 'Ancient stone pyramids in the Meroë desert', caption: 'Meroë desert' },
+  { id: 'photo-1581011277401-9f2953225051', alt: 'Table coral in clear blue water in the Red Sea', caption: 'Table coral, Red Sea' },
+  { id: 'photo-1764685761992-a6bfb9f241ef', alt: 'Ancient pyramids rising from a sandy desert landscape', caption: 'Pyramids at the edge of the sand' },
+]
+
 const d = {
-  "name": "Sudan",
-  "shortName": "Sudan",
   "intro": "Sudan is the home of ancient Kush, with more pyramids than Egypt, a sacred mountain at Jebel Barkal, the meeting of the Blue and White Nile at Khartoum and coral reefs on the Red Sea. For history travellers it is one of the least crowded and most rewarding countries in Africa.",
-  "heroImage": "https://images.unsplash.com/photo-1685677821127-169deb7fb349?q=80&w=1600&auto=format&fit=crop",
-  "heroAlt": "The Nubian pyramids of Meroë in the Sudanese desert",
   "facts": [
     {
       "icon": "📍",
@@ -66,63 +97,34 @@ const d = {
     {
       "icon": "🔺",
       "title": "Meroë pyramids",
-      "text": "Walk among more than 200 pyramids on the east bank of the Nile, with the best light at sunrise and sunset.",
-      "color": "amber"
+      "text": "Walk among more than 200 pyramids on the east bank of the Nile, with the best light at sunrise and sunset."
     },
     {
       "icon": "⛰️",
       "title": "Jebel Barkal",
-      "text": "Climb the sacred sandstone butte beside Karima and visit the pyramids and temples at its foot.",
-      "color": "green"
+      "text": "Climb the sacred sandstone butte beside Karima and visit the pyramids and temples at its foot."
     },
     {
       "icon": "🌊",
       "title": "Where the Niles meet",
-      "text": "See the Blue and White Nile join at Khartoum and visit Tuti Island.",
-      "color": "blue"
+      "text": "See the Blue and White Nile join at Khartoum and visit Tuti Island."
     },
     {
       "icon": "🤿",
       "title": "Red Sea diving",
-      "text": "Dive Sanganeb Atoll and other reefs off Port Sudan.",
-      "color": "blue"
+      "text": "Dive Sanganeb Atoll and other reefs off Port Sudan."
     },
     {
       "icon": "🏛️",
       "title": "Ancient cities",
-      "text": "Visit Naqa, Musawwarat es-Sufra and Kerma, the great Kushite sites.",
-      "color": "amber"
+      "text": "Visit Naqa, Musawwarat es-Sufra and Kerma, the great Kushite sites."
     },
     {
       "icon": "🐪",
       "title": "Desert and camels",
-      "text": "Ride across the Nubian desert and sleep under the stars.",
-      "color": "green"
+      "text": "Ride across the Nubian desert and sleep under the stars."
     }
   ],
-  "photos": [
-    {
-      "src": "https://images.unsplash.com/photo-1685677821127-169deb7fb349?q=80&w=800&auto=format&fit=crop",
-      "alt": "The Nubian pyramids of Meroë, Sudan",
-      "caption": "The pyramids of Meroë"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1572797014531-848668d68478?q=80&w=800&auto=format&fit=crop",
-      "alt": "Ancient stone pyramids in the Meroë desert",
-      "caption": "Pyramids in the Meroë desert"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1633215357805-310e47d9c72e?q=80&w=800&auto=format&fit=crop",
-      "alt": "People riding camels across the Sudanese desert",
-      "caption": "Camels in the desert"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1620487792776-a257eb0c5f2c?q=80&w=800&auto=format&fit=crop",
-      "alt": "A boat on Tuti Island, Khartoum",
-      "caption": "Tuti Island, Khartoum"
-    }
-  ],
-  "highlightsTitle": "Top Places",
   "highlightsIntro": "The destinations most visitors include.",
   "highlights": [
     {
@@ -184,7 +186,7 @@ const d = {
     {
       "icon": "✈️",
       "title": "By air",
-      "text": "Flights reach Khartoum and Port Sudan, with regional connections from Cairo, Addis Ababa, Doha and the Gulf."
+      "text": "Khartoum airport reopened to scheduled flights in 2026, and Port Sudan is the other main airport. Routes change often, so check the timetable with the airline before you book."
     },
     {
       "icon": "🛂",
@@ -296,480 +298,343 @@ const d = {
       "a": "It is sensible to check with your operator for the latest on routes and permits before you go."
     }
   ],
-  "related": [
-    {
-      "href": "/guides/sudan/meroe-pyramids",
-      "label": "Meroë Pyramids",
-      "text": "The largest group of pyramids in the world."
-    },
-    {
-      "href": "/guides/sudan/jebel-barkal-karima",
-      "label": "Jebel Barkal & Karima",
-      "text": "The sacred mountain and royal pyramids."
-    },
-    {
-      "href": "/guides/sudan/khartoum-nile-confluence",
-      "label": "Khartoum & the Nile",
-      "text": "Where the Blue and White Nile meet."
-    },
-    {
-      "href": "/guides/sudan/red-sea-diving-port-sudan",
-      "label": "Red Sea & Port Sudan",
-      "text": "Coral reefs, diving and Suakin."
-    }
-  ],
   "links": []
 }
 
 export default function Page() {
   return (
-    <main className="min-h-screen bg-stone-50">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
-        {d.heroImage && (
-          <div className="absolute inset-0">
-            <img
-              src={d.heroImage}
-              alt={d.heroAlt}
-              className="h-full w-full object-cover opacity-40"
-            />
-          </div>
-        )}
-
-        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
-          <div className="max-w-4xl">
-            <Link
-              href="/guides"
-              className="text-sm font-semibold text-amber-300 hover:underline"
+    <main className="min-h-screen bg-orange-50 text-gray-900">
+      {/* Banner */}
+      <HeroSlider slides={SLIDES}>
+        <div className="mx-auto w-full max-w-7xl px-6 pb-8 pt-32">
+          <Link href="/guides" className="text-sm font-semibold text-amber-300 hover:underline">
+            ← Travel Guides
+          </Link>
+          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+            🇸🇩 Land of the Black Pharaohs
+          </p>
+          <h1 className="mt-3 text-5xl font-extrabold tracking-tight sm:text-7xl">Sudan Travel Guide</h1>
+          <p className="mt-5 max-w-3xl text-lg font-medium leading-8 text-white sm:text-xl">
+            More pyramids than Egypt, a sacred mountain, the meeting of the two Niles and coral reefs
+            on the Red Sea.
+          </p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="#places"
+              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 shadow-lg hover:bg-amber-300"
             >
-              ← Travel Guides
+              See the top places
+            </a>
+            <a
+              href="#plan"
+              className="rounded-xl border border-white/50 bg-white/15 px-6 py-3 text-center font-semibold hover:bg-white/25"
+            >
+              Plan this trip
+            </a>
+          </div>
+        </div>
+      </HeroSlider>
+
+      {/* Top places, near the top */}
+      <Band id="places" colors="from-amber-400 via-orange-500 to-rose-600">
+        <BandTitle title="🔺 Top places in Sudan" text="Tap a photo to open the full guide." />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {PLACES.map((p) => (
+            <Link
+              key={p.href}
+              href={p.href}
+              className="group flex flex-col overflow-hidden rounded-3xl bg-white text-gray-900 shadow-lg transition hover:-translate-y-1"
+            >
+              <div className="aspect-[4/3] overflow-hidden">
+                <img
+                  src={photo(p.id, 900)}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover saturate-[1.2] transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="text-xl font-extrabold">{p.title}</h3>
+                <p className="mt-2 flex-1 leading-6 text-gray-700">{p.text}</p>
+                <span className={`mt-4 rounded-xl px-4 py-3 text-center font-bold text-white ${p.label}`}>
+                  Read the guide →
+                </span>
+              </div>
             </Link>
+          ))}
+        </div>
+      </Band>
 
-            <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
-              Sudan Travel Guide
-            </p>
-
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
-              {d.name}
-            </h1>
-
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50 sm:text-xl">
-              {d.intro}
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#plan"
-                className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
-              >
-                Plan this trip
-              </a>
-              <a
-                href="#faq"
-                className="rounded-xl border border-white/30 px-6 py-3 font-semibold hover:bg-white/10"
-              >
-                Common questions
-              </a>
-            </div>
+      {/* Trip request, near the top */}
+      <section id="plan" className="scroll-mt-16 bg-gradient-to-r from-emerald-800 to-green-600 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-10 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 className="text-3xl font-extrabold">Want to see Sudan?</h2>
+            <p className="mt-2 text-lg font-medium">Tell us what you want to see. Asking is free.</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/request-a-trip?destination=Sudan"
+              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
+            >
+              Request a Sudan trip
+            </Link>
+            <a
+              href={`https://wa.me/254758378729?text=${encodeURIComponent('Hello OSARE, I am planning a trip to Sudan.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-white/60 bg-white/15 px-6 py-3 text-center font-bold hover:bg-white/25"
+            >
+              Ask on WhatsApp
+            </a>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-6 py-12">
-        {/* Information status */}
-        <div className="mb-12 rounded-2xl border border-green-200 bg-green-50 p-6">
-          <p className="text-sm leading-6 text-green-900">
-            <strong>Information status:</strong> Fees, flight schedules, camp
-            openings and access conditions change. Use this page for planning,
-            and confirm current details with your operator and the park
-            authority before you travel.
-          </p>
+      {/* At a glance */}
+      <Section title="📌 Sudan at a glance" label="bg-amber-600">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {d.facts.map((f, i) => (
+            <div key={f.title} className={`rounded-2xl p-5 ${TINTS[i % TINTS.length]}`}>
+              <div className="text-3xl">{f.icon}</div>
+              <h3 className="mt-3 font-extrabold">{f.title}</h3>
+              <p className="mt-1 leading-6 text-gray-800">{f.value}</p>
+            </div>
+          ))}
         </div>
+      </Section>
 
-        {d.notice && (
-          <div className="mb-12 rounded-2xl border border-amber-300 bg-amber-50 p-6">
-            <h2 className="text-lg font-bold text-amber-900">
-              Check current conditions before you plan
-            </h2>
-            <p className="mt-2 leading-7 text-amber-900">{d.notice}</p>
-          </div>
-        )}
-
-        {/* At a glance */}
-        <section className="mb-14">
-          <SectionHeading icon="📌" title={`${d.name} at a Glance`} />
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {d.facts.map((f) => (
-              <FactCard key={f.title} icon={f.icon} title={f.title} value={f.value} />
-            ))}
-          </div>
-        </section>
-
-        {/* Why visit */}
-        <section className="mb-14">
-          <SectionHeading icon="🌍" title={`Why Visit ${d.shortName}`} />
-
-          <div className="mt-6 space-y-5 text-lg leading-8 text-gray-700">
+      {/* Why visit */}
+      <Section title="🌍 Why visit Sudan" label="bg-rose-600">
+        <div className="mt-6 grid items-center gap-8 lg:grid-cols-2">
+          <div className="space-y-5 text-lg leading-8 text-gray-800">
+            <p className="font-semibold">{d.intro}</p>
             {d.why.map((p) => (
               <p key={p.slice(0, 40)}>{p}</p>
             ))}
           </div>
-        </section>
-
-        {/* What to do */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🧭"
-            title="What to Do"
-            description={d.activitiesIntro}
+          <img
+            src={photo('photo-1633215357805-310e47d9c72e', 1200)}
+            alt="People riding camels across the Sudanese desert"
+            loading="lazy"
+            className="h-80 w-full rounded-3xl object-cover shadow-lg saturate-[1.2] lg:h-full"
           />
+        </div>
+      </Section>
 
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {d.activities.map((a) => (
-              <InfoCard
-                key={a.title}
-                icon={a.icon}
-                title={a.title}
-                text={a.text}
-                color={a.color}
-              />
-            ))}
-          </div>
-        </section>
+      {/* What to do */}
+      <Band id="things-to-do" colors="from-sky-600 via-cyan-600 to-teal-600">
+        <BandTitle title="🧭 What to do" text={d.activitiesIntro} />
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {d.activities.map((a) => (
+            <WhiteCard key={a.title} icon={a.icon} title={a.title} text={a.text} />
+          ))}
+        </div>
+      </Band>
 
-        {/* Photos */}
-        {d.photos.length > 0 && (
-          <section className="mb-14">
-            <SectionHeading icon="📸" title={`${d.shortName} in Pictures`} />
-
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {d.photos.map((p) => (
-                <PhotoCard key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
-              ))}
+      {/* Highlights */}
+      <Section title="🦁 Sights to include" label="bg-violet-600" text={d.highlightsIntro}>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {d.highlights.map((h, i) => (
+            <div key={h.title} className={`rounded-2xl p-6 ${TINTS[i % TINTS.length]}`}>
+              <div className="text-3xl">{h.icon}</div>
+              <h3 className="mt-3 text-lg font-extrabold">{h.title}</h3>
+              <p className="mt-2 leading-7 text-gray-800">{h.text}</p>
             </div>
-          </section>
-        )}
+          ))}
+        </div>
+      </Section>
 
-        {/* Highlights */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🦁"
-            title={d.highlightsTitle}
-            description={d.highlightsIntro}
-          />
+      {/* Big photo */}
+      <section className="relative isolate flex min-h-[60vh] items-end overflow-hidden bg-sky-900 text-white">
+        <img
+          src={photo('photo-1591861597881-ccd8bb6053b6', 1800)}
+          alt="Small fish above a vibrant coral reef in the Red Sea"
+          loading="lazy"
+          className="absolute inset-0 -z-10 h-full w-full object-cover saturate-[1.2]"
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0c4a6e]/90 via-[#0c4a6e]/25 to-transparent" />
+        <div className="mx-auto w-full max-w-7xl px-6 py-12">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">Red Sea</p>
+          <h2 className="mt-2 text-3xl font-extrabold sm:text-5xl">Reefs with room to breathe</h2>
+          <Link
+            href="/guides/sudan/red-sea-diving-port-sudan"
+            className="mt-6 inline-block rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
+          >
+            Explore the Red Sea
+          </Link>
+        </div>
+      </section>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {d.highlights.map((h) => (
-              <div
-                key={h.title}
-                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
-              >
-                <div className="text-2xl">{h.icon}</div>
-                <h3 className="mt-3 font-bold text-gray-900">{h.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600">{h.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Seasons */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🗓️"
-            title="Best Time to Visit"
-            description={d.seasonsIntro}
-          />
-
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            {d.seasons.map((s) => (
-              <div
-                key={s.months}
-                className="rounded-2xl border border-amber-200 bg-amber-50 p-5"
-              >
-                <p className="text-sm font-bold uppercase tracking-wide text-amber-800">
-                  {s.months}
-                </p>
-                <h3 className="mt-1 text-lg font-bold text-gray-900">{s.title}</h3>
-                <p className="mt-2 leading-7 text-gray-700">{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Getting there */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🚙"
-            title="How to Get There"
-            description={d.gettingIntro}
-          />
-
-          <div className="mt-6 grid gap-5 md:grid-cols-2">
-            {d.getting.map((g) => (
-              <InfoCard
-                key={g.title}
-                icon={g.icon}
-                title={g.title}
-                text={g.text}
-                color="blue"
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Itineraries */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🗺️"
-            title="Sample Itineraries"
-            description="Ideas to adapt with your operator. Flight days and weather can change the order."
-          />
-
-          <div className="mt-6 grid gap-5 lg:grid-cols-3">
-            {d.itineraries.map((it) => (
-              <div
-                key={it.title}
-                className="rounded-2xl border border-green-200 bg-white p-6 shadow-sm"
-              >
-                <h3 className="text-xl font-bold text-gray-900">{it.title}</h3>
-                <p className="mt-1 text-sm text-gray-500">{it.sub}</p>
-                <ol className="mt-4 space-y-3">
-                  {it.days.map((day, i) => (
-                    <li key={day} className="flex gap-3 text-sm leading-6 text-gray-700">
-                      <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-green-700 text-xs font-bold text-white">
-                        {i + 1}
-                      </span>
-                      <span>{day}</span>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Where to stay */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🏕️"
-            title="Where to Stay"
-            description={d.stayIntro}
-          />
-
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
-            {d.stay.map((s) => (
-              <InfoCard
-                key={s.title}
-                icon={s.icon}
-                title={s.title}
-                text={s.text}
-                color="green"
-              />
-            ))}
-          </div>
-        </section>
-
-        {/* Health and packing */}
-        <section className="mb-14">
-          <SectionHeading
-            icon="🎒"
-            title="Health, Safety and Packing"
-            description="Simple preparation that makes the trip easier."
-          />
-
-          <div className="mt-6 rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
-            <ul className="space-y-3">
-              {d.prep.map((t) => (
-                <li key={t} className="flex gap-3 leading-7 text-gray-700">
-                  <span className="text-green-700">✔</span>
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section id="faq" className="mb-14">
-          <SectionHeading icon="❓" title="Common Questions" />
-
-          <div className="mt-6 space-y-3">
-            {d.faqs.map((f) => (
-              <details
-                key={f.q}
-                className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
-              >
-                <summary className="cursor-pointer list-none font-semibold text-gray-900">
-                  {f.q}
-                </summary>
-                <p className="mt-3 leading-7 text-gray-700">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        {/* Plan CTA */}
-        <section
-          id="plan"
-          className="mb-14 rounded-3xl bg-green-950 p-8 text-white sm:p-10"
-        >
-          <p className="text-sm font-bold uppercase tracking-widest text-amber-300">
-            Plan your trip
-          </p>
-
-          <h2 className="mt-2 text-3xl font-bold">
-            Ready to plan {d.shortName}?
-          </h2>
-
-          <p className="mt-4 max-w-3xl leading-7 text-green-100">
-            Compare tourism businesses on OSARE and send an enquiry on
-            WhatsApp. Tell them your dates and how many days you have, and ask
-            for current park fees and transfer prices.
-          </p>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/safari"
-              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
-            >
-              Find Travel Providers
-            </Link>
-
-            <Link
-              href="/guides"
-              className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
-            >
-              Travel Guides
-            </Link>
-          </div>
-        </section>
-
-        {/* Related */}
-        <section className="mb-14">
-          <SectionHeading icon="🔗" title="Explore More" />
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {d.related.map((r) => (
-              <Link
-                key={r.href}
-                href={r.href}
-                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-              >
-                <h3 className="font-bold text-green-800">{r.label}</h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600">{r.text}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {d.vendors && d.vendors.length > 0 && (
-          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
-            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
-              Book this trek with a vendor on OSARE
-            </h2>
-            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
-              These vendors list this kind of trip. Open a listing to see the
-              details and send an enquiry.
-            </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {d.vendors.map((v) => (
-                <Link
-                  key={v.href}
-                  href={v.href}
-                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                >
-                  <h3 className="font-bold text-gray-900">{v.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
-                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
-                </Link>
-              ))}
+      {/* Seasons */}
+      <Section title="🗓️ Best time to visit" label="bg-orange-600" text={d.seasonsIntro}>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {d.seasons.map((x, i) => (
+            <div key={x.months} className={`rounded-2xl p-6 ${TINTS[i % TINTS.length]}`}>
+              <p className="font-extrabold">{x.months}</p>
+              <h3 className="mt-1 text-lg font-bold">{x.title}</h3>
+              <p className="mt-2 leading-7 text-gray-800">{x.text}</p>
             </div>
-          </section>
-        )}
+          ))}
+        </div>
+      </Section>
 
-        <GuideTripCta country="Sudan" links={d.links} />
+      {/* Itineraries */}
+      <Band id="itineraries" colors="from-emerald-700 via-green-600 to-lime-700">
+        <BandTitle
+          title="🗺️ Sample itineraries"
+          text="Ideas to adapt with your operator. Flight days and weather can change the order."
+        />
+        <div className="mt-8 grid items-start gap-5 lg:grid-cols-3">
+          {d.itineraries.map((it) => (
+            <div key={it.title} className="rounded-3xl bg-white p-6 text-gray-900 shadow-lg">
+              <h3 className="text-xl font-extrabold">{it.title}</h3>
+              <p className="mt-1 font-bold text-orange-700">{it.sub}</p>
+              <ol className="mt-4 space-y-3">
+                {it.days.map((day, i) => (
+                  <li key={day} className="flex gap-3 leading-6 text-gray-800">
+                    <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-emerald-700 text-xs font-bold text-white">
+                      {i + 1}
+                    </span>
+                    <span>{day}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </Band>
 
-        <section className="border-t pt-8">
+      {/* Getting there */}
+      <Section title="🚙 How to get there" label="bg-sky-700" text={d.gettingIntro}>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {d.getting.map((g, i) => (
+            <div key={g.title} className={`rounded-2xl p-6 ${TINTS[(i + 1) % TINTS.length]}`}>
+              <div className="text-3xl">{g.icon}</div>
+              <h3 className="mt-3 text-lg font-extrabold">{g.title}</h3>
+              <p className="mt-2 leading-7 text-gray-800">{g.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Where to stay */}
+      <Section title="🏕️ Where to stay" label="bg-emerald-700" text={d.stayIntro}>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {d.stay.map((x, i) => (
+            <div key={x.title} className={`rounded-2xl p-6 ${TINTS[(i + 2) % TINTS.length]}`}>
+              <div className="text-3xl">{x.icon}</div>
+              <h3 className="mt-3 text-lg font-extrabold">{x.title}</h3>
+              <p className="mt-2 leading-7 text-gray-800">{x.text}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* Packing */}
+      <Section title="🎒 Packing and preparation" label="bg-amber-600">
+        <ul className="mt-6 grid gap-3 rounded-3xl bg-amber-100 p-6 sm:grid-cols-2">
+          {d.prep.map((t) => (
+            <li key={t} className="flex gap-3 leading-7 text-gray-800">
+              <span className="font-bold text-emerald-700">✔</span>
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Questions */}
+      <Section id="faq" title="❓ Common questions" label="bg-violet-600">
+        <div className="mt-6 space-y-3">
+          {d.faqs.map((f) => (
+            <details key={f.q} className="rounded-2xl bg-violet-100 p-5">
+              <summary className="cursor-pointer font-bold">{f.q}</summary>
+              <p className="mt-3 leading-7 text-gray-800">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </Section>
+
+      {/* Explore boxes and business invite */}
+      <div className="pt-6">
+        <GuideTripCta country="Sudan" links={d.links} wide />
+      </div>
+
+      {/* All photos */}
+      <Band id="photos" colors="from-violet-700 via-fuchsia-700 to-orange-600">
+        <BandTitle title="📸 Sudan in pictures" text="Slide to see them all." />
+        <div className="mt-8">
+          <SwipeStrip label="Sudan photos">
+            {GALLERY.map((p) => (
+              <figure key={p.id} className="w-full overflow-hidden rounded-3xl bg-white text-gray-900 shadow-lg">
+                <img
+                  src={photo(p.id, 900)}
+                  alt={p.alt}
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover saturate-[1.2]"
+                />
+                <figcaption className="p-4 font-bold">{p.caption}</figcaption>
+              </figure>
+            ))}
+          </SwipeStrip>
+        </div>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link
+            href="/request-a-trip?destination=Sudan"
+            className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
+          >
+            Request a Sudan trip
+          </Link>
           <Link
             href="/guides"
-            className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
+            className="rounded-xl border border-white/50 bg-white/15 px-6 py-3 text-center font-semibold hover:bg-white/25"
           >
-            ← Back to Travel Guides
+            More travel guides
           </Link>
-        </section>
-      </div>
+        </div>
+      </Band>
     </main>
   )
 }
 
-function SectionHeading({ icon, title, description }) {
+// Soft colours for the small cards.
+const TINTS = ['bg-amber-200', 'bg-sky-200', 'bg-rose-200', 'bg-emerald-200']
+
+function Band({ id, colors, children }) {
   return (
-    <div>
-      <div className="flex items-center gap-3">
-        <span className="text-3xl">{icon}</span>
+    <section id={id} className={`scroll-mt-16 bg-gradient-to-br text-white ${colors}`}>
+      <div className="mx-auto max-w-7xl px-6 py-14">{children}</div>
+    </section>
+  )
+}
 
-        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-          {title}
-        </h2>
-      </div>
-
-      {description && (
-        <p className="mt-3 max-w-3xl leading-7 text-gray-600">
-          {description}
-        </p>
-      )}
+function BandTitle({ title, text }) {
+  return (
+    <div className="[text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">
+      <h2 className="text-3xl font-extrabold sm:text-4xl">{title}</h2>
+      {text ? <p className="mt-3 max-w-3xl text-lg font-semibold">{text}</p> : null}
     </div>
   )
 }
 
-function FactCard({ icon, title, value }) {
+function Section({ id, title, label, text, children }) {
   return (
-    <div className="rounded-2xl border border-green-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-      <div className="text-3xl">{icon}</div>
-
-      <h3 className="mt-4 font-semibold text-gray-900">{title}</h3>
-
-      <p className="mt-2 text-gray-600">{value}</p>
-    </div>
+    <section id={id} className="mx-auto max-w-7xl scroll-mt-16 px-6 py-10">
+      <h2 className={`inline-block rounded-xl px-5 py-2 text-xl font-extrabold text-white shadow sm:text-3xl ${label}`}>
+        {title}
+      </h2>
+      {text ? <p className="mt-4 max-w-3xl text-lg leading-8 text-gray-800">{text}</p> : null}
+      {children}
+    </section>
   )
 }
 
-function InfoCard({ icon, title, text, color }) {
-  const colors = {
-    green: 'border-green-200 bg-green-50',
-    amber: 'border-amber-200 bg-amber-50',
-    blue: 'border-sky-200 bg-sky-50',
-    red: 'border-red-200 bg-red-50',
-    purple: 'border-purple-200 bg-purple-50',
-  }
-
+function WhiteCard({ icon, title, text }) {
   return (
-    <article
-      className={`rounded-2xl border p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md ${
-        colors[color] || colors.green
-      }`}
-    >
+    <article className="rounded-3xl bg-white p-6 text-gray-900 shadow-lg">
       <div className="text-3xl">{icon}</div>
-
-      <h3 className="mt-4 text-xl font-bold text-gray-900">{title}</h3>
-
-      <p className="mt-3 leading-7 text-gray-700">{text}</p>
+      <h3 className="mt-3 text-xl font-extrabold">{title}</h3>
+      <p className="mt-2 leading-7 text-gray-800">{text}</p>
     </article>
-  )
-}
-
-function PhotoCard({ src, alt, caption }) {
-  return (
-    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div className="aspect-[4/3] overflow-hidden">
-        <img
-          src={src}
-          alt={alt}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
-      </div>
-      <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
-    </div>
   )
 }
