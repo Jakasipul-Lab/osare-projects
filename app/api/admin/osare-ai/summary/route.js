@@ -67,7 +67,8 @@ export async function POST(request) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: INSTRUCTIONS }] },
           contents: [{ role: 'user', parts: [{ text: data }] }],
-          generationConfig: { maxOutputTokens: 1500, temperature: 0.3 },
+          // The AI also uses this limit for thinking, so it must be far above the length of the report.
+          generationConfig: { maxOutputTokens: 8000, temperature: 0.3 },
         }),
       }
     )
@@ -76,10 +77,15 @@ export async function POST(request) {
       return NextResponse.json({ error: 'The AI could not answer just now. Try again in a minute.' }, { status: 502 })
     }
     const out = await res.json()
-    const summary = (out?.candidates?.[0]?.content?.parts || [])
+    const candidate = out?.candidates?.[0]
+    const summary = (candidate?.content?.parts || [])
+      .filter((p) => !p.thought)
       .map((p) => p.text || '')
       .join('')
       .trim()
+    if (candidate?.finishReason === 'MAX_TOKENS') {
+      return NextResponse.json({ error: 'The report was cut off. Please press the button again.' }, { status: 502 })
+    }
     if (!summary) {
       return NextResponse.json({ error: 'The AI returned no text. Try again.' }, { status: 502 })
     }
