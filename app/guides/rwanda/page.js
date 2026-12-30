@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import GuideTripCta from '../GuideTripCta'
+import { HeroSlider, SwipeStrip } from '@/components/PhotoSlider'
 import { buildMetadata, buildFAQSchema } from '@/lib/seo'
 
 export const metadata = buildMetadata({
@@ -12,6 +13,31 @@ export const metadata = buildMetadata({
 // Photos: free Unsplash License, all taken in Rwanda or on the Lake Kivu border.
 const photo = (id, width) =>
   `https://images.unsplash.com/${id}?q=80&w=${width}&auto=format&fit=crop`
+
+// Banner photos at the top. They change by themselves.
+const SLIDES = [
+  { id: 'photo-1605559911928-e03606ea0dc0', alt: 'A gorilla lying on green grass in Rwanda', caption: 'Volcanoes National Park', href: '/guides/rwanda/volcanoes' },
+  { id: 'photo-1665070385454-5e0c4421a38c', alt: 'A giraffe and a vehicle on a dirt road in Akagera National Park', caption: 'Akagera National Park', href: '/guides/rwanda/akagera' },
+  { id: 'photo-1514548383638-cef9251a73ec', alt: 'Lake Kivu on the Rwandan border', caption: 'Lake Kivu' },
+  { id: 'photo-1687986261123-b17f08f2796c', alt: 'Sunset over the tall buildings of Kigali', caption: 'Kigali', href: '/guides/rwanda/kigali' },
+  { id: 'photo-1489640818597-89b1edc97db5', alt: 'A road beside the forest in Nyungwe, Rwanda', caption: 'Nyungwe Forest', href: '/guides/rwanda/nyungwe' },
+  { id: 'photo-1511283878565-0833bf39de9d', alt: 'Silhouetted trees in a misty field under an orange sky near Kigali', caption: 'Sunrise near Kigali' },
+].map((p) => ({ ...p, src: photo(p.id, 1800) }))
+
+// All photos, shown as a row to slide at the bottom.
+const GALLERY = [
+  { id: 'photo-1665069674630-bdbf943f7a6a', alt: 'A group of elephants walking down a dirt road in Akagera National Park', caption: 'Elephants on the road in Akagera' },
+  { id: 'photo-1605559911928-e03606ea0dc0', alt: 'A gorilla lying on green grass in Rwanda', caption: 'A gorilla in Rwanda' },
+  { id: 'photo-1511283878565-0833bf39de9d', alt: 'Silhouetted trees in a misty field under an orange sky near Kigali', caption: 'Sunrise over misty fields' },
+  { id: 'photo-1664793484534-497c51a08efb', alt: 'Zebras on the grassland of Akagera National Park', caption: 'Zebras in Akagera' },
+  { id: 'photo-1687986261123-b17f08f2796c', alt: 'Sunset over the tall buildings of Kigali', caption: 'Sunset over Kigali' },
+  { id: 'photo-1692019007242-36158877ec96', alt: 'A person walking through a green field near Ruhengeri, Rwanda', caption: 'Green farmland near Ruhengeri (Musanze)' },
+  { id: 'photo-1514548383638-cef9251a73ec', alt: 'Lake Kivu on the Rwandan border', caption: 'Lake Kivu' },
+  { id: 'photo-1665070385454-5e0c4421a38c', alt: 'A giraffe and a vehicle on a dirt road in Akagera National Park', caption: 'Giraffe crossing in Akagera' },
+  { id: 'photo-1489640818597-89b1edc97db5', alt: 'A road beside the forest in Nyungwe, Rwanda', caption: 'The road through Nyungwe' },
+  { id: 'photo-1786795468102-84cd1ac41cd8', alt: 'An aerial view of Nyandungu Eco-Park in Kigali with paths and ponds', caption: 'Nyandungu Eco-Park, Kigali' },
+  { id: 'photo-1689013398932-b576a11e07a1', alt: 'A view over Kigali from a hilltop', caption: 'Kigali from a hilltop' },
+]
 
 const DESTINATIONS = [
   { title: 'Volcanoes National Park', tag: 'Gorillas', text: 'Rwanda’s mountain gorilla families and the volcano hikes, about three hours from Kigali.', href: '/guides/rwanda/volcanoes', id: 'photo-1605559911928-e03606ea0dc0', alt: 'A gorilla lying on green grass in Rwanda' },
@@ -199,24 +225,15 @@ export default function RwandaGuidePage() {
   const faqSchema = buildFAQSchema(FAQS.map((f) => ({ question: f.q, answer: f.a })))
 
   return (
-    <main className="bg-white text-gray-900">
+    <main className="bg-orange-50 text-gray-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
       {/* HERO */}
-      <section className="relative isolate flex min-h-[85vh] items-end overflow-hidden bg-green-950 text-white">
-        <img
-          src={photo('photo-1792767521325-c31b323d29f6', 1800)}
-          alt="A mountain gorilla in Volcanoes National Park, Rwanda"
-          fetchPriority="high"
-          className="absolute inset-0 -z-10 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-green-950/60 via-transparent to-transparent" />
-
-        <div className="relative mx-auto w-full max-w-7xl px-6 pb-24 pt-32 lg:pb-28">
+      <HeroSlider slides={SLIDES}>
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-8 pt-32">
           <div className="max-w-4xl">
             <div className="mb-4 flex flex-wrap gap-3 text-sm font-semibold">
               <span className="rounded-full bg-white/15 px-4 py-2 backdrop-blur">🇷🇼 RWANDA</span>
@@ -259,15 +276,15 @@ export default function RwandaGuidePage() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroSlider>
 
       {/* QUICK FACTS */}
-      <section className="relative z-10 mx-auto -mt-12 max-w-7xl px-6 pb-12">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <FactCard title="Capital" value="Kigali" icon="🏙️" />
-          <FactCard title="Entry" value="Visa on arrival" icon="🛂" />
-          <FactCard title="Currency" value="Rwandan Franc (RWF)" icon="💰" />
-          <FactCard title="Languages" value="Kinyarwanda, English, French, Swahili" icon="🗣️" />
+      <section className="mx-auto max-w-7xl px-6 py-10">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <FactCard color="bg-amber-200" title="Capital" value="Kigali" icon="🏙️" />
+          <FactCard color="bg-sky-200" title="Entry" value="Visa on arrival" icon="🛂" />
+          <FactCard color="bg-rose-200" title="Currency" value="Rwandan Franc (RWF)" icon="💰" />
+          <FactCard color="bg-emerald-200" title="Languages" value="Kinyarwanda, English, French, Swahili" icon="🗣️" />
         </div>
       </section>
 
@@ -278,7 +295,7 @@ export default function RwandaGuidePage() {
 
       {/* WELCOME */}
       <section className="mx-auto max-w-7xl px-6 pb-14">
-        <div className="rounded-3xl bg-amber-50 p-8 lg:p-10">
+        <div className="rounded-3xl bg-amber-200 p-8 lg:p-10">
           <p className="text-sm font-bold uppercase tracking-wider text-green-800">Welcome to Rwanda</p>
           <h2 className="mt-2 text-3xl font-bold text-green-950">A small country with very big moments</h2>
           <div className="mt-5 max-w-4xl space-y-5 text-lg leading-8 text-gray-700">
@@ -299,9 +316,10 @@ export default function RwandaGuidePage() {
       />
 
       {/* DESTINATIONS */}
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <p className="text-sm font-bold uppercase tracking-wider text-green-700">Where to go</p>
-        <h2 className="mt-2 text-3xl font-bold text-green-950">Rwanda’s top destinations</h2>
+      <section className="bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+        <p className="text-sm font-bold uppercase tracking-wider text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">Where to go</p>
+        <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">Rwanda’s top destinations</h2>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {DESTINATIONS.map((p) => (
@@ -314,9 +332,9 @@ export default function RwandaGuidePage() {
                 src={photo(p.id, 1000)}
                 alt={p.alt}
                 loading="lazy"
-                className="absolute inset-0 -z-10 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                className="absolute inset-0 -z-10 h-full w-full object-cover saturate-[1.2] transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#064e3b]/95 via-[#064e3b]/30 to-transparent" />
               <div className="p-6">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">{p.tag}</p>
                 <h3 className="mt-1 text-2xl font-extrabold">{p.title}</h3>
@@ -326,15 +344,16 @@ export default function RwandaGuidePage() {
             </Link>
           ))}
         </div>
+        </div>
       </section>
 
       {/* GORILLAS */}
-      <section id="gorillas" className="scroll-mt-6 bg-green-950 text-white">
+      <section id="gorillas" className="scroll-mt-6 bg-gradient-to-br from-emerald-800 via-green-700 to-lime-700 text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">Gorilla trekking</p>
             <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">What the gorilla permit costs in 2027</h2>
-            <p className="mt-5 text-lg leading-8 text-green-50">
+            <p className="mt-5 text-lg font-medium leading-8 text-white">
               The permit is sold per person per trek. It covers park entry, a ranger guide and up to
               one hour with a gorilla family. Transport, your room and tips are extra. Permits are
               limited each day, so book early for June to September and December to February.
@@ -356,13 +375,15 @@ export default function RwandaGuidePage() {
       </section>
 
       {/* THINGS TO DO */}
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <p className="text-sm font-bold uppercase tracking-wider text-green-700">Things to do</p>
-        <h2 className="mt-2 text-3xl font-bold text-green-950">More than gorillas</h2>
+      <section className="bg-gradient-to-br from-sky-600 via-cyan-600 to-teal-600">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+        <p className="text-sm font-bold uppercase tracking-wider text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">Things to do</p>
+        <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">More than gorillas</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ACTIVITIES.map((a) => (
             <TextCard key={a.title} icon={a.icon} title={a.title} text={a.text} />
           ))}
+        </div>
         </div>
       </section>
 
@@ -376,30 +397,17 @@ export default function RwandaGuidePage() {
         link="See the south-west"
       />
 
-      {/* PHOTO GALLERY */}
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <p className="text-sm font-bold uppercase tracking-wider text-green-700">Rwanda in pictures</p>
-        <h2 className="mt-2 text-3xl font-bold text-green-950">Hills, mist and city lights</h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          <PhotoCard wide src={photo('photo-1511283878565-0833bf39de9d', 1600)} alt="Silhouetted trees in a misty field under an orange sky near Kigali" caption="Sunrise over misty fields" />
-          <PhotoCard src={photo('photo-1692019007242-36158877ec96', 900)} alt="A person walking through a green field near Ruhengeri, Rwanda" caption="Green farmland near Ruhengeri (Musanze)" />
-          <PhotoCard src={photo('photo-1665069674630-bdbf943f7a6a', 900)} alt="A group of elephants walking down a dirt road in Akagera National Park" caption="Elephants on the road in Akagera" />
-          <PhotoCard src={photo('photo-1786795468102-84cd1ac41cd8', 900)} alt="An aerial view of Nyandungu Eco-Park in Kigali with paths and ponds" caption="Nyandungu Eco-Park, Kigali" />
-          <PhotoCard src={photo('photo-1687986261123-b17f08f2796c', 900)} alt="Sunset over the tall buildings of Kigali" caption="Sunset over Kigali" />
-        </div>
-      </section>
-
       {/* BEST TIME */}
-      <section className="bg-amber-50">
+      <section>
         <div className="mx-auto max-w-7xl px-6 py-16">
           <p className="text-sm font-bold uppercase tracking-wider text-green-800">Best time to visit</p>
           <h2 className="mt-2 text-3xl font-bold text-green-950">Two dry seasons, two rainy seasons</h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {SEASONS.map((s) => (
-              <div key={s.months} className="rounded-2xl border border-amber-200 bg-white p-6 shadow-sm">
-                <p className="text-sm font-bold uppercase tracking-wide text-amber-800">{s.months}</p>
+            {SEASONS.map((s, i) => (
+              <div key={s.months} className={`rounded-2xl p-6 ${TINTS[i % TINTS.length]}`}>
+                <p className="text-sm font-bold uppercase tracking-wide text-gray-900">{s.months}</p>
                 <h3 className="mt-1 text-lg font-bold text-green-950">{s.title}</h3>
-                <p className="mt-2 leading-7 text-gray-700">{s.text}</p>
+                <p className="mt-2 leading-7 text-gray-800">{s.text}</p>
               </div>
             ))}
           </div>
@@ -407,10 +415,11 @@ export default function RwandaGuidePage() {
       </section>
 
       {/* ITINERARIES */}
-      <section id="itineraries" className="mx-auto max-w-7xl scroll-mt-6 px-6 py-16">
-        <p className="text-sm font-bold uppercase tracking-wider text-green-700">Sample itineraries</p>
-        <h2 className="mt-2 text-3xl font-bold text-green-950">Three, five or nine days</h2>
-        <div className="mt-8 grid gap-6 lg:grid-cols-3">
+      <section id="itineraries" className="scroll-mt-6 bg-gradient-to-br from-emerald-700 via-green-600 to-lime-700">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+        <p className="text-sm font-bold uppercase tracking-wider text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">Sample itineraries</p>
+        <h2 className="mt-2 text-3xl font-extrabold text-white sm:text-4xl [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">Three, five or nine days</h2>
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-3">
           {ITINERARIES.map((it) => (
             <div key={it.title} className="rounded-3xl border border-green-200 bg-white p-7 shadow-sm">
               <p className="text-sm font-bold uppercase tracking-wide text-amber-700">{it.sub}</p>
@@ -428,10 +437,11 @@ export default function RwandaGuidePage() {
             </div>
           ))}
         </div>
+        </div>
       </section>
 
       {/* GETTING THERE */}
-      <section className="bg-green-50">
+      <section className="bg-sky-100">
         <div className="mx-auto max-w-7xl px-6 py-16">
           <p className="text-sm font-bold uppercase tracking-wider text-green-800">Getting there</p>
           <h2 className="mt-2 text-3xl font-bold text-green-950">Flights, visas and health</h2>
@@ -480,18 +490,39 @@ export default function RwandaGuidePage() {
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="bg-green-950 text-white">
-        <div className="mx-auto max-w-4xl px-6 py-16 text-center">
-          <h2 className="text-3xl font-extrabold sm:text-4xl">Ready for Rwanda?</h2>
-          <p className="mt-4 text-lg leading-8 text-green-50">
-            Send one free request and we put you in touch with an operator.
-          </p>
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href="/request-a-trip" className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 transition hover:bg-amber-300">
+      {/* ALL PHOTOS */}
+      <section id="photos" className="scroll-mt-6 bg-gradient-to-br from-violet-700 via-fuchsia-700 to-orange-600 text-white">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <h2 className="text-3xl font-extrabold sm:text-4xl [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">📸 Rwanda in pictures</h2>
+          <p className="mt-3 text-lg font-semibold">Slide to see them all.</p>
+          <div className="mt-8">
+            <SwipeStrip label="Rwanda photos">
+              {GALLERY.map((p) => (
+                <figure key={p.id} className="w-full overflow-hidden rounded-3xl bg-white text-gray-900 shadow-lg">
+                  <img
+                    src={photo(p.id, 900)}
+                    alt={p.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover saturate-[1.2]"
+                  />
+                  <figcaption className="p-4 font-bold">{p.caption}</figcaption>
+                </figure>
+              ))}
+            </SwipeStrip>
+          </div>
+          <h2 className="mt-10 text-2xl font-extrabold sm:text-3xl">Ready for Rwanda?</h2>
+          <p className="mt-2 text-lg">Send one free request and we put you in touch with an operator.</p>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/request-a-trip?destination=Rwanda"
+              className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 hover:bg-amber-300"
+            >
               Request a Rwanda trip
             </Link>
-            <a href="#trips-stays" className="rounded-xl border border-white/40 px-6 py-3 font-semibold transition hover:bg-white/10">
+            <a
+              href="#trips-stays"
+              className="rounded-xl border border-white/50 bg-white/15 px-6 py-3 text-center font-semibold hover:bg-white/25"
+            >
               See Trips & Stays
             </a>
           </div>
@@ -517,12 +548,15 @@ export default function RwandaGuidePage() {
   )
 }
 
-function FactCard({ title, value, icon }) {
+// Soft colours for the small cards.
+const TINTS = ['bg-amber-200', 'bg-sky-200', 'bg-rose-200', 'bg-emerald-200']
+
+function FactCard({ title, value, icon, color }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+    <div className={`rounded-2xl p-5 ${color}`}>
       <div className="text-2xl">{icon}</div>
 
-      <h3 className="mt-3 text-sm font-semibold uppercase tracking-wide text-gray-500">
+      <h3 className="mt-3 text-sm font-semibold uppercase tracking-wide text-gray-700">
         {title}
       </h3>
 
@@ -535,13 +569,13 @@ function FactCard({ title, value, icon }) {
 
 function CinemaBand({ src, alt, kicker, title, href, link }) {
   return (
-    <section className="relative isolate my-4 flex h-[60vh] min-h-[380px] items-end overflow-hidden bg-green-950">
+    <section className="relative isolate flex h-[60vh] min-h-[380px] items-end overflow-hidden bg-green-950">
       <img
         src={src}
         alt={alt}
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
+        className="absolute inset-0 -z-10 h-full w-full object-cover saturate-[1.2]"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#064e3b]/90 via-[#064e3b]/20 to-transparent" />
       <div className="relative mx-auto w-full max-w-7xl px-6 pb-12 text-white">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
           {kicker}
@@ -557,29 +591,6 @@ function CinemaBand({ src, alt, kicker, title, href, link }) {
         </Link>
       </div>
     </section>
-  )
-}
-
-function PhotoCard({ src, alt, caption, wide = false }) {
-  return (
-    <div
-      className={
-        'group overflow-hidden rounded-2xl border border-gray-200 shadow-sm ' +
-        (wide ? 'sm:col-span-2' : '')
-      }
-    >
-      <div className={(wide ? 'aspect-[21/9]' : 'aspect-[4/3]') + ' overflow-hidden'}>
-        <img
-          src={src}
-          alt={alt}
-          loading="lazy"
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
-      </div>
-      <p className="bg-white p-3 text-sm font-semibold text-green-950">
-        {caption}
-      </p>
-    </div>
   )
 }
 
@@ -608,12 +619,12 @@ function TextCard({ icon, title, text }) {
 
 function PriceRow({ label, note, price }) {
   return (
-    <div className="flex items-center justify-between gap-5 rounded-2xl bg-white/10 p-6">
+    <div className="flex items-center justify-between gap-5 rounded-2xl bg-white p-6 text-gray-900 shadow-lg">
       <div>
         <p className="font-bold">{label}</p>
-        <p className="mt-1 text-sm leading-6 text-green-100">{note}</p>
+        <p className="mt-1 text-sm leading-6 text-gray-700">{note}</p>
       </div>
-      <p className="flex-none text-xl font-extrabold text-amber-300 sm:text-2xl">{price}</p>
+      <p className="flex-none text-xl font-extrabold text-orange-700 sm:text-2xl">{price}</p>
     </div>
   )
 }
