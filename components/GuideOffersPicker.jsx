@@ -55,7 +55,6 @@ const HAS_OWN_OFFERS = [
   '/guides/tanzania/kilimanjaro',
   '/guides/tanzania/kilimanjaro/lemosho',
   '/guides/uganda/bwindi',
-  '/guides/rwanda/volcanoes',
 ]
 
 // One offer per operator first. Only if that gives fewer than 3, add more from the same operators.
