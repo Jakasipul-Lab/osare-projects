@@ -26,21 +26,25 @@ export async function POST(request) {
   }
 
   try {
+    // Enquiries marked as Test under "Latest enquiries" are left out everywhere.
     const [totals, recent, visits] = await Promise.all([
       query(`SELECT
                COUNT(*)::int AS total,
                COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '7 days')::int AS last7,
                COUNT(*) FILTER (WHERE created_at >= NOW() - INTERVAL '30 days')::int AS last30
-             FROM leads`),
+             FROM leads
+             WHERE COALESCE(commission_status, '') <> 'test'`),
       query(`SELECT code, listing_title, vendor, commission_status, created_at,
                     CASE WHEN traveler_phone IS NULL THEN 1
                          ELSE COUNT(*) OVER (PARTITION BY traveler_phone) END::int AS same_number
              FROM leads
              WHERE created_at >= NOW() - INTERVAL '30 days'
+               AND COALESCE(commission_status, '') <> 'test'
              ORDER BY created_at DESC LIMIT 30`),
       query(`SELECT COUNT(*)::int AS n
              FROM page_visits
-             WHERE created_at >= NOW() - INTERVAL '7 days' AND event = 'view'`)
+             WHERE created_at >= NOW() - INTERVAL '7 days' AND event = 'view'
+               AND COALESCE(source, '') <> 'test'`)
         .catch(() => ({ rows: [{ n: null }] })),
     ])
 
