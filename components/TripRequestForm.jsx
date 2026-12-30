@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { validatePhone } from '@/lib/phone'
 
 function todayIso() {
@@ -35,6 +35,12 @@ export default function TripRequestForm() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [doneCode, setDoneCode] = useState('')
+
+  // Links such as /request-a-trip?destination=Rwanda fill in the first field. The visitor can still change it.
+  useEffect(() => {
+    const wanted = (new URLSearchParams(window.location.search).get('destination') || '').trim().slice(0, 200)
+    if (wanted) setForm((f) => (f.destination ? f : { ...f, destination: wanted }))
+  }, [])
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))
 
