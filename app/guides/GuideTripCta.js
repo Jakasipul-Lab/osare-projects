@@ -12,8 +12,6 @@ export default function GuideTripCta({ country, links = [], wide = false, offers
     <div className={wide ? 'mx-auto max-w-7xl px-6' : ''}>
       {offers ? <GuideOffers country={country} /> : null}
 
-      <ExploreDestination country={country} />
-
       <section className="mb-12 rounded-3xl bg-green-900 p-8 text-white sm:p-10">
         <h2 className="text-3xl font-extrabold">Planning a trip to {country}?</h2>
 
@@ -41,6 +39,9 @@ export default function GuideTripCta({ country, links = [], wide = false, offers
           </a>
         </div>
       </section>
+
+      {/* Below the trip request, so travellers see the request first. */}
+      <ExploreDestination country={country} />
 
       {links.length > 0 && (
         <section className="mb-12 rounded-2xl border border-green-200 bg-white p-6 shadow-sm">
