@@ -4,9 +4,9 @@ import { HeroSlider, SwipeStrip } from '@/components/PhotoSlider'
 import { buildMetadata, buildFAQSchema } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: 'Rwanda Travel Guide 2027: Gorilla Permit Price, Visa & Safari | OSARE',
+  title: 'Rwanda Travel Guide: Gorilla Permit Price, Visa & Safari | OSARE',
   description:
-    'Plan a Rwanda trip: gorilla permit price for 2027, visa on arrival, best time, Akagera safari, Nyungwe, Lake Kivu and Kigali, with sample itineraries.',
+    'Plan a Rwanda trip: gorilla permit price, visa on arrival, best time, Akagera safari, Nyungwe, Lake Kivu and Kigali, with sample itineraries.',
   path: '/guides/rwanda',
 })
 
@@ -169,7 +169,7 @@ const PACKING = [
 
 const FAQS = [
   {
-    "q": "How much is a gorilla permit in Rwanda in 2027?",
+    "q": "How much is a gorilla permit in Rwanda?",
     "a": "USD 1,500 per person per trek for visitors from outside Africa, issued through the Rwanda Development Board. From November to May a 30% discount, about USD 1,050, has been offered to visitors who also book nights in Akagera or Nyungwe. Ask your operator for the current conditions when you book."
   },
   {
@@ -352,7 +352,7 @@ export default function RwandaGuidePage() {
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-2">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">Gorilla trekking</p>
-            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">What the gorilla permit costs in 2027</h2>
+            <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">What the gorilla permit costs</h2>
             <p className="mt-5 text-lg font-medium leading-8 text-white">
               The permit is sold per person per trek. It covers park entry, a ranger guide and up to
               one hour with a gorilla family. Transport, your room and tips are extra. Permits are
