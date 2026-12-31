@@ -533,13 +533,15 @@ function Home({ go }) {
         <div className="mx-auto max-w-6xl px-5">
           <h2 className="text-center text-3xl font-extrabold text-slate-900">Featured operators</h2>
           <p className="mt-2 text-center text-sm text-slate-500">See their offers and prices. Your request goes straight to the operator on WhatsApp.</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { name: 'Click Expedition', place: 'Arusha, Tanzania', text: 'Kilimanjaro and Meru climbs with prices per route.', href: '/vendors/click-expedition', img: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/15-tents-sunrise.jpg', alt: 'Tents at sunrise on Mount Kilimanjaro' },
               { name: 'Altezza Travel', place: 'Moshi, Tanzania', text: 'Kilimanjaro climbs and safaris.', href: '/vendors/altezza-travel', img: 'https://pub-5dd88be363aa4578af71ad764a6806b9.r2.dev/photo2/photos2/16-summit-sign-couple.jpg', alt: 'Climbers at the summit sign on Kilimanjaro' },
               { name: 'Kameraz of Afrika', place: 'Kenya', text: 'Festive packages for Amboseli, Diani, Mombasa, Watamu and more.', href: '/vendors/kameraz-of-afrika', img: 'https://images.unsplash.com/photo-1685380518106-308ed23847a4?q=80&w=800&auto=format&fit=crop', alt: 'A sandy beach on the Kenya coast' },
               { name: 'Jiggle Tours and Travel', place: 'Nairobi, Kenya', text: 'Masai Mara and Amboseli safaris from USD 220, plus festive packages.', href: '/vendors/jiggle-tours-and-travel', img: 'https://images.unsplash.com/photo-1599921777960-ac7c40d1bc60?q=80&w=800&auto=format&fit=crop', alt: 'An acacia tree at sunset in the Masai Mara' },
               { name: 'Oria Kenya Safaris', place: 'Kenya', text: 'Tsavo East, Masai Mara and Diani coast tours.', href: '/vendors/oria-kenya-safaris', img: 'https://images.unsplash.com/photo-1745885909535-58c453688cb4?q=80&w=800&auto=format&fit=crop', alt: 'Lions crossing the savannah in Kenya' },
+              { name: 'KRB Safaris', place: 'Kampala, Uganda', text: 'Gorilla trekking, chimpanzee tracking and wildlife safaris in Uganda, Rwanda, Kenya and Tanzania.', href: '/vendors/krb-safaris-ltd', img: 'https://images.unsplash.com/photo-1605559911928-e03606ea0dc0?q=80&w=800&auto=format&fit=crop', alt: 'A gorilla lying on green grass in Rwanda' },
+              { name: 'Zaira Tours', place: 'Kisumu, Kenya', text: 'Tours and safaris from Kisumu and Lake Victoria.', href: '/vendors/zaira-tours-travel-co-ltd', img: 'https://images.unsplash.com/photo-1751561484224-71ecfb3086d9?q=80&w=800&auto=format&fit=crop', alt: 'Fishermen sailing a boat on Lake Victoria at Kisumu, Kenya' },
             ].map((v, i) => (
               <a key={i} href={v.href} className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
                 <img src={v.img} alt={v.alt} className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105" />
