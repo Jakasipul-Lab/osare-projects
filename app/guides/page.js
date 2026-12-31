@@ -512,6 +512,24 @@ const GUIDES = [
   blurb: "Mount Cameroon, Lobé Falls, Limbe and Kribi beaches, Waza wildlife and practical travel information for Cameroon.",
   img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Les_chutes_de_la_lob%C3%A9_kribi_cameroon1.jpg?width=800',
 },
+{
+  href: '/guides/gabon',
+  title: "Gabon Travel Guide",
+  blurb: "Loango's beach elephants and surfing hippos, Lopé mandrills, Pongara turtles and practical travel information for Gabon.",
+  img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gabon_Loango_National_Park_View_of_Lodge_from_water.jpeg?width=800',
+},
+{
+  href: '/guides/congo-brazzaville',
+  title: "Congo-Brazzaville Travel Guide",
+  blurb: "Odzala-Kokoua gorillas, Brazzaville, Pointe-Noire's beaches and practical travel information for the Republic of the Congo.",
+  img: 'https://commons.wikimedia.org/wiki/Special:FilePath/African_elephant,_Dzanga_Sangha,_Central_African_Republic_(18322370163).jpg?width=800',
+},
+{
+  href: '/guides/equatorial-guinea',
+  title: "Equatorial Guinea Travel Guide",
+  blurb: "Bioko island, Pico Basilé, Malabo, Monte Alén rainforest and practical travel information for Equatorial Guinea.",
+  img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Limbe_view_with_Bioko.jpg?width=800',
+},
 ]
 
 export default function GuidesIndex() {
