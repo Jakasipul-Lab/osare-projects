@@ -494,6 +494,18 @@ const GUIDES = [
   blurb: "The capital on the White Nile and a dawn walk above the city.",
   img: 'https://images.unsplash.com/photo-1536328105599-b20961f76903?q=80&w=800&auto=format&fit=crop',
 },
+{
+  href: '/guides/somalia',
+  title: "Somalia Travel Guide",
+  blurb: "Lido Beach, Berbera, Zeila, the Laas Geel rock art and practical travel information for Somalia.",
+  img: 'https://images.unsplash.com/photo-1634489331423-997cdcb30952?q=80&w=800&auto=format&fit=crop',
+},
+{
+  href: '/guides/central-african-republic',
+  title: "Central African Republic Travel Guide",
+  blurb: "Dzanga Bai forest elephants, western lowland gorillas, Boali Falls and practical travel information.",
+  img: 'https://commons.wikimedia.org/wiki/Special:FilePath/African_elephant,_Dzanga_Sangha,_Central_African_Republic_(18322370163).jpg?width=800',
+},
 ]
 
 export default function GuidesIndex() {
