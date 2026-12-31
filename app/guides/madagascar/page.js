@@ -1,363 +1,368 @@
 import Link from 'next/link'
-import GuideTripCta from '../GuideTripCta'
+import GuideTripCta from '../../GuideTripCta'
+import { HeroSlider, SwipeStrip } from '@/components/PhotoSlider'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: "Madagascar Travel Guide: Lemurs, Baobabs, Tsingy & Nosy Be | OSARE",
-  description: "Plan a trip to Madagascar: the Avenue of the Baobabs, Tsingy de Bemaraha, Andasibe lemurs, Nosy Be and Isalo, with best time, entry rules and itineraries.",
-  path: '/guides/madagascar',
+  title: "Quirimbas Archipelago Mozambique: Ibo Island, Diving & Travel Guide | OSARE",
+  description: "Visit the Quirimbas Archipelago in northern Mozambique: Ibo old town, coral reefs, dhow trips, best time and how to get there from Pemba.",
+  path: '/guides/mozambique/quirimbas-archipelago',
 })
 
 const d = {
-  "name": "Madagascar",
-  "shortName": "Madagascar",
-  "intro": "Madagascar is a huge island off the coast of East Africa, with animals and plants found nowhere else. It is famous for lemurs, giant baobab trees, sharp limestone forests and beaches on warm Indian Ocean islands.",
-  "heroImage": "https://images.unsplash.com/photo-1570742544137-3a469196c32b?q=80&w=1600&auto=format&fit=crop",
-  "heroAlt": "The Avenue of the Baobabs in Madagascar during the day",
+  "name": "Quirimbas Archipelago",
+  "shortName": "Quirimbas",
+  "intro": "The Quirimbas Archipelago is a string of about 32 coral islands off the northern coast of Mozambique. Remote and quiet, it combines coral reefs, mangroves, white beaches and the old stone town of Ibo, with lodges on private islands.",
+  "heroImage": "https://images.unsplash.com/photo-1706788477561-aebc58c132a4?q=80&w=1600&auto=format&fit=crop",
+  "heroAlt": "Boats floating on the water off the Mozambique coast",
   "facts": [
     {
       "icon": "📍",
       "title": "Location",
-      "value": "Island in the Indian Ocean, off south-east Africa"
-    },
-    {
-      "icon": "🏙️",
-      "title": "Capital",
-      "value": "Antananarivo"
-    },
-    {
-      "icon": "🐒",
-      "title": "Wildlife",
-      "value": "Lemurs, chameleons and many species found nowhere else"
-    },
-    {
-      "icon": "🌳",
-      "title": "Baobabs",
-      "value": "Six endemic baobab species"
-    },
-    {
-      "icon": "🏛️",
-      "title": "UNESCO",
-      "value": "Including Tsingy de Bemaraha, listed in 1990"
+      "value": "Northern Mozambique, off Pemba and Cabo Delgado"
     },
     {
       "icon": "🏝️",
       "title": "Islands",
-      "value": "Nosy Be and its islands"
+      "value": "About 32 coral islands"
     },
     {
-      "icon": "🛂",
-      "title": "Entry",
-      "value": "Most visitors can get a tourist visa on arrival or apply for an e-visa online for stays of up to 90 days. Fees apply and changed in 2026, so check the official e-visa portal."
+      "icon": "🏛️",
+      "title": "Ibo",
+      "value": "Island with an old stone town and forts"
+    },
+    {
+      "icon": "🌿",
+      "title": "Park",
+      "value": "Part of Quirimbas National Park"
+    },
+    {
+      "icon": "🐢",
+      "title": "Wildlife",
+      "value": "Turtles, dugongs, whales, dolphins and many reef fish"
+    },
+    {
+      "icon": "🤿",
+      "title": "Diving",
+      "value": "Healthy reefs and big marine life"
+    },
+    {
+      "icon": "✈️",
+      "title": "Access",
+      "value": "Fly to Pemba, then boat or light aircraft"
     },
     {
       "icon": "☀️",
       "title": "Best months",
-      "value": "April to November"
+      "value": "June to November"
     }
   ],
   "why": [
-    "Madagascar is unlike anywhere else. Most of its wildlife lives only here, from the singing indri lemurs of the east to the ring-tailed lemurs of the south.",
-    "The landscapes are just as varied: giant baobabs lining a red dirt road, a forest of razor-sharp limestone, sandstone canyons with clear pools, and white-sand islands.",
-    "Travel takes time, because roads are rough and distances are long, so plan carefully and give each region several days."
+    "The Quirimbas are among the least visited islands on the East African coast. The water is clear, the reefs are healthy, and the sense of space is rare.",
+    "Ibo is the cultural heart, with a Stone Town of old Portuguese buildings and forts. Other islands, such as Quilalea, are home to small lodges.",
+    "It suits travellers who want quiet, diving and boat trips rather than lively beach resorts."
   ],
-  "activitiesIntro": "Most trips combine lemurs, landscapes and a few beach days.",
+  "activitiesIntro": "Plan four or more nights.",
   "activities": [
     {
-      "icon": "🐒",
-      "title": "Lemur watching",
-      "text": "See indri at Andasibe and ring-tailed lemurs at Isalo.",
-      "color": "green"
-    },
-    {
-      "icon": "🌳",
-      "title": "Baobabs at sunset",
-      "text": "Visit the Avenue of the Baobabs near Morondava.",
-      "color": "amber"
-    },
-    {
-      "icon": "🪨",
-      "title": "Tsingy",
-      "text": "Walk and cross bridges in the Grand Tsingy.",
-      "color": "amber"
-    },
-    {
-      "icon": "🏝️",
-      "title": "Island hopping",
-      "text": "Take boat trips around Nosy Be.",
-      "color": "blue"
-    },
-    {
       "icon": "🤿",
-      "title": "Snorkelling",
-      "text": "Swim with turtles at Nosy Tanikely.",
+      "title": "Diving and snorkelling",
+      "text": "Explore healthy coral reefs.",
       "color": "blue"
     },
     {
-      "icon": "🥾",
-      "title": "Canyon hikes",
-      "text": "Hike Isalo and swim in natural pools.",
+      "icon": "⛵",
+      "title": "Dhow trips",
+      "text": "Sail between islands with a local crew.",
+      "color": "amber"
+    },
+    {
+      "icon": "🏛️",
+      "title": "Ibo old town",
+      "text": "Walk the streets and see the forts and old buildings.",
       "color": "green"
+    },
+    {
+      "icon": "🐋",
+      "title": "Whale watching",
+      "text": "Look for humpbacks in season.",
+      "color": "blue"
+    },
+    {
+      "icon": "🏖️",
+      "title": "Beach picnic",
+      "text": "Stop on empty sandbanks.",
+      "color": "green"
+    },
+    {
+      "icon": "🎣",
+      "title": "Fishing",
+      "text": "Fish with local boats.",
+      "color": "amber"
     }
   ],
-  "photos": [
-    {
-      "src": "https://images.unsplash.com/photo-1570742544137-3a469196c32b?q=80&w=800&auto=format&fit=crop",
-      "alt": "The Avenue of the Baobabs during the day",
-      "caption": "Avenue of the Baobabs"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1781642349028-9e6af4d1d22c?q=80&w=800&auto=format&fit=crop",
-      "alt": "A lemur with green eyes sitting in a lush tree",
-      "caption": "A lemur in Madagascar"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1732003314149-d64e24695ee5?q=80&w=800&auto=format&fit=crop",
-      "alt": "A tropical beach seen from a hill",
-      "caption": "A tropical beach in Madagascar"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1764933268558-3411b587f1e3?q=80&w=800&auto=format&fit=crop",
-      "alt": "A village nestled in rolling hills",
-      "caption": "Rolling hills in Madagascar"
-    }
-  ],
-  "highlightsTitle": "Top Places",
-  "highlightsIntro": "The destinations most visitors include.",
+  "photos": [],
+  "highlightsTitle": "What You Can See",
+  "highlightsIntro": "Reefs, islands and an old town.",
   "highlights": [
     {
-      "icon": "🌳",
-      "title": "Avenue of the Baobabs",
-      "text": "Giants at sunset."
+      "icon": "🐢",
+      "title": "Turtles",
+      "text": "Common on the reefs."
     },
     {
-      "icon": "🪨",
-      "title": "Tsingy de Bemaraha",
-      "text": "Limestone needles."
+      "icon": "🐋",
+      "title": "Humpbacks",
+      "text": "Seen in season."
     },
     {
-      "icon": "🐒",
-      "title": "Andasibe-Mantadia",
-      "text": "Indri lemurs."
+      "icon": "🏛️",
+      "title": "Ibo Stone Town",
+      "text": "Old Portuguese buildings."
     },
     {
-      "icon": "🏝️",
-      "title": "Nosy Be",
-      "text": "Beaches and islands."
+      "icon": "🏰",
+      "title": "Forts",
+      "text": "On Ibo."
     },
     {
-      "icon": "🏜️",
-      "title": "Isalo",
-      "text": "Canyons and pools."
+      "icon": "🌴",
+      "title": "Mangroves",
+      "text": "Along the islands."
     },
     {
-      "icon": "🏙️",
-      "title": "Antananarivo",
-      "text": "The capital."
+      "icon": "🌅",
+      "title": "Sunsets",
+      "text": "Over the sea."
     }
   ],
-  "seasonsIntro": "The dry season from April to November is best for most trips.",
+  "seasonsIntro": "The dry months from June to November are best.",
   "seasons": [
     {
-      "months": "April to November",
+      "months": "June to November",
       "title": "Dry season",
-      "text": "The best time to travel: dry, sunny and cooler, with the roads and trails in good condition."
+      "text": "The best time overall: sunny, dry and cooler, with calm seas and clear water for diving and dhow trips."
     },
     {
-      "months": "May to October",
-      "title": "Hiking and lemurs",
-      "text": "Comfortable weather for trails at Isalo and for wildlife viewing."
+      "months": "June to September",
+      "title": "Humpback whales",
+      "text": "Humpback whales pass along the coast, and you may see them from boats."
     },
     {
-      "months": "July to November",
-      "title": "Whales",
-      "text": "Humpback whales pass the coast, with the peak around August and September."
-    },
-    {
-      "months": "November to March",
-      "title": "Rainy season",
-      "text": "Hot, humid and green, with heavy rain and cyclones on the coast, and many roads hard to use."
+      "months": "December to May",
+      "title": "Hot and wet",
+      "text": "Hot, humid and rainy, with fewer visitors. Some lodges close and transfers can be harder."
     }
   ],
-  "gettingIntro": "Most visitors fly into Antananarivo.",
+  "gettingIntro": "Fly to Pemba and continue by boat or light aircraft.",
   "getting": [
     {
       "icon": "✈️",
       "title": "By air",
-      "text": "Fly to Antananarivo. Domestic flights reach Nosy Be, Morondava and other towns."
+      "text": "Pemba has flights from Maputo and Johannesburg."
+    },
+    {
+      "icon": "⛵",
+      "title": "By boat",
+      "text": "Lodges arrange boat transfers."
+    },
+    {
+      "icon": "🛩️",
+      "title": "Light aircraft",
+      "text": "Some islands have airstrips."
     },
     {
       "icon": "🛂",
       "title": "Entry",
-      "text": "Most visitors can get a tourist visa on arrival or apply for an e-visa online for stays of up to 90 days. Fees apply and changed in 2026, so check the official e-visa portal."
-    },
-    {
-      "icon": "🚗",
-      "title": "By road",
-      "text": "Roads are slow, and many are rough. Hire a car with a driver."
-    },
-    {
-      "icon": "🧭",
-      "title": "Tours",
-      "text": "Guides are required in most parks."
+      "text": "Many nationalities need an e-visa or an electronic travel authorisation (eTA). Apply only on the official portal at evisa.gov.mz and check what applies to your passport."
     }
   ],
   "itineraries": [
     {
-      "title": "Lemurs and Baobabs",
-      "sub": "8 days",
+      "title": "Quirimbas Taster",
+      "sub": "4 days",
       "days": [
-        "Arrive in Antananarivo.",
-        "Drive to Andasibe.",
-        "Andasibe.",
-        "Drive back.",
-        "Fly to Morondava.",
-        "Avenue of the Baobabs.",
-        "Kirindy.",
-        "Fly back and depart."
-      ]
-    },
-    {
-      "title": "Madagascar Highlights",
-      "sub": "12 days",
-      "days": [
-        "Arrive in Antananarivo.",
-        "Andasibe.",
-        "Andasibe.",
-        "Back to Antananarivo.",
-        "Fly to Morondava.",
-        "Baobabs.",
-        "Tsingy.",
-        "Tsingy.",
-        "Back to Morondava.",
-        "Fly to Antananarivo.",
-        "Fly to Nosy Be.",
+        "Fly to Pemba and transfer.",
+        "Island stay.",
+        "Ibo day trip.",
         "Depart."
       ]
     },
     {
-      "title": "Wildlife and Beach",
+      "title": "Island Week",
+      "sub": "7 days",
+      "days": [
+        "Arrive in Pemba.",
+        "Fly to the islands.",
+        "Diving.",
+        "Dhow trip.",
+        "Ibo.",
+        "Beach.",
+        "Depart."
+      ]
+    },
+    {
+      "title": "North Coast Route",
       "sub": "10 days",
       "days": [
-        "Arrive in Antananarivo.",
-        "Andasibe.",
-        "Andasibe.",
-        "Fly to Nosy Be.",
-        "Nosy Be.",
-        "Island trip.",
-        "Island trip.",
-        "Nosy Be.",
-        "Fly to Antananarivo.",
+        "Arrive in Nampula.",
+        "Ilha de Moçambique.",
+        "Ilha de Moçambique.",
+        "Drive to Pemba.",
+        "Quirimbas.",
+        "Quirimbas.",
+        "Ibo.",
+        "Diving.",
+        "Return.",
         "Depart."
       ]
     }
   ],
-  "stayIntro": "Madagascar has lodges, bungalows and hotels.",
+  "stayIntro": "Small lodges and guesthouses.",
   "stay": [
     {
+      "icon": "🏝️",
+      "title": "Island lodges",
+      "text": "Lodges on private islands."
+    },
+    {
       "icon": "🏨",
-      "title": "Hotels",
-      "text": "In towns and cities."
+      "title": "Ibo guesthouses",
+      "text": "Restored buildings in the old town."
     },
     {
-      "icon": "🌿",
-      "title": "Eco-lodges",
-      "text": "Near the parks."
-    },
-    {
-      "icon": "🏖️",
-      "title": "Beach bungalows",
-      "text": "On the islands."
+      "icon": "🏨",
+      "title": "Pemba hotels",
+      "text": "Hotels on the mainland."
     }
   ],
   "prep": [
-    "Check the visa options and the current fees.",
+    "Bring reef-safe sunscreen.",
+    "Pack light for boats and aircraft.",
+    "Carry cash in meticais.",
     "Ask your doctor about malaria prevention.",
-    "Allow extra time, because travel is slow.",
-    "Hire a local guide for the parks.",
-    "Carry cash in local currency for small costs.",
-    "Book domestic flights early."
+    "Book early.",
+    "Respect local customs."
   ],
   "faqs": [
     {
-      "q": "When is the best time to visit Madagascar?",
-      "a": "April to November, the dry season."
+      "q": "Where are the Quirimbas?",
+      "a": "Off the northern coast of Mozambique, near Pemba."
     },
     {
-      "q": "Do I need a visa?",
-      "a": "Most visitors can get a tourist visa on arrival or apply for an e-visa online for stays of up to 90 days. Fees apply and changed in 2026, so check the official e-visa portal."
+      "q": "What is Ibo?",
+      "a": "An island with an old stone town and forts."
     },
     {
-      "q": "What is Madagascar best known for?",
-      "a": "Lemurs, baobabs and wildlife found only on the island."
+      "q": "When is the best time to go?",
+      "a": "June to November."
     },
     {
-      "q": "How many days do I need?",
-      "a": "Ten to fourteen days covers a few regions."
+      "q": "How do I get there?",
+      "a": "Fly to Pemba, then boat or light aircraft."
     },
     {
-      "q": "Can I see lemurs easily?",
-      "a": "Yes, at Andasibe, Isalo, Nosy Be and other parks."
+      "q": "Is it good for diving?",
+      "a": "Yes, with healthy reefs and a lot of marine life."
     },
     {
       "q": "Should I check current conditions before booking?",
-      "a": "It is sensible to check with your operator for the latest on roads, access and park conditions before you go."
+      "a": "It is sensible to check with your operator for the latest on travel routes, roads and flights before you go."
     }
   ],
   "related": [
     {
-      "href": "/guides/madagascar/avenue-of-the-baobabs",
-      "label": "Avenue of the Baobabs",
-      "text": "Giant baobabs at sunset near Morondava."
+      "href": "/guides/mozambique",
+      "label": "Mozambique Travel Guide",
+      "text": "The whole country at a glance."
     },
     {
-      "href": "/guides/madagascar/tsingy-de-bemaraha",
-      "label": "Tsingy de Bemaraha",
-      "text": "A forest of limestone needles."
+      "href": "/guides/mozambique/ilha-de-mocambique",
+      "label": "Ilha de Moçambique",
+      "text": "A UNESCO island of forts and old streets."
     },
     {
-      "href": "/guides/madagascar/andasibe-mantadia",
-      "label": "Andasibe-Mantadia",
-      "text": "Indri lemurs and rainforest."
+      "href": "/guides/mozambique/bazaruto-archipelago",
+      "label": "Bazaruto Archipelago",
+      "text": "Five islands, reefs and dugongs."
     },
     {
-      "href": "/guides/madagascar/nosy-be",
-      "label": "Nosy Be",
-      "text": "Beaches, islands and whale sharks."
+      "href": "/guides/mozambique/tofo-inhambane",
+      "label": "Tofo and Inhambane",
+      "text": "Whale sharks, mantas and beaches."
     }
   ],
-  "links": []
+  "links": [],
+  "slides": [
+    {
+      "src": "https://images.unsplash.com/photo-1706788477561-aebc58c132a4?q=80&w=1600&auto=format&fit=crop",
+      "alt": "Boats floating on the water off the Mozambique coast",
+      "caption": "Quirimbas Archipelago"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1551523577-51f7c17957cc?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A boat sailing on calm water",
+      "caption": "A boat on calm water"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1757421392145-11edc7759684?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A white church with two bell towers",
+      "caption": "A church in Mozambique"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "https://images.unsplash.com/photo-1706788477561-aebc58c132a4?q=80&w=900&auto=format&fit=crop",
+      "alt": "A group of boats floating on water",
+      "caption": "Boats off the Mozambique coast"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1551523577-51f7c17957cc?q=80&w=900&auto=format&fit=crop",
+      "alt": "A boat sailing on calm water",
+      "caption": "A boat on calm water"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1757421392145-11edc7759684?q=80&w=900&auto=format&fit=crop",
+      "alt": "A white church with two bell towers",
+      "caption": "A church in Mozambique"
+    }
+  ],
+  "bands": [
+    {
+      "src": "https://images.unsplash.com/photo-1706788477561-aebc58c132a4?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A group of boats floating on water",
+      "kicker": "Quirimbas",
+      "title": "Boats off the Mozambique coast"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1551523577-51f7c17957cc?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A boat sailing on calm water",
+      "kicker": "Quirimbas",
+      "title": "A boat on calm water"
+    }
+  ]
 }
 
 export default function Page() {
   return (
     <main className="min-h-screen bg-stone-50">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
-        {d.heroImage && (
-          <div className="absolute inset-0">
-            <img
-              src={d.heroImage}
-              alt={d.heroAlt}
-              className="h-full w-full object-cover opacity-40"
-            />
-          </div>
-        )}
+      <HeroSlider slides={d.slides}>
 
-        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-8 pt-32">
           <div className="max-w-4xl">
             <Link
-              href="/guides"
+              href="/guides/mozambique"
               className="text-sm font-semibold text-amber-300 hover:underline"
             >
-              ← Travel Guides
+              ← Mozambique Travel Guide
             </Link>
 
             <p className="mb-4 mt-5 text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
-              Madagascar Travel Guide
+              Mozambique Destination Guide
             </p>
 
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
               {d.name}
             </h1>
 
@@ -367,10 +372,10 @@ export default function Page() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="#plan"
+                href="#trips-stays"
                 className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
               >
-                Plan this trip
+                See Trips &amp; Stays
               </a>
               <a
                 href="#faq"
@@ -381,7 +386,7 @@ export default function Page() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroSlider>
 
       <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Information status */}
@@ -413,6 +418,11 @@ export default function Page() {
             ))}
           </div>
         </section>
+
+        {/* Trips and stays (near the top) */}
+        <div id="trips-stays" className="mb-14 scroll-mt-6">
+          <GuideTripCta country="Mozambique" links={d.links} />
+        </div>
 
         {/* Why visit */}
         <section className="mb-14">
@@ -446,18 +456,11 @@ export default function Page() {
           </div>
         </section>
 
-        {/* Photos */}
-        {d.photos.length > 0 && (
-          <section className="mb-14">
-            <SectionHeading icon="📸" title={`${d.shortName} in Pictures`} />
+      </div>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {d.photos.map((p) => (
-                <PhotoCard key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
-              ))}
-            </div>
-          </section>
-        )}
+      <CinemaBand band={d.bands[0]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
 
         {/* Highlights */}
         <section className="mb-14">
@@ -481,6 +484,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[1]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Seasons */}
         <section className="mb-14">
           <SectionHeading
@@ -617,6 +625,33 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      {/* All photos: slide to see them */}
+      <section id="photos" className="scroll-mt-6 bg-gradient-to-br from-violet-700 via-fuchsia-700 to-orange-600 text-white">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <h2 className="text-3xl font-extrabold sm:text-4xl [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">📸 {d.shortName} in pictures</h2>
+          <p className="mt-3 text-lg font-semibold">Slide to see them all.</p>
+          <div className="mt-8">
+            <SwipeStrip label={`${d.shortName} photos`}>
+              {d.gallery.map((p) => (
+                <figure key={p.src} className="w-full overflow-hidden rounded-3xl bg-white text-gray-900 shadow-lg">
+                  <img
+                    src={p.src}
+                    alt={p.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover saturate-[1.2]"
+                  />
+                  <figcaption className="p-4 font-bold">{p.caption}</figcaption>
+                </figure>
+              ))}
+            </SwipeStrip>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
+
         {/* Plan CTA */}
         <section
           id="plan"
@@ -645,10 +680,10 @@ export default function Page() {
             </Link>
 
             <Link
-              href="/guides"
+              href="/guides/mozambique"
               className="rounded-xl border border-white/30 px-6 py-3 text-center font-semibold hover:bg-white/10"
             >
-              Travel Guides
+              Mozambique Travel Guide
             </Link>
           </div>
         </section>
@@ -696,14 +731,13 @@ export default function Page() {
           </section>
         )}
 
-        <GuideTripCta country="Madagascar" links={d.links} />
 
         <section className="border-t pt-8">
           <Link
-            href="/guides"
+            href="/guides/mozambique"
             className="font-semibold text-green-700 transition hover:text-green-900 hover:underline"
           >
-            ← Back to Travel Guides
+            ← Back to Mozambique Travel Guide
           </Link>
         </section>
       </div>
@@ -779,5 +813,26 @@ function PhotoCard({ src, alt, caption }) {
       </div>
       <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
+  )
+}
+
+function CinemaBand({ band }) {
+  return (
+    <section className="relative isolate my-4 flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-green-950">
+      <img
+        src={band.src}
+        alt={band.alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {band.kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {band.title}
+        </h2>
+      </div>
+    </section>
   )
 }
