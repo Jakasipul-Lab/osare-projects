@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import GuideTripCta from '../../GuideTripCta'
-import { HeroSlider } from '@/components/PhotoSlider'
+import { HeroSlider, SwipeStrip } from '@/components/PhotoSlider'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
@@ -101,48 +101,7 @@ const d = {
       "color": "blue"
     }
   ],
-  "photos": [
-    {
-      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg?width=900",
-      "alt": "The conical tower inside the Great Enclosure at Great Zimbabwe",
-      "caption": "The Conical Tower. Photo: Andrew Moore, CC BY-SA 2.0, via Wikimedia Commons"
-    },
-    {
-      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Zimbabwe_-_aerial_view.jpg?width=900",
-      "alt": "An aerial view of the Great Zimbabwe ruins",
-      "caption": "Great Zimbabwe from the air. Photo: avialpert, CC BY-SA 2.0, via Wikimedia Commons"
-    },
-    {
-      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Great-Zimbabwe.jpg?width=900",
-      "alt": "The Great Enclosure and the valley ruins at Great Zimbabwe",
-      "caption": "The Great Enclosure and the valley ruins. Photo: Jan Derk, public domain, via Wikimedia Commons"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1759164882609-58b00ec3b09a?q=80&w=800&auto=format&fit=crop",
-      "alt": "Victoria Falls at sunrise in Zimbabwe",
-      "caption": "Zimbabwe’s other World Heritage site: Victoria Falls"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1657644894968-cc7dd0c56842?q=80&w=800&auto=format&fit=crop",
-      "alt": "A giraffe eating from a tree in Hwange National Park",
-      "caption": "The savannah wildlife of Zimbabwe"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1488158302608-a31885ac02ff?q=80&w=800&auto=format&fit=crop",
-      "alt": "A herd of elephants drinking at a lake in Hwange National Park",
-      "caption": "Elephants in Hwange, a day’s drive away"
-    },
-    {
-      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Zimbabwe_Hill_Complex.jpg?width=900",
-      "alt": "The Hill Complex at Great Zimbabwe",
-      "caption": "The Hill Complex. Photo: Andrew Moore, CC BY-SA 2.0, via Wikimedia Commons"
-    },
-    {
-      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Conical_Tower_-_Great_Enclosure_V_%2833736897638%29.jpg?width=900",
-      "alt": "The conical tower and the curved wall of the Great Enclosure",
-      "caption": "The Great Enclosure wall. Photo: Andrew Moore, CC BY-SA 2.0, via Wikimedia Commons"
-    }
-  ],
+  "photos": [],
   "highlightsTitle": "What You Can See",
   "highlightsIntro": "Walls, towers and views.",
   "highlights": [
@@ -366,6 +325,48 @@ const d = {
       "kicker": "The Hill Complex",
       "title": "The oldest part of the city"
     }
+  ],
+  "gallery": [
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg?width=900",
+      "alt": "The conical tower inside the Great Enclosure at Great Zimbabwe",
+      "caption": "The Conical Tower. Photo: Andrew Moore, CC BY-SA 2.0, via Wikimedia Commons"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Zimbabwe_-_aerial_view.jpg?width=900",
+      "alt": "An aerial view of the Great Zimbabwe ruins",
+      "caption": "Great Zimbabwe from the air. Photo: avialpert, CC BY-SA 2.0, via Wikimedia Commons"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Great-Zimbabwe.jpg?width=900",
+      "alt": "The Great Enclosure and the valley ruins at Great Zimbabwe",
+      "caption": "The Great Enclosure and the valley ruins. Photo: Jan Derk, public domain, via Wikimedia Commons"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1759164882609-58b00ec3b09a?q=80&w=800&auto=format&fit=crop",
+      "alt": "Victoria Falls at sunrise in Zimbabwe",
+      "caption": "Zimbabwe’s other World Heritage site: Victoria Falls"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1657644894968-cc7dd0c56842?q=80&w=800&auto=format&fit=crop",
+      "alt": "A giraffe eating from a tree in Hwange National Park",
+      "caption": "The savannah wildlife of Zimbabwe"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1488158302608-a31885ac02ff?q=80&w=800&auto=format&fit=crop",
+      "alt": "A herd of elephants drinking at a lake in Hwange National Park",
+      "caption": "Elephants in Hwange, a day’s drive away"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Zimbabwe_Hill_Complex.jpg?width=900",
+      "alt": "The Hill Complex at Great Zimbabwe",
+      "caption": "The Hill Complex. Photo: Andrew Moore, CC BY-SA 2.0, via Wikimedia Commons"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Conical_Tower_-_Great_Enclosure_V_%2833736897638%29.jpg?width=900",
+      "alt": "The conical tower and the curved wall of the Great Enclosure",
+      "caption": "The Great Enclosure wall. Photo: Andrew Moore, CC BY-SA 2.0, via Wikimedia Commons"
+    }
   ]
 }
 
@@ -487,18 +488,6 @@ export default function Page() {
       <CinemaBand band={d.bands[0]} />
 
       <div className="mx-auto max-w-6xl px-6 py-12">
-        {/* Photos */}
-        {d.photos.length > 0 && (
-          <section className="mb-14">
-            <SectionHeading icon="📸" title={`${d.shortName} in Pictures`} />
-
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {d.photos.map((p) => (
-                <PhotoCard key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
-              ))}
-            </div>
-          </section>
-        )}
 
         {/* Highlights */}
         <section className="mb-14">
@@ -662,6 +651,33 @@ export default function Page() {
             ))}
           </div>
         </section>
+
+      </div>
+
+      {/* All photos: slide to see them */}
+      <section id="photos" className="scroll-mt-6 bg-gradient-to-br from-violet-700 via-fuchsia-700 to-orange-600 text-white">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <h2 className="text-3xl font-extrabold sm:text-4xl [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">📸 {d.shortName} in pictures</h2>
+          <p className="mt-3 text-lg font-semibold">Slide to see them all.</p>
+          <div className="mt-8">
+            <SwipeStrip label={`${d.shortName} photos`}>
+              {d.gallery.map((p) => (
+                <figure key={p.src} className="w-full overflow-hidden rounded-3xl bg-white text-gray-900 shadow-lg">
+                  <img
+                    src={p.src}
+                    alt={p.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover saturate-[1.2]"
+                  />
+                  <figcaption className="p-4 font-bold">{p.caption}</figcaption>
+                </figure>
+              ))}
+            </SwipeStrip>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
 
         {/* Plan CTA */}
         <section
