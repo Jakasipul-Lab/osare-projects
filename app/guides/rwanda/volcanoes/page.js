@@ -4,9 +4,9 @@ import { HeroSlider, SwipeStrip } from '@/components/PhotoSlider'
 import { buildMetadata, buildFAQSchema } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: 'Gorilla Trekking Rwanda 2027: Permit Price, Volcanoes Park Guide',
+  title: 'Gorilla Trekking Rwanda: Permit Price, Volcanoes Park Guide',
   description:
-    'Plan a gorilla trek in Volcanoes National Park, Rwanda: permit price for 2027, the November to May offer, how to get there from Kigali, what to wear and FAQs.',
+    'Plan a gorilla trek in Volcanoes National Park, Rwanda: permit price, the November to May offer, how to get there from Kigali, what to wear and FAQs.',
   path: '/guides/rwanda/volcanoes',
 })
 
@@ -35,7 +35,7 @@ const GALLERY = [
 
 // What visitors from outside Africa pay, per person.
 const FEES = [
-  { park: 'Gorilla permit, 2027', usd: 'USD 1,500', note: 'Park entry, ranger guide and one hour with a gorilla family.' },
+  { park: 'Gorilla permit', usd: 'USD 1,500', note: 'Park entry, ranger guide and one hour with a gorilla family.' },
   { park: 'Gorilla permit, November to May offer', usd: 'about USD 1,050', note: '30% off. Nights in Akagera or Nyungwe may be required, so ask for the current conditions.' },
   { park: 'Golden monkeys', usd: 'about USD 100', note: 'Track playful golden monkeys in the bamboo.' },
   { park: 'Mount Bisoke or Dian Fossey hike', usd: 'about USD 75', note: 'A crater lake hike, or the walk to Dian Fossey’s grave.' },
