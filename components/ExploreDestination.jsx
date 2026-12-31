@@ -10,7 +10,7 @@ export function inviteLink() {
   const text =
     'Hello, OSARE is a travel directory for East and Southern Africa. ' +
     'You can list your tours, hotel or transport business for free, with no monthly fee. ' +
-    `OSARE earns 5% only on confirmed bookings. ${SITE}/list-your-business`
+    `${SITE}/list-your-business`
   return `https://wa.me/?text=${encodeURIComponent(text)}`
 }
 
@@ -22,8 +22,7 @@ export function LocalBusinessInvite({ country }) {
       <h2 className="text-2xl font-extrabold text-gray-900">Looking for a local tourism business{where}?</h2>
       <p className="mt-3 max-w-3xl leading-7 text-gray-700">
         OSARE lists tour operators, hotels, guides and transport providers. If you know a good one{where}, or you run
-        one yourself, invite them to join. Listing is free, there is no monthly fee, and OSARE earns 5% only on
-        bookings that are confirmed.
+        one yourself, invite them to join. Listing is free and there is no monthly fee.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
