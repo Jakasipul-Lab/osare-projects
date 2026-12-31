@@ -553,7 +553,9 @@ function Home({ go }) {
                 </div>
               </a>
             ))}
-            <button onClick={() => go('safari')} className="flex flex-col items-start justify-center rounded-2xl bg-gradient-to-br from-[#1e3a8a] to-[#15803d] p-8 text-left text-white shadow-sm transition hover:shadow-lg">
+            <button onClick={() => go('safari')} className="group relative isolate flex min-h-[20rem] flex-col items-start justify-end overflow-hidden rounded-2xl bg-[#14532d] p-8 text-left text-white shadow-sm transition hover:shadow-lg">
+              <img src="https://images.unsplash.com/photo-1599921777960-ac7c40d1bc60?q=80&w=800&auto=format&fit=crop" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#14532d]/95 via-[#14532d]/75 to-[#1e3a8a]/40" />
               <span className="text-xs font-bold uppercase tracking-wide text-orange-300">All operators</span>
               <h3 className="mt-2 text-2xl font-extrabold">See all offers</h3>
               <p className="mt-3 text-sm text-white/85">Safaris, Kilimanjaro climbs, hotels, car hire and more. Free to ask, no payment now.</p>
