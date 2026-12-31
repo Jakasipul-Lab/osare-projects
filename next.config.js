@@ -25,6 +25,11 @@ const nextConfig = {
     return [
       { source: '/ads', destination: '/advertise', permanent: false },
       { source: '/index.html', destination: '/', permanent: true },
+      // Guides that were renamed. The old addresses lead to the new pages.
+      { source: '/guides/sudan/meroe', destination: '/guides/sudan/meroe-pyramids', permanent: true },
+      { source: '/guides/sudan/jebel-barkal', destination: '/guides/sudan/jebel-barkal-karima', permanent: true },
+      { source: '/guides/sudan/khartoum', destination: '/guides/sudan/khartoum-nile-confluence', permanent: true },
+      { source: '/guides/dr-congo', destination: '/guides/congo-drc', permanent: true },
     ];
   },
   async headers() {
