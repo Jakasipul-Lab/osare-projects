@@ -110,16 +110,6 @@ const d = {
       "src": "https://images.unsplash.com/photo-1516799175873-1d0a42e4a668?q=80&w=800&auto=format&fit=crop",
       "alt": "A leopard lying on a bare tree",
       "caption": "A leopard (photo tagged Botswana)"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1593507105697-ec89b79ca16e?q=80&w=800&auto=format&fit=crop",
-      "alt": "A lion on water",
-      "caption": "A lion (photo tagged Botswana)"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1704236153953-5d4a7ad5a456?q=80&w=800&auto=format&fit=crop",
-      "alt": "Birds on the shore of a lake",
-      "caption": "Birds at a waterhole in the Delta"
     }
   ],
   "highlightsTitle": "What You Can See",
@@ -311,7 +301,21 @@ const d = {
       "text": "Salt pans, baobabs and zebra migrations."
     }
   ],
-  "links": []
+  "links": [],
+  "bands": [
+    {
+      "src": "https://images.unsplash.com/photo-1593507105697-ec89b79ca16e?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A lion on water",
+      "kicker": "Moremi",
+      "title": "A lion (photo tagged Botswana)"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1704236153953-5d4a7ad5a456?q=80&w=1600&auto=format&fit=crop",
+      "alt": "Birds on the shore of a lake",
+      "kicker": "Moremi",
+      "title": "Birds at a waterhole in the Delta"
+    }
+  ]
 }
 
 export default function Page() {
@@ -431,6 +435,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[0]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Photos */}
         {d.photos.length > 0 && (
           <section className="mb-14">
@@ -466,6 +475,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[1]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Seasons */}
         <section className="mb-14">
           <SectionHeading
@@ -764,5 +778,26 @@ function PhotoCard({ src, alt, caption }) {
       </div>
       <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
+  )
+}
+
+function CinemaBand({ band }) {
+  return (
+    <section className="relative isolate my-4 flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-green-950">
+      <img
+        src={band.src}
+        alt={band.alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {band.kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {band.title}
+        </h2>
+      </div>
+    </section>
   )
 }
