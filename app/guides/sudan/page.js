@@ -320,10 +320,10 @@ export default function Page() {
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <a
-              href="#places"
+              href="#trips-stays"
               className="rounded-xl bg-amber-400 px-6 py-3 text-center font-bold text-green-950 shadow-lg hover:bg-amber-300"
             >
-              See the top places
+              See Trips & Stays
             </a>
             <a
               href="#plan"
@@ -403,6 +403,11 @@ export default function Page() {
           ))}
         </div>
       </Section>
+
+      {/* TRIPS & STAYS (near the top) */}
+      <div id="trips-stays" className="scroll-mt-6">
+        <GuideTripCta country="Sudan" links={d.links} wide />
+      </div>
 
       {/* Why visit */}
       <Section title="🌍 Why visit Sudan" label="bg-rose-600">
@@ -554,11 +559,6 @@ export default function Page() {
           ))}
         </div>
       </Section>
-
-      {/* Explore boxes and business invite */}
-      <div className="pt-6">
-        <GuideTripCta country="Sudan" links={d.links} wide />
-      </div>
 
       {/* All photos */}
       <Band id="photos" colors="from-violet-700 via-fuchsia-700 to-orange-600">
