@@ -110,16 +110,6 @@ const d = {
       "src": "https://images.unsplash.com/photo-1590214780567-b48c7c927b7c?q=80&w=800&auto=format&fit=crop",
       "alt": "Two hippos wading through a shallow river",
       "caption": "Hippos in the Delta"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1704236153953-5d4a7ad5a456?q=80&w=800&auto=format&fit=crop",
-      "alt": "A flock of birds on the shore of a lake",
-      "caption": "Birds at a waterhole"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1652778287834-d626affb8eff?q=80&w=800&auto=format&fit=crop",
-      "alt": "A lone tree reflected in calm lake water",
-      "caption": "A lone tree reflected in still water"
     }
   ],
   "highlightsTitle": "What You Can See",
@@ -312,7 +302,21 @@ const d = {
       "text": "Salt pans, baobabs and zebra migrations."
     }
   ],
-  "links": []
+  "links": [],
+  "bands": [
+    {
+      "src": "https://images.unsplash.com/photo-1704236153953-5d4a7ad5a456?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A flock of birds on the shore of a lake",
+      "kicker": "Okavango Delta",
+      "title": "Birds at a waterhole"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1652778287834-d626affb8eff?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A lone tree reflected in calm lake water",
+      "kicker": "Okavango Delta",
+      "title": "A lone tree reflected in still water"
+    }
+  ]
 }
 
 export default function Page() {
@@ -432,6 +436,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[0]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Photos */}
         {d.photos.length > 0 && (
           <section className="mb-14">
@@ -467,6 +476,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[1]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Seasons */}
         <section className="mb-14">
           <SectionHeading
@@ -765,5 +779,26 @@ function PhotoCard({ src, alt, caption }) {
       </div>
       <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
+  )
+}
+
+function CinemaBand({ band }) {
+  return (
+    <section className="relative isolate my-4 flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-green-950">
+      <img
+        src={band.src}
+        alt={band.alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {band.kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {band.title}
+        </h2>
+      </div>
+    </section>
   )
 }
