@@ -506,6 +506,12 @@ const GUIDES = [
   blurb: "Dzanga Bai forest elephants, western lowland gorillas, Boali Falls and practical travel information.",
   img: 'https://commons.wikimedia.org/wiki/Special:FilePath/African_elephant,_Dzanga_Sangha,_Central_African_Republic_(18322370163).jpg?width=800',
 },
+{
+  href: '/guides/cameroon',
+  title: "Cameroon Travel Guide",
+  blurb: "Mount Cameroon, Lobé Falls, Limbe and Kribi beaches, Waza wildlife and practical travel information for Cameroon.",
+  img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Les_chutes_de_la_lob%C3%A9_kribi_cameroon1.jpg?width=800',
+},
 ]
 
 export default function GuidesIndex() {
