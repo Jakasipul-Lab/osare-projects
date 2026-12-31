@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import GuideTripCta from '../../GuideTripCta'
+import { HeroSlider, SwipeStrip } from '@/components/PhotoSlider'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
@@ -110,16 +111,6 @@ const d = {
       "src": "https://images.unsplash.com/photo-1517584623449-78bf7667d0f6?q=80&w=800&auto=format&fit=crop",
       "alt": "Dolphins in calm water",
       "caption": "Dolphins swim along the coast"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1544298903-35eee5a95b4d?q=80&w=800&auto=format&fit=crop",
-      "alt": "A beach beside a palm tree",
-      "caption": "A Mozambique beach"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1761205930684-d8de865e6886?q=80&w=800&auto=format&fit=crop",
-      "alt": "People walking on a sandy beach",
-      "caption": "A beach walk"
     }
   ],
   "highlightsTitle": "What You Can See",
@@ -159,14 +150,9 @@ const d = {
   "seasonsIntro": "Whale sharks peak from October to March, and the dry months are most comfortable.",
   "seasons": [
     {
-      "months": "May to October",
+      "months": "May to November",
       "title": "Dry season",
-      "text": "The best time overall: sunny, dry and cooler, with good wildlife viewing and diving."
-    },
-    {
-      "months": "November to April",
-      "title": "Hot and wet",
-      "text": "Hot, humid and rainy, with fewer visitors and lower prices. Some roads and camps are hard to reach."
+      "text": "The best time overall: sunny, dry and cooler, with good diving conditions and comfortable beach days."
     },
     {
       "months": "June to September",
@@ -177,6 +163,11 @@ const d = {
       "months": "October to March",
       "title": "Whale sharks",
       "text": "Peak season for whale sharks around Tofo."
+    },
+    {
+      "months": "December to April",
+      "title": "Hot and wet",
+      "text": "Hot, humid and rainy, with fewer visitors and lower prices."
     }
   ],
   "gettingIntro": "Fly to Inhambane, a short drive from Tofo.",
@@ -314,25 +305,74 @@ const d = {
       "text": "A UNESCO island of forts and old streets."
     }
   ],
-  "links": []
+  "links": [],
+  "slides": [
+    {
+      "src": "https://images.unsplash.com/photo-1639309527384-02fec9eff92a?q=80&w=1600&auto=format&fit=crop",
+      "alt": "An aerial view of a small coastal town on a beach in Mozambique",
+      "caption": "Tofo and Inhambane"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1517584623449-78bf7667d0f6?q=80&w=1600&auto=format&fit=crop",
+      "alt": "Dolphins in calm water",
+      "caption": "Dolphins swim along the coast"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1544298903-35eee5a95b4d?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A beach beside a palm tree",
+      "caption": "A Mozambique beach"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1761205930684-d8de865e6886?q=80&w=1600&auto=format&fit=crop",
+      "alt": "People walking on a sandy beach",
+      "caption": "A beach walk"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "https://images.unsplash.com/photo-1639309527384-02fec9eff92a?q=80&w=900&auto=format&fit=crop",
+      "alt": "An aerial view of a small town on a beach",
+      "caption": "A coastal town in Mozambique"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1517584623449-78bf7667d0f6?q=80&w=900&auto=format&fit=crop",
+      "alt": "Dolphins in calm water",
+      "caption": "Dolphins swim along the coast"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1544298903-35eee5a95b4d?q=80&w=900&auto=format&fit=crop",
+      "alt": "A beach beside a palm tree",
+      "caption": "A Mozambique beach"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1761205930684-d8de865e6886?q=80&w=900&auto=format&fit=crop",
+      "alt": "People walking on a sandy beach",
+      "caption": "A beach walk"
+    }
+  ],
+  "bands": [
+    {
+      "src": "https://images.unsplash.com/photo-1544298903-35eee5a95b4d?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A beach beside a palm tree",
+      "kicker": "Tofo",
+      "title": "A Mozambique beach"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1761205930684-d8de865e6886?q=80&w=1600&auto=format&fit=crop",
+      "alt": "People walking on a sandy beach",
+      "kicker": "Tofo",
+      "title": "A beach walk"
+    }
+  ]
 }
 
 export default function Page() {
   return (
     <main className="min-h-screen bg-stone-50">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
-        {d.heroImage && (
-          <div className="absolute inset-0">
-            <img
-              src={d.heroImage}
-              alt={d.heroAlt}
-              className="h-full w-full object-cover opacity-40"
-            />
-          </div>
-        )}
+      <HeroSlider slides={d.slides}>
 
-        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-8 pt-32">
           <div className="max-w-4xl">
             <Link
               href="/guides/mozambique"
@@ -345,7 +385,7 @@ export default function Page() {
               Mozambique Destination Guide
             </p>
 
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
               {d.name}
             </h1>
 
@@ -355,10 +395,10 @@ export default function Page() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="#plan"
+                href="#trips-stays"
                 className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
               >
-                Plan this trip
+                See Trips &amp; Stays
               </a>
               <a
                 href="#faq"
@@ -369,7 +409,7 @@ export default function Page() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroSlider>
 
       <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Information status */}
@@ -401,6 +441,11 @@ export default function Page() {
             ))}
           </div>
         </section>
+
+        {/* Trips and stays (near the top) */}
+        <div id="trips-stays" className="mb-14 scroll-mt-6">
+          <GuideTripCta country="Mozambique" links={d.links} />
+        </div>
 
         {/* Why visit */}
         <section className="mb-14">
@@ -434,18 +479,11 @@ export default function Page() {
           </div>
         </section>
 
-        {/* Photos */}
-        {d.photos.length > 0 && (
-          <section className="mb-14">
-            <SectionHeading icon="📸" title={`${d.shortName} in Pictures`} />
+      </div>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {d.photos.map((p) => (
-                <PhotoCard key={p.src} src={p.src} alt={p.alt} caption={p.caption} />
-              ))}
-            </div>
-          </section>
-        )}
+      <CinemaBand band={d.bands[0]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
 
         {/* Highlights */}
         <section className="mb-14">
@@ -469,6 +507,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[1]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Seasons */}
         <section className="mb-14">
           <SectionHeading
@@ -605,6 +648,33 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      {/* All photos: slide to see them */}
+      <section id="photos" className="scroll-mt-6 bg-gradient-to-br from-violet-700 via-fuchsia-700 to-orange-600 text-white">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <h2 className="text-3xl font-extrabold sm:text-4xl [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">📸 {d.shortName} in pictures</h2>
+          <p className="mt-3 text-lg font-semibold">Slide to see them all.</p>
+          <div className="mt-8">
+            <SwipeStrip label={`${d.shortName} photos`}>
+              {d.gallery.map((p) => (
+                <figure key={p.src} className="w-full overflow-hidden rounded-3xl bg-white text-gray-900 shadow-lg">
+                  <img
+                    src={p.src}
+                    alt={p.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover saturate-[1.2]"
+                  />
+                  <figcaption className="p-4 font-bold">{p.caption}</figcaption>
+                </figure>
+              ))}
+            </SwipeStrip>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
+
         {/* Plan CTA */}
         <section
           id="plan"
@@ -684,7 +754,6 @@ export default function Page() {
           </section>
         )}
 
-        <GuideTripCta country="Mozambique" links={d.links} />
 
         <section className="border-t pt-8">
           <Link
@@ -767,5 +836,26 @@ function PhotoCard({ src, alt, caption }) {
       </div>
       <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
+  )
+}
+
+function CinemaBand({ band }) {
+  return (
+    <section className="relative isolate my-4 flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-green-950">
+      <img
+        src={band.src}
+        alt={band.alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {band.kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {band.title}
+        </h2>
+      </div>
+    </section>
   )
 }
