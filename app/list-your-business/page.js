@@ -3,7 +3,7 @@ import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
   title: 'List Your Company | OSARE East Africa Safari Vendors',
-  description: 'List your tour, safari, hotel or transport business on OSARE for free. No monthly fee. OSARE earns 5% only on confirmed bookings.',
+  description: 'List your tour, safari, hotel or transport business on OSARE for free. No monthly fee, and enquiries from travellers go directly to you.',
   path: '/list-your-business',
 })
 
@@ -28,8 +28,8 @@ export default function ListYourBusinessPage() {
             <p className="mt-2 text-sm text-slate-600">Travellers contact you directly, so you deal with them yourself.</p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="font-bold text-[#f97316]">5% on confirmed bookings</h3>
-            <p className="mt-2 text-sm text-slate-600">OSARE earns only when an enquiry becomes a confirmed booking.</p>
+            <h3 className="font-bold text-[#f97316]">Clear partnership</h3>
+            <p className="mt-2 text-sm text-slate-600">You receive our Partnership Agreement in writing, with all terms. OSARE earns only when a booking is confirmed.</p>
           </div>
         </div>
 
