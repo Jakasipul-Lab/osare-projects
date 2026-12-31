@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import GuideTripCta from '../../GuideTripCta'
+import { HeroSlider } from '@/components/PhotoSlider'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
@@ -12,8 +13,8 @@ const d = {
   "name": "Great Zimbabwe Ruins",
   "shortName": "Great Zimbabwe",
   "intro": "Great Zimbabwe is a medieval stone city near Masvingo that gave the country its name. Its massive dry-stone walls were built without mortar by the ancestors of the Shona people and are among the most important archaeological sites in sub-Saharan Africa.",
-  "heroImage": "https://images.unsplash.com/photo-1759164882609-58b00ec3b09a?q=80&w=1600&auto=format&fit=crop",
-  "heroAlt": "Victoria Falls at sunrise, another of Zimbabwe’s World Heritage sites",
+  "heroImage": "https://commons.wikimedia.org/wiki/Special:FilePath/Great-Zimbabwe.jpg?width=1800",
+  "heroAlt": "The Great Enclosure and the valley ruins at Great Zimbabwe",
   "facts": [
     {
       "icon": "📍",
@@ -102,6 +103,21 @@ const d = {
   ],
   "photos": [
     {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg?width=900",
+      "alt": "The conical tower inside the Great Enclosure at Great Zimbabwe",
+      "caption": "The Conical Tower. Photo: Andrew Moore, CC BY-SA 2.0, via Wikimedia Commons"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Zimbabwe_-_aerial_view.jpg?width=900",
+      "alt": "An aerial view of the Great Zimbabwe ruins",
+      "caption": "Great Zimbabwe from the air. Photo: avialpert, CC BY-SA 2.0, via Wikimedia Commons"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Great-Zimbabwe.jpg?width=900",
+      "alt": "The Great Enclosure and the valley ruins at Great Zimbabwe",
+      "caption": "The Great Enclosure and the valley ruins. Photo: Jan Derk, public domain, via Wikimedia Commons"
+    },
+    {
       "src": "https://images.unsplash.com/photo-1759164882609-58b00ec3b09a?q=80&w=800&auto=format&fit=crop",
       "alt": "Victoria Falls at sunrise in Zimbabwe",
       "caption": "Zimbabwe’s other World Heritage site: Victoria Falls"
@@ -115,6 +131,16 @@ const d = {
       "src": "https://images.unsplash.com/photo-1488158302608-a31885ac02ff?q=80&w=800&auto=format&fit=crop",
       "alt": "A herd of elephants drinking at a lake in Hwange National Park",
       "caption": "Elephants in Hwange, a day’s drive away"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Zimbabwe_Hill_Complex.jpg?width=900",
+      "alt": "The Hill Complex at Great Zimbabwe",
+      "caption": "The Hill Complex. Photo: Andrew Moore, CC BY-SA 2.0, via Wikimedia Commons"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Conical_Tower_-_Great_Enclosure_V_%2833736897638%29.jpg?width=900",
+      "alt": "The conical tower and the curved wall of the Great Enclosure",
+      "caption": "The Great Enclosure wall. Photo: Andrew Moore, CC BY-SA 2.0, via Wikimedia Commons"
     }
   ],
   "highlightsTitle": "What You Can See",
@@ -299,25 +325,57 @@ const d = {
       "text": "Zimbabwe’s largest park and its great elephant herds."
     }
   ],
-  "links": []
+  "links": [],
+  "slides": [
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Great-Zimbabwe.jpg?width=1800",
+      "alt": "The Great Enclosure and the valley ruins at Great Zimbabwe",
+      "caption": "The Great Enclosure"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Zimbabwe_Hill_Complex.jpg?width=1800",
+      "alt": "The Hill Complex at Great Zimbabwe",
+      "caption": "The Hill Complex"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Conical_Tower_-_Great_Enclosure_III_%2833736918448%29.jpg?width=1800",
+      "alt": "The conical tower inside the Great Enclosure",
+      "caption": "The Conical Tower"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Great_Zimbabwe_-_aerial_view.jpg?width=1800",
+      "alt": "An aerial view of the Great Zimbabwe ruins",
+      "caption": "Great Zimbabwe from the air"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1759164882609-58b00ec3b09a?q=80&w=1800&auto=format&fit=crop",
+      "alt": "Victoria Falls at sunrise in Zimbabwe",
+      "caption": "Victoria Falls, Zimbabwe’s other World Heritage site"
+    }
+  ],
+  "bands": [
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Conical_Tower_-_Great_Enclosure_V_%2833736897638%29.jpg?width=1800",
+      "alt": "The conical tower and the curved wall of the Great Enclosure",
+      "kicker": "Great Zimbabwe",
+      "title": "Walls built without mortar"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Great_Zimbabwe_Hill_Complex.jpg?width=1800",
+      "alt": "The Hill Complex at Great Zimbabwe",
+      "kicker": "The Hill Complex",
+      "title": "The oldest part of the city"
+    }
+  ]
 }
 
 export default function Page() {
   return (
     <main className="min-h-screen bg-stone-50">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 text-white">
-        {d.heroImage && (
-          <div className="absolute inset-0">
-            <img
-              src={d.heroImage}
-              alt={d.heroAlt}
-              className="h-full w-full object-cover opacity-40"
-            />
-          </div>
-        )}
+      <HeroSlider slides={d.slides}>
 
-        <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-24">
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-8 pt-32">
           <div className="max-w-4xl">
             <Link
               href="/guides/zimbabwe"
@@ -330,7 +388,7 @@ export default function Page() {
               Zimbabwe Destination Guide
             </p>
 
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
+            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
               {d.name}
             </h1>
 
@@ -340,10 +398,10 @@ export default function Page() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="#plan"
+                href="#trips-stays"
                 className="rounded-xl bg-amber-400 px-6 py-3 font-bold text-green-950 hover:bg-amber-300"
               >
-                Plan this trip
+                See Trips &amp; Stays
               </a>
               <a
                 href="#faq"
@@ -354,7 +412,7 @@ export default function Page() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroSlider>
 
       <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Information status */}
@@ -386,6 +444,11 @@ export default function Page() {
             ))}
           </div>
         </section>
+
+        {/* Trips and stays (near the top) */}
+        <div id="trips-stays" className="mb-14 scroll-mt-6">
+          <GuideTripCta country="Zimbabwe" links={d.links} />
+        </div>
 
         {/* Why visit */}
         <section className="mb-14">
@@ -419,6 +482,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[0]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Photos */}
         {d.photos.length > 0 && (
           <section className="mb-14">
@@ -454,6 +522,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[1]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Seasons */}
         <section className="mb-14">
           <SectionHeading
@@ -669,7 +742,6 @@ export default function Page() {
           </section>
         )}
 
-        <GuideTripCta country="Zimbabwe" links={d.links} />
 
         <section className="border-t pt-8">
           <Link
@@ -752,5 +824,26 @@ function PhotoCard({ src, alt, caption }) {
       </div>
       <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
+  )
+}
+
+function CinemaBand({ band }) {
+  return (
+    <section className="relative isolate my-4 flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-green-950">
+      <img
+        src={band.src}
+        alt={band.alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {band.kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {band.title}
+        </h2>
+      </div>
+    </section>
   )
 }
