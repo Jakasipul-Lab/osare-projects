@@ -513,7 +513,7 @@ function Home({ go }) {
           <div className="mt-10 grid gap-6 md:grid-cols-4">
             {[
               { icon: <ShieldCheck className="h-6 w-6" />, t: 'Trusted vendors', d: 'Verified operators with office & location shown.' },
-              { icon: <Percent className="h-6 w-6" />, t: 'Free for tourists', d: 'You pay nothing extra. Vendors pay us 5%, not you.' },
+              { icon: <Percent className="h-6 w-6" />, t: 'Free for tourists', d: 'OSARE never charges you a booking fee. Operators pay us a commission.' },
               { icon: <TrendingUp className="h-6 w-6" />, t: 'Off-peak prices', d: 'Low-season deals surfaced automatically.' },
               { icon: <MessageCircle className="h-6 w-6" />, t: 'Book on WhatsApp', d: 'One tap to reach the vendor and confirm.' },
             ].map((f, i) => (
@@ -572,7 +572,7 @@ function Home({ go }) {
             <div>
               <img src="/osare-qr-join-partners.png" alt="Scan to join OSARE as a vendor" className="mx-auto h-44 w-44" />
               <p className="mt-3 font-bold text-slate-900">Own a safari business?</p>
-              <p className="text-sm text-slate-500">Scan to join free. We only charge 5% on confirmed bookings.</p>
+              <p className="text-sm text-slate-500">Scan to join free. No monthly fee.</p>
             </div>
           </div>
         </div>
@@ -646,7 +646,7 @@ function Dashboard() {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h1 className="text-3xl font-extrabold">Vendor Revenue Dashboard</h1>
-              <p className="mt-1 text-white/85">Track booking leads and estimated 5% commission revenue.</p>
+              <p className="mt-1 text-white/85">Track booking leads and estimated commission revenue.</p>
             </div>
             <Button variant="secondary" onClick={load} className="gap-2 bg-white text-[#1e3a8a] hover:bg-slate-100">
               Refresh
@@ -967,7 +967,7 @@ function VendorAuth({ onAuth }) {
       <div className="mb-6 text-center">
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#1e3a8a] to-[#f97316] text-white"><Building2 className="h-7 w-7" /></span>
         <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Vendor Portal</h1>
-        <p className="text-sm text-slate-500">List your services and track your bookings. We only charge 5% on bookings.</p>
+        <p className="text-sm text-slate-500">List your services and track your enquiries. Free to be listed, no monthly fee.</p>
       </div>
       <Card className="border-slate-200">
         <CardContent className="p-6">
@@ -1007,7 +1007,7 @@ function VendorAuth({ onAuth }) {
                   <Link href="/terms" target="_blank" className="underline text-[#1e3a8a] font-medium">
                     Vendor Terms &amp; Commission Agreement
                   </Link>{' '}
-                  (5% commission on bookings, payable within 48 hours).
+                  (commission on confirmed bookings, payable within 7 days).
                 </label>
               </div>
             )}
@@ -1075,7 +1075,7 @@ function VendorPortal({ token, vendor, onAuth, onLogout }) {
       <div className="mt-8 grid gap-5 sm:grid-cols-3">
         <StatCard label="My Listings" value={stats?.listings ?? listings.length} icon={<Compass className="h-5 w-5" />} color="#1e3a8a" />
         <StatCard label="Booking Leads" value={stats?.leads ?? 0} icon={<MessageCircle className="h-5 w-5" />} color="#f97316" />
-        <StatCard label="Commission Owed (5%)" value={`$${stats?.commissionOwedUSD ?? 0}`} icon={<Percent className="h-5 w-5" />} color="#10b981" />
+        <StatCard label="Commission Owed" value={`$${stats?.commissionOwedUSD ?? 0}`} icon={<Percent className="h-5 w-5" />} color="#10b981" />
       </div>
       <Tabs defaultValue="listings" className="mt-8">
         <TabsList>
@@ -1388,7 +1388,7 @@ function App() {
   <h4 className="font-semibold text-white">Vendors</h4>
   <ul className="mt-3 space-y-2 text-sm">
     <li><button onClick={() => go('vendor')} className="hover:text-white">Become a Partner</button></li>
-    <li className="text-slate-400">Only 5% on bookings</li>
+    <li className="text-slate-400">Free listing, no monthly fee</li>
   </ul>
 </div>
 <div>
