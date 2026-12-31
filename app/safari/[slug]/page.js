@@ -1,5 +1,5 @@
 import { getVendorBySlug, getAllVendors } from '@/lib/vendorData'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -53,8 +53,18 @@ export default async function VendorDetailPage({ params }) {
   const { slug } = await params
   const item = await getVendorBySlug(slug)
 
-  if (!item) notFound()
-    // Link to the vendor's overview page, only when the vendor has more than one offer.
+  if (!item) {
+    // No listings at all means the database did not answer. Report a temporary error,
+    // so Google tries again later instead of removing the page as "not found".
+    const all = await getAllVendors()
+    if (!all.length) throw new Error('Listings could not be loaded, please try again')
+    notFound()
+  }
+
+  // When a listing gets a new title, its address changes. Send the old address to the new one.
+  if (slug !== item.slug) permanentRedirect(`/safari/${item.slug}`)
+
+  // Link to the vendor's overview page, only when the vendor has more than one offer.
   const toVendorSlug = (name) => String(name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
   const vendorSlug = toVendorSlug(item.vendor)
   const sameVendor = (await getAllVendors()).filter((v) => toVendorSlug(v.vendor) === vendorSlug)
