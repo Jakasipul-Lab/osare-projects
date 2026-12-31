@@ -3,9 +3,9 @@ import { buildMetadata } from '@/lib/seo'
 import GuideTripCta from '../GuideTripCta'
 
 export const metadata = buildMetadata({
-  title: 'Kenya Travel Guide: Safari, Costs, Best Time & Visa',
+  title: 'Kenya Travel Guide for First-Timers: Safari Cost, Best Time, eTA',
   description:
-    'Plan your Kenya trip: Maasai Mara, Amboseli and the coast, what it costs, best time to go, visa rules, safety and where to stay. Free guide.',
+    'First time in Kenya? Safari cost, best time to go month by month, eTA entry rules, a simple 7-day plan, and where to book trusted operators.',
   path: '/guides/kenya',
 })
 
@@ -30,6 +30,22 @@ const FAQS = [
   {
     q: 'Which Kenyan destinations should I start with?',
     a: 'First-time visitors usually start with the Maasai Mara for wildlife, add Amboseli for views of Mount Kilimanjaro or Lake Nakuru and Lake Naivasha for a different landscape, and finish on the coast at Diani, Watamu or Lamu. Nairobi National Park is an easy half-day trip from the capital.',
+  },
+  {
+    q: 'How many days do I need for a Kenya safari?',
+    a: 'Most first-time visitors are happy with 5 to 7 days: two or three nights in the Maasai Mara, one or two nights in Amboseli or Lake Nakuru, and a night in Nairobi at each end. Add 3 to 5 days if you want to finish on the coast at Diani, Watamu or Lamu.',
+  },
+  {
+    q: 'Is Kenya a good choice for a first safari?',
+    a: 'Yes. Kenya has a long safari tradition, many experienced operators, good road and air links between Nairobi and the parks, and a wide range of budgets. You can see lions, elephants and giraffes in a few days and combine the safari with a beach holiday.',
+  },
+  {
+    q: 'When can I see the Great Migration in Kenya?',
+    a: 'The wildebeest herds usually cross into the Maasai Mara from Tanzania around July and stay until about October. Exact dates change from year to year with the rains, so book flexible dates and speak to your operator close to the time.',
+  },
+  {
+    q: 'Kenya or Tanzania for a safari?',
+    a: 'Both are excellent. Kenya is easier to combine with a beach stay and has short transfers from Nairobi. Tanzania has the Serengeti, Ngorongoro and Mount Kilimanjaro. Many travellers do both. See the OSARE Tanzania guide to compare.',
   },
 ]
 
@@ -662,6 +678,129 @@ export default function KenyaGuidePage() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* FIRST-TIME PLANNER */}
+      <section id="first-time" className="mx-auto max-w-4xl px-6 pb-16">
+        <p className="text-sm font-bold uppercase tracking-wider text-green-700">
+          Planning basics
+        </p>
+        <h2 className="mt-2 text-3xl font-bold text-green-950">
+          Kenya safari for first-timers
+        </h2>
+        <p className="mt-3 leading-7 text-gray-700">
+          Three things decide almost every Kenya trip: when you go, what you
+          can spend, and how many days you have. Here is a simple way to
+          think about each.
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold text-green-950">
+          Best time to visit Kenya, month by month
+        </h3>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-5">
+            <p className="font-bold text-green-900">January to February</p>
+            <p className="mt-1 text-sm leading-6 text-gray-700">
+              Warm and mostly dry. Good game viewing and a good time for the
+              coast.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-5">
+            <p className="font-bold text-green-900">March to May</p>
+            <p className="mt-1 text-sm leading-6 text-gray-700">
+              The long rains. Green scenery, fewer visitors and lower prices,
+              but some roads and camps are harder to reach.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-5">
+            <p className="font-bold text-green-900">June to October</p>
+            <p className="mt-1 text-sm leading-6 text-gray-700">
+              The long dry season and the most popular time. The Great
+              Migration is usually in the Maasai Mara from about July to
+              October. Book early.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-5">
+            <p className="font-bold text-green-900">November to December</p>
+            <p className="mt-1 text-sm leading-6 text-gray-700">
+              The short rains. Showers are usually brief, the land is green
+              and the festive season is busy on the coast.
+            </p>
+          </div>
+        </div>
+
+        <h3 className="mt-10 text-xl font-bold text-green-950">
+          How much does a Kenya safari cost?
+        </h3>
+        <p className="mt-3 leading-7 text-gray-700">
+          As a rough guide, budget camping and shared-vehicle safaris often
+          cost USD 250 to 450 per person per day, mid-range lodges USD 500
+          to 900, and luxury camps much more. Park fees are charged per
+          person per day and rise in the busy season. When you compare
+          offers, check what is included: park fees, transfers, meals, drinks
+          and the driver-guide. You can see real packages and starting prices
+          from our operators in the{' '}
+          <a href="#packages" className="font-semibold text-green-800 underline">
+            Popular Kenya trips
+          </a>{' '}
+          section above.
+        </p>
+
+        <h3 className="mt-10 text-xl font-bold text-green-950">
+          A simple 7-day Kenya plan
+        </h3>
+        <ol className="mt-4 space-y-3 text-gray-700">
+          <li className="rounded-2xl border border-gray-200 p-4">
+            <span className="font-bold text-green-900">Day 1:</span> Arrive in
+            Nairobi. Rest, or visit{' '}
+            <Link href="/guides/kenya/nairobi-national-park" className="font-semibold text-green-800 underline">
+              Nairobi National Park
+            </Link>
+            .
+          </li>
+          <li className="rounded-2xl border border-gray-200 p-4">
+            <span className="font-bold text-green-900">Days 2 to 4:</span>{' '}
+            Maasai Mara for game drives with a driver-guide.
+          </li>
+          <li className="rounded-2xl border border-gray-200 p-4">
+            <span className="font-bold text-green-900">Days 5 to 6:</span>{' '}
+            <Link href="/guides/kenya/amboseli" className="font-semibold text-green-800 underline">
+              Amboseli
+            </Link>{' '}
+            for elephants with Mount Kilimanjaro behind them, or{' '}
+            <Link href="/guides/kenya/lake-nakuru" className="font-semibold text-green-800 underline">
+              Lake Nakuru
+            </Link>
+            .
+          </li>
+          <li className="rounded-2xl border border-gray-200 p-4">
+            <span className="font-bold text-green-900">Day 7:</span> Return to
+            Nairobi for your flight, or fly to the{' '}
+            <Link href="/guides/kenya/coast" className="font-semibold text-green-800 underline">
+              coast
+            </Link>{' '}
+            for a beach finish.
+          </li>
+        </ol>
+
+        <h3 className="mt-10 text-xl font-bold text-green-950">
+          Planning more than Kenya?
+        </h3>
+        <p className="mt-3 leading-7 text-gray-700">
+          Many travellers combine Kenya with its neighbours. Read our{' '}
+          <Link href="/guides/tanzania" className="font-semibold text-green-800 underline">
+            Tanzania guide
+          </Link>{' '}
+          for the Serengeti and Kilimanjaro, or the{' '}
+          <Link href="/guides/uganda" className="font-semibold text-green-800 underline">
+            Uganda guide
+          </Link>{' '}
+          for gorillas and chimpanzees. Travelling from the lake region? See{' '}
+          <Link href="/guides/kenya/kisumu" className="font-semibold text-green-800 underline">
+            Kisumu and Lake Victoria
+          </Link>
+          .
+        </p>
       </section>
 
       {/* FAQ */}
