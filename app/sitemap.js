@@ -163,6 +163,7 @@ export default async function sitemap() {
     { url: `${baseUrl}/guides/south-sudan/juba-jebel-kujur`, lastModified: '2026-12-27', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/guides/somalia`, lastModified: '2026-12-31', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/guides/central-african-republic`, lastModified: '2026-12-31', changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/guides/cameroon`, lastModified: '2026-12-31', changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/verified`, lastModified: '2026-10-30', changeFrequency: 'monthly', priority: 0.5 },
     { url: `${baseUrl}/kilimanjaro-climbing-companies`, lastModified: '2026-12-29', changeFrequency: 'daily', priority: 0.9 },
     { url: `${baseUrl}/maasai-mara-safari-operators`, lastModified: '2026-12-29', changeFrequency: 'daily', priority: 0.9 },
