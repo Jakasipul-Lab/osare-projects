@@ -17,23 +17,39 @@ function slugify(text) {
 
 async function getVendorListings(vendorSlug) {
   const result = await query('SELECT * FROM listings WHERE published = true ORDER BY created_at DESC')
-  const rows = (result && result.rows ? result.rows : []).filter((r) => slugify(r.vendor) === vendorSlug)
-  return rows.map(mapVendorRow)
+  const all = result && result.rows ? result.rows : []
+  // No offers at all means the database did not answer. Report a temporary error,
+  // so Google tries again later instead of removing the page as "not found".
+  if (!all.length) throw new Error('Listings could not be loaded, please try again')
+  return all.filter((r) => slugify(r.vendor) === vendorSlug).map(mapVendorRow)
 }
 
 function uniq(list) {
   return [...new Set(list.filter(Boolean))]
 }
 
-// The place that appears most often across the offers, as a one-item list.
-function topPlace(items) {
+const COUNTRIES = ['Kenya', 'Tanzania', 'Uganda', 'Rwanda', 'Burundi', 'Congo', 'Ethiopia', 'South Sudan']
+
+function byCount(names) {
   const counts = {}
-  items.forEach((i) => {
-    const p = String(i.location || '').split(',')[0].trim()
-    if (p) counts[p] = (counts[p] || 0) + 1
+  names.forEach((n) => {
+    counts[n] = (counts[n] || 0) + 1
   })
-  const best = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0]
-  return best ? [best] : []
+  return Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map((n) => ({ name: n, count: counts[n] }))
+}
+
+// Where the operator works: one place if more than half of the offers are there, otherwise the countries.
+function workPlaces(items) {
+  const top = byCount(items.map((i) => String(i.location || '').split(',')[0].trim()).filter(Boolean))[0]
+  if (top && top.count > items.length / 2) return [top.name]
+  return byCount(
+    items.flatMap((i) => COUNTRIES.filter((c) => `${i.title || ''} ${i.location || ''}`.includes(c)))
+  ).map((c) => c.name)
+}
+
+// ['Uganda', 'Rwanda', 'Kenya'] becomes "Uganda, Rwanda and Kenya".
+function joinNames(list) {
+  return list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`
 }
 
 export async function generateMetadata({ params }) {
@@ -42,13 +58,13 @@ export async function generateMetadata({ params }) {
   if (!items.length) return { title: 'Operator not found | OSARE' }
 
   const name = String(items[0].vendor || '').trim()
-  const places = topPlace(items)
+  const places = workPlaces(items)
 
   let title = `${name} – Tours, Prices & Free Enquiry | OSARE`
   if (title.length > 65) title = `${name} – Tours & Prices | OSARE`
   if (title.length > 65) title = `${name} | OSARE`
 
-  const description = `${name}${places.length ? ` in ${places.join(', ')}` : ''}: ${items.length} offer${items.length === 1 ? '' : 's'} with prices, routes and what is included. Send a free enquiry on OSARE, ${name} confirms price and dates.`
+  const description = `${name}${places.length ? ` in ${joinNames(places)}` : ''}: ${items.length} offer${items.length === 1 ? '' : 's'} with prices, routes and what is included. Send a free enquiry on OSARE, ${name} confirms price and dates.`
 
   const meta = buildMetadata({
     title,
@@ -69,7 +85,7 @@ export default async function VendorOverviewPage({ params }) {
   const name = String(items[0].vendor || '').trim()
   const verified = items.some((i) => i.isVerified)
   const categories = uniq(items.map((i) => String(i.category || '').trim())).slice(0, 4)
-  const places = topPlace(items)
+  const places = workPlaces(items)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -103,7 +119,7 @@ export default async function VendorOverviewPage({ params }) {
 
       <p className="mt-4 text-slate-700 leading-relaxed">
         Compare the tours of {name}
-        {places.length ? ` in ${places.join(', ')}` : ''}
+        {places.length ? ` in ${joinNames(places)}` : ''}
         {categories.length ? ` (${categories.join(', ')})` : ''}. Open an offer to see the price, what is included and the details, then send a free enquiry. OSARE passes your request to {name}, who will contact you to confirm price and dates.
       </p>
 
