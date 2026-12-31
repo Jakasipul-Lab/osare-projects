@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     question: 'How does OSARE make money if it\'s free for travelers?',
-    answer: 'OSARE earns a small 5% commission from partners only when an enquiry turns into a booking. There are no fees for travelers, and no upfront costs for partners.',
+    answer: 'OSARE receives a commission from partners only when an enquiry turns into a booking. There are no fees for travelers, and no upfront costs for partners.',
   },
   {
     question: 'What does the "Verified" badge mean?',
@@ -115,8 +115,8 @@ export default function HowItWorks() {
         <div style={{ display: 'flex', gap: 16, marginBottom: 24 }}>
           <div style={{ width: 36, height: 36, borderRadius: 999, background: '#f97316', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, flexShrink: 0 }}>4</div>
           <div>
-            <h3 style={{ fontWeight: 800, fontSize: 17 }}>Pay a Simple 5% Commission</h3>
-            <p style={{ color: '#475569' }}>Only pay when an enquiry turns into a booking — 5% of the transaction value. No monthly fees, no cost for listings that don't convert.</p>
+            <h3 style={{ fontWeight: 800, fontSize: 17 }}>Pay Only When You Get a Booking</h3>
+            <p style={{ color: '#475569' }}>You only pay when an enquiry turns into a confirmed booking. The terms are in the Partnership Agreement we send you. No monthly fees.</p>
           </div>
         </div>
       </div>
