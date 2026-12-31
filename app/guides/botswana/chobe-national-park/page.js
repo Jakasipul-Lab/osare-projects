@@ -110,16 +110,6 @@ const d = {
       "src": "https://images.unsplash.com/photo-1671931637697-7059ebc6cff1?q=80&w=800&auto=format&fit=crop",
       "alt": "A herd of elephants standing next to water",
       "caption": "A herd of elephants"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1759215290881-cc6a8ccbb37e?q=80&w=800&auto=format&fit=crop",
-      "alt": "A herd of elephants walking along a riverbank",
-      "caption": "Elephants along the riverbank"
-    },
-    {
-      "src": "https://images.unsplash.com/photo-1759215290963-bc053d521edc?q=80&w=800&auto=format&fit=crop",
-      "alt": "Elephants walking along a riverbank in an arid landscape",
-      "caption": "Dry-season riverbank"
     }
   ],
   "highlightsTitle": "What You Can See",
@@ -306,7 +296,21 @@ const d = {
       "text": "Salt pans, baobabs and zebra migrations."
     }
   ],
-  "links": []
+  "links": [],
+  "bands": [
+    {
+      "src": "https://images.unsplash.com/photo-1759215290881-cc6a8ccbb37e?q=80&w=1600&auto=format&fit=crop",
+      "alt": "A herd of elephants walking along a riverbank",
+      "kicker": "Chobe",
+      "title": "Elephants along the riverbank"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1759215290963-bc053d521edc?q=80&w=1600&auto=format&fit=crop",
+      "alt": "Elephants walking along a riverbank in an arid landscape",
+      "kicker": "Chobe",
+      "title": "Dry-season riverbank"
+    }
+  ]
 }
 
 export default function Page() {
@@ -426,6 +430,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[0]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Photos */}
         {d.photos.length > 0 && (
           <section className="mb-14">
@@ -461,6 +470,11 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[1]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
         {/* Seasons */}
         <section className="mb-14">
           <SectionHeading
@@ -759,5 +773,26 @@ function PhotoCard({ src, alt, caption }) {
       </div>
       <p className="p-3 text-sm font-semibold text-green-950">{caption}</p>
     </div>
+  )
+}
+
+function CinemaBand({ band }) {
+  return (
+    <section className="relative isolate my-4 flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-green-950">
+      <img
+        src={band.src}
+        alt={band.alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {band.kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {band.title}
+        </h2>
+      </div>
+    </section>
   )
 }
