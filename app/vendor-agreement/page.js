@@ -10,7 +10,7 @@ export default function VendorAgreement() {
     <div style={{ maxWidth: 720, margin: '0 auto', padding: '60px 20px', fontFamily: 'sans-serif', lineHeight: 1.7, color: '#1e293b' }}>
       <h1 style={{ fontSize: 32, fontWeight: 900, marginBottom: 8 }}>Vendor Agreement</h1>
       <p style={{ color: '#64748b', marginBottom: 32 }}>
-        Draft — pending review by legal counsel. Last updated: October 2026.
+        Draft — pending review by legal counsel. Last updated: December 2026.
       </p>
 
       <p>This Vendor Agreement ("Agreement") governs the relationship between OSARE (easafariroutes.com, "OSARE," "we," "us") and any tourism operator, accommodation provider, or transport service ("Vendor," "you") that creates a listing on the platform.</p>
@@ -28,7 +28,7 @@ export default function VendorAgreement() {
       <p>Vendors may be required to verify their contact phone number via SMS code before a listing is marked "Verified" on the platform. A listing may remain live without this verification, but will not display a Verified badge.</p>
 
       <h2 style={{ fontSize: 22, fontWeight: 800, marginTop: 32 }}>5. Commission</h2>
-      <p>OSARE charges a commission of 5% of the total booking value on bookings that come from enquiries sent through the platform. Each such enquiry carries an OSARE booking reference code, and commission applies only to bookings from enquiries that carry one. It does not apply to your existing or repeat customers. Payment terms and how to pay are set out in the <a href="/terms" style={{ color: '#1e3a8a' }}>Vendor Terms &amp; Commission Agreement</a>. Commission terms may be updated from time to time; Vendors will be notified of material changes.</p>
+      <p>OSARE charges a commission on bookings that come from enquiries sent through the platform. The rate is stated in your Partnership Agreement with OSARE. If you do not have one, the standard rate in the Vendor Terms applies. Each such enquiry carries an OSARE booking reference code, and commission applies only to bookings from enquiries that carry one. It does not apply to your existing or repeat customers. Payment terms and how to pay are set out in the <a href="/terms" style={{ color: '#1e3a8a' }}>Vendor Terms &amp; Commission Agreement</a>. Commission terms may be updated from time to time; Vendors will be notified of material changes.</p>
 
       <h2 style={{ fontSize: 22, fontWeight: 800, marginTop: 32 }}>6. No Guarantee of Bookings</h2>
       <p>OSARE does not guarantee any specific volume of traveler inquiries, bookings, or revenue as a result of being listed on the platform.</p>
