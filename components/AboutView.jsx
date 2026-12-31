@@ -202,8 +202,8 @@ export default function AboutView() {
               <p className="mt-3 text-slate-600">Tourism and transport businesses are listed with no monthly fee and no upfront cost.</p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h3 className="font-bold text-lg text-[#f97316]">5% only on confirmed bookings</h3>
-              <p className="mt-3 text-slate-600">OSARE earns a 5% commission only when an enquiry sent through the platform turns into a confirmed booking.</p>
+              <h3 className="font-bold text-lg text-[#f97316]">Paid by operators, not by you</h3>
+              <p className="mt-3 text-slate-600">OSARE receives a commission from the operator when an enquiry sent through the platform becomes a confirmed booking.</p>
             </div>
           </div>
           <a href="/how-it-works" className="mt-8 inline-block rounded-xl bg-[#1e3a8a] px-6 py-3 font-bold text-white shadow transition-opacity hover:opacity-90">See the full How It Works page</a>
@@ -233,7 +233,7 @@ export default function AboutView() {
           </div>
           <div className="rounded-3xl bg-gradient-to-br from-[#f97316] to-[#fb923c] p-8 text-white shadow-md">
             <h2 className="text-2xl font-black">Run a tourism business?</h2>
-            <p className="mt-3 text-white/90">Get listed for free. OSARE only earns 5% when an enquiry becomes a confirmed booking.</p>
+            <p className="mt-3 text-white/90">Get listed for free and receive enquiries from travellers directly. We send you our Partnership Agreement when you join.</p>
             <a href="/list-your-business" className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-bold text-[#c2410c] shadow transition-opacity hover:opacity-90">List Your Company</a>
           </div>
         </div>
