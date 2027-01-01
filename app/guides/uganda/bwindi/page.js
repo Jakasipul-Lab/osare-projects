@@ -433,6 +433,32 @@ export default function Page() {
 
         <GuidePhotos keywords={['bwindi', 'gorilla']} title="Bwindi gorilla trips and stays on OSARE" />
 
+        {/* Vendors (near the top) */}
+        {d.vendors && d.vendors.length > 0 && (
+          <section id="vendors" className="mb-14 scroll-mt-6 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
+            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
+              Book this trek with a vendor on OSARE
+            </h2>
+            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
+              These vendors list this kind of trip. Open a listing to see the
+              details and send an enquiry.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              {d.vendors.map((v) => (
+                <Link
+                  key={v.href}
+                  href={v.href}
+                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                >
+                  <h3 className="font-bold text-gray-900">{v.name}</h3>
+                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
+                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Why visit */}
         <section className="mb-14">
           <SectionHeading icon="🌍" title={`Why Visit ${d.shortName}`} />
@@ -727,30 +753,6 @@ export default function Page() {
           </div>
         </section>
 
-        {d.vendors && d.vendors.length > 0 && (
-          <section className="mb-14 rounded-3xl border border-amber-200 bg-amber-50 p-8 sm:p-10">
-            <h2 className="text-2xl font-bold text-amber-950 sm:text-3xl">
-              Book this trek with a vendor on OSARE
-            </h2>
-            <p className="mt-3 max-w-3xl leading-7 text-amber-900">
-              These vendors list this kind of trip. Open a listing to see the
-              details and send an enquiry.
-            </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {d.vendors.map((v) => (
-                <Link
-                  key={v.href}
-                  href={v.href}
-                  className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-                >
-                  <h3 className="font-bold text-gray-900">{v.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-gray-600">{v.text}</p>
-                  <p className="mt-3 text-sm font-semibold text-green-700">View listing →</p>
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
 
 
         <section className="border-t pt-8">
