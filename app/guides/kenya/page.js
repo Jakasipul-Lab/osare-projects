@@ -3,9 +3,9 @@ import { buildMetadata } from '@/lib/seo'
 import GuideTripCta from '../GuideTripCta'
 
 export const metadata = buildMetadata({
-  title: 'Kenya Travel Guide for First-Timers: Safari Cost, Best Time, eTA',
+  title: 'Kenya Travel Guide: Safari Costs, Best Time to Go, eTA & 7-Day Plan',
   description:
-    'First time in Kenya? Safari cost, best time to go month by month, eTA entry rules, a simple 7-day plan, and where to book trusted operators.',
+    'Kenya travel guide: safari costs, best time to go month by month, eTA entry rules, a simple 7-day plan and real operator packages from USD 220 per person.',
   path: '/guides/kenya',
 })
 
@@ -96,10 +96,10 @@ export default function KenyaGuidePage() {
             </h1>
 
             <p className="mt-6 max-w-3xl text-lg leading-8 text-green-50 sm:text-xl">
-              Discover Kenya — from Nairobi and the Maasai Mara to Amboseli,
-              Tsavo and the Indian Ocean coast. Find destinations, safari
-              information, transport options, practical travel advice and
-              ways to plan your journey across Kenya.
+              Your Kenya travel guide: safari costs, the best time to go, eTA
+              entry rules and a simple 7-day plan, from Nairobi and the
+              Maasai Mara to Amboseli, Tsavo and the Indian Ocean coast. Compare
+              real packages from operators and plan your journey across Kenya.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
