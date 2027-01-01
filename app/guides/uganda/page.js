@@ -291,43 +291,49 @@ export default function UgandaGuidePage() {
           <SectionHeading
             icon="📍"
             title="Major Uganda Destinations"
-            description="Destination guides will be expanded as verified information becomes available."
+            description="Open a destination guide to see what to do, the best time to go and how to get there."
           />
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <DestinationCard
               icon="🏙️"
               title="Kampala"
+              href="/guides/uganda/kampala"
               description="Uganda's capital and an important starting point for many journeys."
             />
 
             <DestinationCard
               icon="🦍"
               title="Bwindi"
+              href="/guides/uganda/bwindi"
               description="Forest destination associated with mountain gorilla experiences."
             />
 
             <DestinationCard
               icon="🦁"
               title="Queen Elizabeth National Park"
+              href="/guides/uganda/queen-elizabeth"
               description="Wildlife destination with diverse landscapes and safari experiences."
             />
 
             <DestinationCard
               icon="🐘"
               title="Murchison Falls"
+              href="/guides/uganda/murchison-falls"
               description="A major wildlife destination known for its landscapes and powerful river falls."
             />
 
             <DestinationCard
               icon="🐒"
               title="Kibale"
+              href="/guides/uganda/kibale"
               description="Forest destination known for primate and nature experiences."
             />
 
             <DestinationCard
               icon="🌊"
               title="Jinja"
+              href="/guides/uganda/jinja"
               description="A destination associated with the Nile and adventure activities."
             />
           </div>
