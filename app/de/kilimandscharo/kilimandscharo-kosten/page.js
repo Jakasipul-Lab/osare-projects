@@ -43,7 +43,7 @@ const FAQS = [
   {
     question: 'Was kostet eine Kilimandscharo-Besteigung?',
     answer:
-      'Die bei OSARE von Anbietern veröffentlichten Preise für Kilimandscharo-Touren liegen im November 2026 zwischen USD 2.450 und USD 3.123 pro Person, je nach Route, Dauer und Anbieter. Der Anbieter bestätigt den endgültigen Preis für Ihren Termin und Ihre Gruppengröße.',
+      'Die bei OSARE von Anbietern veröffentlichten Preise für Kilimandscharo-Touren liegen derzeit zwischen USD 2.450 und USD 3.123 pro Person, je nach Route, Dauer und Anbieter. Der Anbieter bestätigt den endgültigen Preis für Ihren Termin und Ihre Gruppengröße.',
   },
   {
     question: 'Warum sind die Preise so unterschiedlich?',
@@ -125,7 +125,7 @@ export default function KilimandscharoKostenPage() {
         {/* PREISTABELLE */}
         <section className="mb-16">
           <p className="text-sm font-bold uppercase tracking-widest text-green-700">Beispiele</p>
-           <h2 className="mt-2 text-3xl font-extrabold text-gray-900">Veröffentlichte Preise, Stand November 2026</h2>
+           <h2 className="mt-2 text-3xl font-extrabold text-gray-900">Von den Anbietern veröffentlichte Preise</h2>
           <p className="mt-3 max-w-3xl leading-7 text-gray-600">
             Preise in US-Dollar pro Person, so wie die Anbieter sie veröffentlichen. Die Touren
             unterscheiden sich in Dauer und Leistungen. Fragen Sie vor der Buchung nach dem
