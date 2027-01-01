@@ -2,8 +2,8 @@ import Link from 'next/link'
 import { buildMetadata, buildFAQSchema } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: "East Africa Visa & Entry Requirements 2026 — Kenya eTA, Tanzania & Uganda eVisa | OSARE",
-  description: "Kenya now uses an eTA instead of a visa. Tanzania and Uganda issue eVisas. Which document you need, where to apply officially, and what to have ready at the border.",
+  title: "East Africa Visa & Entry Requirements: Kenya eTA, Tanzania & Uganda eVisa, East Africa Tourist Visa | OSARE",
+  description: "Do you need a visa for Kenya, Tanzania or Uganda? Kenya uses an eTA, Tanzania and Uganda use eVisas, and the East Africa Tourist Visa covers Kenya, Uganda and Rwanda. When and where to apply.",
   path: '/guides/visa-entry-requirements',
 })
 
@@ -79,6 +79,17 @@ export default function VisaEntryGuide() {
 
       <div style={{ marginBottom: 8 }}>
         <Link href="/guides" style={{ fontSize: 14, fontWeight: 700, color: '#1e3a8a', textDecoration: 'none' }}>&larr; Back to all guides</Link>
+      </div>
+
+      <div style={{ marginTop: 16, padding: 20, background: '#f0f9ff', border: '1px solid #bae6fd', borderRadius: 12, color: '#0c4a6e', fontSize: 16, lineHeight: 1.7 }}>
+        <strong>Quick answer: which document do you need, and when to apply?</strong>
+        <ul style={{ paddingLeft: 20, marginTop: 8, marginBottom: 0 }}>
+          <li><strong>Kenya:</strong> most visitors need an eTA, applied for online at etakenya.go.ke. Kenya issues no visa on arrival.</li>
+          <li><strong>Tanzania (and Zanzibar):</strong> an eVisa, online at visa.immigration.go.tz.</li>
+          <li><strong>Uganda:</strong> an eVisa, online at visas.immigration.go.ug.</li>
+          <li><strong>Kenya, Uganda and Rwanda on one trip:</strong> the East Africa Tourist Visa, applied for in the country you enter first. Tanzania is not included.</li>
+          <li><strong>When to apply:</strong> at least two weeks before you travel. Approval is often faster, but early leaves time to fix mistakes.</li>
+        </ul>
       </div>
 
       <div style={{ marginTop: 16, padding: 16, background: '#fff7ed', border: '1px solid #fed7aa', borderRadius: 12, color: '#7c2d12', fontSize: 15, lineHeight: 1.6 }}>
