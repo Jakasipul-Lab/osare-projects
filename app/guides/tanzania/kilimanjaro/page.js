@@ -64,6 +64,10 @@ export default function KilimanjaroGuidePage() {
             trek. Choosing the right route and number of days matters most.
           </p>
 
+          <p className="mt-4 inline-flex rounded-full bg-amber-400 px-5 py-2 text-base font-extrabold text-slate-900">
+            Climbs from USD 2,450 per person, joining a group
+          </p>
+
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href="#trips-stays"
@@ -103,43 +107,6 @@ export default function KilimanjaroGuidePage() {
           <Fact title="Nearest airport" value="Kilimanjaro International (JRO)" />
         </section>
 
-        {/* TRIPS AND STAYS (moved up) */}
-        <div id="trips-stays" className="mb-16 scroll-mt-6">
-          <GuideTripCta
-            country="Tanzania"
-            links={[
-              { label: 'Tanzania National Parks (TANAPA)', href: 'https://www.tanzaniaparks.go.tz' },
-              { label: 'Tanzania e-Visa (Immigration)', href: 'https://visa.immigration.go.tz' },
-              { label: 'Tanzania Tourist Board', href: 'https://www.tanzaniatourism.go.tz' },
-            ]}
-          />
-        </div>
-
-        {/* ROUTES */}
-        <section id="routes" className="mb-16 scroll-mt-24">
-          <Heading
-            eyebrow="Choose a Route"
-            title="Kilimanjaro Routes"
-            text="Longer routes give your body more time to adjust to altitude, which improves the chance of reaching the summit."
-          />
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-                        {ROUTES.map((r) => (
-              <article key={r.name} className={`rounded-2xl border border-gray-200 border-t-4 bg-white p-6 shadow-sm ${r.edge}`}>
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-xl font-bold text-gray-900">{r.name}</h3>
-                  <span className={`rounded-full px-3 py-1 text-sm font-semibold ${r.badge}`}>
-                    {r.days}
-                  </span>
-                </div>
-                <p className="mt-3 leading-7 text-gray-600">{r.text}</p>
-              </article>
-            ))}
-          </div>
-
-          <Nudge text="Not sure which route suits you? Tell us your fitness, dates and group size." />
-        </section>
-
          {/* HOLIDAY OFFERS */}
         <section className="mb-16">
           <Heading
@@ -167,12 +134,23 @@ export default function KilimanjaroGuidePage() {
                   <span className="rounded-full bg-amber-100 px-4 py-2 text-xl font-extrabold text-amber-900">USD {o.group}</span>
                   <span className="text-sm font-semibold text-gray-600">per person, joining a group</span>
                 </p>
-                <Link
-                  href="/request-a-trip?destination=Kilimanjaro"
-                  className="mt-4 inline-flex rounded-full bg-green-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-green-800"
-                >
-                  Enquire about this offer
-                </Link>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Link
+                    href="/request-a-trip?destination=Kilimanjaro"
+                    className="inline-flex rounded-full bg-green-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-green-800"
+                  >
+                    Enquire about this offer
+                  </Link>
+                  <a
+                    href={`https://wa.me/254758378729?text=${encodeURIComponent(`Hello, I am interested in the ${o.name} (${o.days}, holiday offer). (From easafariroutes.com)`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex rounded-full px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
+                    style={{ backgroundColor: '#25d366' }}
+                  >
+                    Ask on WhatsApp
+                  </a>
+                </div>
               </article>
             ))}
           </div>
@@ -210,6 +188,44 @@ export default function KilimanjaroGuidePage() {
             OSARE is a directory and passes your enquiry on to the operator.
           </p>
         </section>
+
+        {/* TRIPS AND STAYS (moved up) */}
+        <div id="trips-stays" className="mb-16 scroll-mt-6">
+          <GuideTripCta
+            country="Tanzania"
+            links={[
+              { label: 'Tanzania National Parks (TANAPA)', href: 'https://www.tanzaniaparks.go.tz' },
+              { label: 'Tanzania e-Visa (Immigration)', href: 'https://visa.immigration.go.tz' },
+              { label: 'Tanzania Tourist Board', href: 'https://www.tanzaniatourism.go.tz' },
+            ]}
+          />
+        </div>
+
+        {/* ROUTES */}
+        <section id="routes" className="mb-16 scroll-mt-24">
+          <Heading
+            eyebrow="Choose a Route"
+            title="Kilimanjaro Routes"
+            text="Longer routes give your body more time to adjust to altitude, which improves the chance of reaching the summit."
+          />
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+                        {ROUTES.map((r) => (
+              <article key={r.name} className={`rounded-2xl border border-gray-200 border-t-4 bg-white p-6 shadow-sm ${r.edge}`}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="text-xl font-bold text-gray-900">{r.name}</h3>
+                  <span className={`rounded-full px-3 py-1 text-sm font-semibold ${r.badge}`}>
+                    {r.days}
+                  </span>
+                </div>
+                <p className="mt-3 leading-7 text-gray-600">{r.text}</p>
+              </article>
+            ))}
+          </div>
+
+          <Nudge text="Not sure which route suits you? Tell us your fitness, dates and group size." />
+        </section>
+
 {/* FEATURED CLIMBS */}
         <section className="mb-16">
           <Heading
