@@ -6,9 +6,9 @@ export const dynamic = 'force-dynamic'
 
 export const metadata = buildMetadata({
   title:
-    'Kenyan Coast Travel Guide — Mombasa, Diani, Watamu & Lamu | OSARE',
+    'Kenya Coast Travel Guide: Best Order for Diani, Mombasa, Watamu & Lamu | OSARE',
   description:
-    "Plan a trip to Kenya's coast: Mombasa, Diani Beach, Watamu and Lamu — when to go, how to get there, beaches, culture, food, and how to pair it with a safari.",
+    "Kenya coast travel guide: the best order for Diani, Mombasa, Watamu and Lamu, when to go, how to get there, and how to combine the coast with a Nairobi safari.",
   path: '/guides/kenya/coast',
 })
 
@@ -50,6 +50,42 @@ export default async function KenyanCoastGuide() {
             <Link href="/guides" className="rounded-2xl border border-white/40 bg-white/10 px-7 py-4 font-bold backdrop-blur transition hover:bg-white/20">
               🌍 Explore Travel Guides
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* QUICK ANSWER: ORDER */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-6 pt-10 lg:px-8">
+          <div className="rounded-3xl border border-teal-200 bg-[#f0f9fa] p-7 sm:p-8">
+            <p className="font-bold uppercase tracking-widest text-teal-700">Quick answer</p>
+            <h2 className="mt-2 text-2xl font-black text-[#0e4d5c] sm:text-3xl">
+              What is the best order for Nairobi, Diani, Mombasa, Watamu and Lamu?
+            </h2>
+            <p className="mt-3 max-w-4xl leading-8 text-slate-700">
+              The coast runs in a line, so go from south to north and avoid doubling back. Start
+              in Nairobi (or on safari), then visit the coast in this order:
+            </p>
+            <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {[
+                ['1', 'Nairobi', 'Safari or city, then fly or take the train to the coast.'],
+                ['2', 'Diani', 'Long white beach south of Mombasa. Good for relaxing and reef diving.'],
+                ['3', 'Mombasa', 'Old Town and Fort Jesus, about a day or two.'],
+                ['4', 'Watamu', 'Quieter beaches, marine park and turtles, north of Mombasa.'],
+                ['5', 'Lamu', 'Car-free island. Finish here and fly back to Nairobi.'],
+              ].map(([n, t, d]) => (
+                <li key={t} className="rounded-2xl bg-white p-4 shadow-sm">
+                  <p className="text-sm font-black text-orange-600">Step {n}</p>
+                  <p className="mt-1 font-black text-[#0e4d5c]">{t}</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">{d}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-sm text-slate-500">
+              This is a suggested route, not a fixed one. Flights and ferries change, so ask your
+              operator to confirm the transfers between towns. With less time, choose just one
+              stretch: Diani for a long beach, Watamu for a quieter one, or Lamu for culture.
+            </p>
           </div>
         </div>
       </section>
