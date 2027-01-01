@@ -302,6 +302,38 @@ const d = {
     }
   ],
   "links": [],
+  "areas": [
+    {
+      "icon": "🐘",
+      "title": "Chobe National Park",
+      "best": "Best: May to October",
+      "paras": [
+        "Chobe is in the north, around the town of Kasane, and is famous for elephants. In the dry months the animals come down to the Chobe River to drink, and a boat safari puts you at eye level with herds crossing, bathing and feeding on the bank.",
+        "Most visitors combine a morning game drive with an afternoon on the river. Besides elephants you can expect buffalo, hippos, crocodiles, giraffes and many birds. Lions and leopards are also seen, and the quieter Savuti and Linyanti areas reward a longer stay.",
+        "Chobe suits first-time safari visitors and anyone adding Botswana to Victoria Falls, since Kasane is the usual base for both. It also works for short trips of two to three nights."
+      ]
+    },
+    {
+      "icon": "🌊",
+      "title": "Okavango Delta",
+      "best": "Best: June to October",
+      "paras": [
+        "The Okavango is an inland delta: a river that spreads across the Kalahari sand instead of reaching the sea. It became a UNESCO World Heritage site in 2014. Its channels, lagoons and islands are home to elephants, hippos, red lechwe, buffalo and hundreds of bird species.",
+        "The flood water arrives in the dry season, so the channels are fullest from about June to August, when the surrounding land is dry and animals gather. Many camps offer mokoro trips, which are quiet rides in a traditional dugout canoe, plus walking safaris with a guide and game drives on the islands.",
+        "Most camps are small and reached by light aircraft from Maun, so the Delta costs more than other areas. Book early for July to October."
+      ]
+    },
+    {
+      "icon": "🐆",
+      "title": "Moremi Game Reserve",
+      "best": "Best: May to October",
+      "paras": [
+        "Moremi covers the eastern side of the Okavango Delta and joins wet and dry habitat in one reserve. That mix gives varied wildlife: lions, leopards, elephants, giraffes, hippos and a good chance of seeing African wild dogs.",
+        "Unlike the more restricted camps, Moremi is open to self-drive visitors with a suitable 4x4, and there are public campsites as well as lodges. Roads can be hard after rain, so plan carefully in the green season.",
+        "It suits travellers who want big cats and classic game drives combined with Delta scenery."
+      ]
+    }
+  ],
   "bands": [
     {
       "src": "https://images.unsplash.com/photo-1759252973843-957dc1b5e0e5?q=80&w=1600&auto=format&fit=crop",
@@ -480,6 +512,37 @@ export default function Page() {
       <CinemaBand band={d.bands[0]} />
 
       <div className="mx-auto max-w-6xl px-6 py-12">
+
+        {/* Areas in detail */}
+        <section className="mb-14">
+          <SectionHeading
+            icon="🗺️"
+            title="The Main Safari Areas"
+            description="What each area is like, when to go and who it suits."
+          />
+
+          <div className="mt-6 space-y-6">
+            {d.areas.map((a) => (
+              <article
+                key={a.title}
+                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl">{a.icon}</span>
+                  <h3 className="text-2xl font-bold text-gray-900">{a.title}</h3>
+                </div>
+                <p className="mt-2 text-sm font-bold uppercase tracking-wide text-amber-800">
+                  {a.best}
+                </p>
+                <div className="mt-4 space-y-4 leading-8 text-gray-700">
+                  {a.paras.map((p) => (
+                    <p key={p.slice(0, 40)}>{p}</p>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
 
         {/* Highlights */}
         <section className="mb-14">
