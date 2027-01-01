@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo'
 import GuideTripCta from '../../GuideTripCta'
 import GuidePhotos from '../../GuidePhotos'
+import { HeroSlider, SwipeStrip } from '@/components/PhotoSlider'
 export const dynamic = 'force-dynamic'
 
 export const metadata = buildMetadata({
@@ -12,16 +13,37 @@ export const metadata = buildMetadata({
   path: '/guides/kenya/coast',
 })
 
+
+const slides = [
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Diani_Beach.jpg?width=1600', alt: 'Diani Beach on the south coast of Kenya', caption: 'Diani Beach. Photo: Wikimedia Commons' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fort_Jesus_Mombasa.jpg?width=1600', alt: 'Fort Jesus in Mombasa', caption: 'Fort Jesus, Mombasa. Photo: Wikimedia Commons' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lamu_coast.jpg?width=1600', alt: 'The waterfront of Lamu town', caption: 'The waterfront of Lamu. Photo: Wikimedia Commons' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lamu_Island.jpg?width=1600', alt: 'Lamu Island with a dhow on the water', caption: 'Lamu Island. Photo: Wikimedia Commons' },
+]
+
+const bands = [
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bajun_Boastmaster_in_Lamu.jpg?width=1600', alt: 'A dhow captain fishing off Lamu', kicker: 'Swahili coast', title: 'Dhows, coral stone and a slower pace' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fort_Jesus_Mombasa_Old_Town_2.jpg?width=1600', alt: 'The old town of Mombasa by Fort Jesus', kicker: 'Mombasa', title: 'Fort Jesus and the Old Town' },
+]
+
+const gallery = [
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Diani_Beach.jpg?width=1200', alt: 'Diani Beach', caption: 'Diani Beach' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fort_Jesus_Mombasa.jpg?width=1200', alt: 'Fort Jesus, Mombasa', caption: 'Fort Jesus, Mombasa' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fort_jesus_Mombasa_Kenya.jpg?width=1200', alt: 'Fort Jesus in Mombasa seen from another side', caption: 'Fort Jesus, another view' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fort_Jesus_Mombasa_Old_Town_2.jpg?width=1200', alt: 'Mombasa Old Town beside Fort Jesus', caption: 'Mombasa Old Town' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lamu_coast.jpg?width=1200', alt: 'The waterfront of Lamu', caption: 'Lamu waterfront' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lamu_Island.jpg?width=1200', alt: 'Lamu Island', caption: 'Lamu Island' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bajun_Boastmaster_in_Lamu.jpg?width=1200', alt: 'A dhow captain at Lamu', caption: 'Dhow at Lamu' },
+  { src: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lamu_door.jpg?width=1000', alt: 'A carved wooden Swahili door in Lamu', caption: 'A carved Swahili door in Lamu. Photo: Justin Clements, Wikimedia Commons, CC BY 2.0' },
+]
+
 export default async function KenyanCoastGuide() {
   return (
     <main className="min-h-screen bg-[#f4faf9] text-slate-800">
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#0e4d5c] via-[#1a8fa3] to-[#38bdc7] text-white">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-teal-200/20 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-orange-300/20 blur-3xl" />
-
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
+      <HeroSlider slides={slides}>
+        <div className="relative mx-auto w-full max-w-7xl px-6 pb-10 pt-32 lg:px-8">
           <div className="mb-6 flex flex-wrap gap-3 text-sm font-semibold">
             <span className="rounded-full bg-white/15 px-4 py-2 backdrop-blur">🇰🇪 KENYA</span>
             <span className="rounded-full bg-orange-400 px-4 py-2 text-white">🏖️ COAST</span>
@@ -52,7 +74,7 @@ export default async function KenyanCoastGuide() {
             </Link>
           </div>
         </div>
-      </section>
+      </HeroSlider>
 
       {/* QUICK ANSWER: ORDER */}
       <section className="bg-white">
@@ -87,6 +109,23 @@ export default async function KenyanCoastGuide() {
               stretch: Diani for a long beach, Watamu for a quieter one, or Lamu for culture.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* TRIPS AND STAYS */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-6 pt-8 lg:px-8">
+        <div id="trips-stays" className="scroll-mt-6">
+          <GuideTripCta
+        country="Kenya"
+        wide
+        links={[
+          { label: 'Magical Kenya (Kenya Tourism Board)', href: 'https://www.magicalkenya.com' },
+          { label: 'Kenya eTA — entry authorisation', href: 'https://www.etakenya.go.ke' },
+          { label: 'Kenya Wildlife Service', href: 'https://www.kws.go.ke' },
+        ]}
+          />
+        </div>
         </div>
       </section>
 
@@ -135,6 +174,8 @@ export default async function KenyanCoastGuide() {
         </div>
       </section>
 
+      <CinemaBand band={bands[0]} />
+
       {/* AREAS */}
       <section className="bg-[#eef8f8]">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
@@ -157,6 +198,8 @@ export default async function KenyanCoastGuide() {
           </div>
         </div>
       </section>
+
+      <CinemaBand band={bands[1]} />
 
       {/* THINGS TO DO */}
       <section className="bg-[#0e4d5c] text-white">
@@ -322,6 +365,24 @@ export default async function KenyanCoastGuide() {
         </div>
       </section>
 
+      {/* PHOTO STRIP */}
+      <section className="bg-[#0e4d5c] text-white">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+          <h2 className="text-3xl font-black sm:text-4xl">📸 The Kenya coast in pictures</h2>
+          <p className="mt-3 text-lg font-semibold text-teal-100">Slide to see them all.</p>
+          <div className="mt-8">
+            <SwipeStrip label="Kenya coast photos">
+              {gallery.map((p) => (
+                <figure key={p.src} className="w-full overflow-hidden rounded-3xl bg-white text-gray-900 shadow-lg">
+                  <img src={p.src} alt={p.alt} loading="lazy" className="aspect-[4/3] w-full object-cover saturate-[1.15]" />
+                  <figcaption className="p-4 font-bold">{p.caption}</figcaption>
+                </figure>
+              ))}
+            </SwipeStrip>
+          </div>
+        </div>
+      </section>
+
       {/* KENYA NETWORK */}
       <section className="bg-gradient-to-br from-[#7c4a03] to-[#b5651d] text-white">
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
@@ -360,16 +421,20 @@ export default async function KenyanCoastGuide() {
       <section className="bg-[#0e4d5c] px-6 py-8 text-center text-sm text-teal-100">
         <p>© {new Date().getFullYear()} eaSafariRoutes — East Africa Travel, Routes &amp; Discovery</p>
       </section>
-      <GuideTripCta
-        country="Kenya"
-        wide
-        links={[
-          { label: 'Magical Kenya (Kenya Tourism Board)', href: 'https://www.magicalkenya.com' },
-          { label: 'Kenya eTA — entry authorisation', href: 'https://www.etakenya.go.ke' },
-          { label: 'Kenya Wildlife Service', href: 'https://www.kws.go.ke' },
-        ]}
-      />
 
     </main>
+  )
+}
+
+function CinemaBand({ band }) {
+  return (
+    <section className="relative isolate flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-[#0e4d5c]">
+      <img src={band.src} alt={band.alt} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-7xl px-6 pb-12 text-white lg:px-8">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-300">{band.kicker}</p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">{band.title}</h2>
+      </div>
+    </section>
   )
 }
