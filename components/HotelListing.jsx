@@ -120,6 +120,9 @@ export default function HotelListing({ item, vendorSlug, vendorOffers, moreOffer
         ) : (
           <div className="h-40 sm:h-56" />
         )}
+        {item.imageIsArea && item.areaLabel ? (
+          <p className="bg-slate-900 px-5 py-2 text-xs text-slate-300">📷 Area photo: {item.areaLabel}</p>
+        ) : null}
         <div className="bg-gradient-to-r from-[#1e3a8a] to-[#0f766e] p-5 text-white sm:p-8">
           <span className="inline-block rounded-full bg-[#f97316] px-3 py-1 text-xs font-bold">Hotel &amp; Resort</span>
           <h1 className="mt-2 text-2xl font-extrabold leading-tight sm:text-4xl">{item.title}</h1>
