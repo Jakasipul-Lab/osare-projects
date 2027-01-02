@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server'
-import { query } from '@/lib/db'
+import { cachedQuery } from '@/lib/db'
 
 export async function GET() {
   try {
-    const result = await query(
-      'SELECT name, role, quote FROM testimonials WHERE approved = true ORDER BY created_at DESC LIMIT 6'
+    const result = await cachedQuery(
+      'SELECT name, role, quote FROM testimonials WHERE approved = true ORDER BY created_at DESC LIMIT 6',
+      [],
+      1800
     )
     return NextResponse.json(result.rows)
   } catch (e) {
