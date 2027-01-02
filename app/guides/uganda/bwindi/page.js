@@ -309,6 +309,18 @@ const d = {
       "alt": "Mist rising over the forested hills of Bwindi",
       "kicker": "The forest",
       "title": "An ancient rainforest on steep hills"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Mountain_gorilla_(Gorilla_beringei_beringei)_female_eating_root.jpg?width=1600",
+      "alt": "A female mountain gorilla eating a root in Bwindi",
+      "kicker": "On foot",
+      "title": "Trek into the forest to find a gorilla family"
+    },
+    {
+      "src": "https://commons.wikimedia.org/wiki/Special:FilePath/067_Mountain_gorilla_at_Bwindi_Impenetrable_Forest_National_Park_Photo_by_Giles_Laurent.jpg?width=1600",
+      "alt": "A mountain gorilla in Bwindi Impenetrable Forest",
+      "kicker": "Plan ahead",
+      "title": "Permits sell out, so book early"
     }
   ],
   "gallery": [
@@ -605,6 +617,12 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[2]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
+
         {/* Wildlife */}
         <section className="mb-14">
           <SectionHeading icon="🐒" title="Wildlife in Bwindi" description="Gorillas are the headline, but the forest is full of life." />
@@ -637,6 +655,12 @@ export default function Page() {
             ))}
           </div>
         </section>
+
+      </div>
+
+      <CinemaBand band={d.bands[3]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
 
         {/* Health and packing */}
         <section className="mb-14">
