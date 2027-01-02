@@ -79,7 +79,10 @@ export default async function VendorDetailPage({ params }) {
    const jsonLd = buildProductSchema(item, `/safari/${item.slug}`)
 
   // Hotels, resorts and spas get their own layout (Deals, About, Location, Reviews).
-  const isStay = /\b(hotel|resort|spa|lodge|villa|apartment|accommodation)/i.test(String(item.category || ''))
+  // Kameraz of Afrika sells hotel packages, but saves them under "Safari Package". So it is matched by name too.
+  const isStay =
+    /\b(hotel|resort|spa|lodge|villa|apartment|accommodation)/i.test(String(item.category || '')) ||
+    /kameraz/i.test(String(item.vendor || ''))
   if (isStay) {
     return (
       <HotelListing
