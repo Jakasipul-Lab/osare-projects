@@ -45,14 +45,27 @@ export default function HotelListing({ item, vendorSlug, vendorOffers, moreOffer
       </Link>
 
       {/* Photo and title */}
-      <div className="relative mt-4 overflow-hidden rounded-3xl bg-gradient-to-br from-[#1e3a8a] to-[#0f766e] shadow-lg">
+      <div className="mt-4 overflow-hidden rounded-3xl bg-gradient-to-br from-[#1e3a8a] to-[#0f766e] shadow-lg">
         {item.image ? (
-          <img src={item.image} alt={item.title} className="h-72 w-full object-cover sm:h-[26rem]" />
+          <div className="relative flex items-center justify-center overflow-hidden bg-slate-900">
+            {/* Blurred copy fills the sides, the sharp picture is always shown in full (photos and price flyers alike) */}
+            <img
+              src={item.image}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
+            />
+            <img
+              src={item.image}
+              alt={item.title}
+              className="relative z-10 mx-auto block h-auto max-h-[34rem] w-auto max-w-full object-contain"
+            />
+          </div>
         ) : (
-          <div className="h-56 sm:h-72" />
+          <div className="h-40 sm:h-56" />
         )}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/40 to-transparent p-5 pt-16 text-white sm:p-8">
-          <span className="inline-block rounded-full bg-[#f97316] px-3 py-1 text-xs font-bold">{item.category}</span>
+        <div className="bg-gradient-to-r from-[#1e3a8a] to-[#0f766e] p-5 text-white sm:p-8">
+          <span className="inline-block rounded-full bg-[#f97316] px-3 py-1 text-xs font-bold">Hotel &amp; Resort</span>
           <h1 className="mt-2 text-2xl font-extrabold leading-tight sm:text-4xl">{item.title}</h1>
           {item.location ? <p className="mt-1 text-sm text-white/90 sm:text-base">📍 {item.location}</p> : null}
         </div>
