@@ -1,14 +1,15 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { buildMetadata } from '@/lib/seo'
-import { query } from '@/lib/db'
+import { cachedQuery } from '@/lib/db'
 
 export const dynamic = 'force-dynamic'
 
 async function getPost(slug) {
-  const result = await query(
+  const result = await cachedQuery(
     'SELECT slug, title, blurb, body, image, created_at FROM blog_posts WHERE slug = $1 AND published = true',
-    [slug]
+    [slug],
+    1800
   )
   return result.rows[0] || null
 }
