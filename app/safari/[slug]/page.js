@@ -79,10 +79,14 @@ export default async function VendorDetailPage({ params }) {
    const jsonLd = buildProductSchema(item, `/safari/${item.slug}`)
 
   // Hotels, resorts and spas get their own layout (Deals, About, Location, Reviews).
-  // Kameraz of Afrika sells hotel packages, but saves them under "Safari Package". So it is matched by name too.
+  // Some hotels are saved under "Safari Package" or another category. So a listing also counts as a stay when
+  // Kameraz of Afrika sells it, or when the hotel's name says so (hotel, lodge, resort, guest house, hostel),
+  // unless its category is clearly a climb, car hire, flight or sightseeing.
   const isStay =
     /\b(hotel|resort|spa|lodge|villa|apartment|accommodation)/i.test(String(item.category || '')) ||
-    /kameraz/i.test(String(item.vendor || ''))
+    /kameraz/i.test(String(item.vendor || '')) ||
+    (/\b(hotel|lodge|resort|guest ?house|hostel)\b/i.test(`${item.vendor || ''} ${item.title || ''}`) &&
+      !/kilimanjaro|climb|car|caravan|aircraft|charter|sightseeing/i.test(String(item.category || '')))
   if (isStay) {
     return (
       <HotelListing
