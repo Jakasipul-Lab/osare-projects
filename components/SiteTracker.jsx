@@ -7,9 +7,20 @@ import { usePathname } from 'next/navigation'
 // Stores no cookie and no personal data. The ad link tags (utm_source, utm_campaign) say which post or ad sent the visitor.
 // Pages under /admin are never counted, and a browser that has opened /admin is ignored from then on (so your own visits do not count).
 // The German Kilimanjaro pages are counted by their own layout, so they are skipped here.
+// Bots and automated browsers (search engine crawlers, link previews, speed tests) are not counted, so they do not wake the database.
 const SKIP = ['/admin', '/de/kilimandscharo']
 const IGNORE_KEY = 'osare-no-track'
 const TAG_KEY = 'osare-visit-tags'
+const BOT_PATTERN = /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|pingdom|uptime|preview|facebookexternalhit|whatsapp|telegram|curl|wget|python|axios|node-fetch/i
+
+function isBot() {
+  try {
+    if (navigator.webdriver) return true
+    return BOT_PATTERN.test(navigator.userAgent || '')
+  } catch (e) {
+    return false
+  }
+}
 
 function skipped(path) {
   return SKIP.some((p) => path === p || path.startsWith(p + '/'))
@@ -73,7 +84,7 @@ export default function SiteTracker() {
       } catch (e) {}
       return
     }
-    if (skipped(pathname) || ignoredBrowser()) return
+    if (isBot() || skipped(pathname) || ignoredBrowser()) return
     send('view', pathname)
   }, [pathname])
 
@@ -81,7 +92,7 @@ export default function SiteTracker() {
     function onClick(e) {
       try {
         const path = window.location.pathname
-        if (skipped(path) || ignoredBrowser()) return
+        if (isBot() || skipped(path) || ignoredBrowser()) return
         const link = e.target && e.target.closest ? e.target.closest('a') : null
         if (!link) return
         const kind = kindOfLink(link.getAttribute('href') || '')
