@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo'
-import { query } from '@/lib/db'
+import { cachedQuery } from '@/lib/db'
 
 export const metadata = buildMetadata({
   title: "OSARE Blog — East Africa Travel Tips & News | OSARE",
@@ -11,8 +11,10 @@ export const metadata = buildMetadata({
 export const dynamic = 'force-dynamic'
 
 export default async function BlogIndex() {
-  const result = await query(
-    'SELECT slug, title, blurb, image, created_at FROM blog_posts WHERE published = true ORDER BY created_at DESC'
+  const result = await cachedQuery(
+    'SELECT slug, title, blurb, image, created_at FROM blog_posts WHERE published = true ORDER BY created_at DESC',
+    [],
+    1800
   )
   const posts = result.rows
 
