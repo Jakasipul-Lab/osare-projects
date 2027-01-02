@@ -10,11 +10,35 @@ import { getIndependentReviews } from '@/lib/independentReviews'
 
 const clean = (t) => String(t || '').replace(/\*\*/g, '').trim()
 
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 }
+
+// Finds the last date after the word "valid" in the offer text. Returns { label, ended } or null.
+function offerEnd(...texts) {
+  const text = texts.filter(Boolean).join(' ')
+  const v = text.search(/valid/i)
+  if (v < 0) return null
+  const re = /(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s+(\d{4})/gi
+  let last = null
+  let m
+  const tail = text.slice(v)
+  while ((m = re.exec(tail))) last = m
+  if (!last) return null
+  const day = Number(last[1])
+  const month = MONTHS[last[2].toLowerCase()]
+  const year = Number(last[3])
+  const endOfDay = Date.UTC(year, month, day, 23, 59, 59)
+  const label = `${day} ${MONTH_NAMES[month]} ${year}`
+  return { label, ended: endOfDay < Date.now() }
+}
+
 export default function HotelListing({ item, vendorSlug, vendorOffers, moreOffers, jsonLd }) {
   const place = String(item.location || '').split(',')[0].trim()
   const reviews = getIndependentReviews(item.vendor)
   const paragraphs = clean(item.description).split(/\n+/).filter(Boolean)
   const includes = Array.isArray(item.includes) ? item.includes.filter(Boolean) : []
+  const end = offerEnd(item.priceLabel, item.season)
+  const ended = Boolean(end && end.ended)
 
   const label = String(item.priceLabel || '')
   const cut = label.indexOf(' for ')
@@ -115,7 +139,16 @@ export default function HotelListing({ item, vendorSlug, vendorOffers, moreOffer
         <h2 className="text-2xl font-extrabold text-slate-900">Deals</h2>
         <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
           <div>
-            {priceMain ? <p className="text-4xl font-extrabold text-emerald-600">{priceMain}</p> : null}
+            {ended ? (
+              <p className="mb-2 inline-block rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">
+                This festive offer ended on {end.label}
+              </p>
+            ) : null}
+            {priceMain ? (
+              <p className={ended ? 'text-3xl font-extrabold text-slate-400 line-through' : 'text-4xl font-extrabold text-emerald-600'}>
+                {priceMain}
+              </p>
+            ) : null}
             {priceNote ? <p className="mt-1 text-sm font-medium text-slate-600">{priceNote}</p> : null}
             {item.offPeakLabel ? (
               <p className="mt-2 inline-block rounded-full bg-white px-3 py-1 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200">
@@ -128,7 +161,7 @@ export default function HotelListing({ item, vendorSlug, vendorOffers, moreOffer
             href="#enquire"
             className="rounded-full bg-[#1e3a8a] px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-900"
           >
-            Request this stay ↓
+            {ended ? 'Ask for current rates ↓' : 'Request this stay ↓'}
           </a>
         </div>
 
@@ -146,7 +179,9 @@ export default function HotelListing({ item, vendorSlug, vendorOffers, moreOffer
         ) : null}
 
         <p className="mt-5 text-sm font-semibold text-emerald-900">
-          Free request, no payment now. {item.vendor} confirms the price and dates.
+          {ended
+            ? `Send a free request and ${item.vendor} will confirm today's rate and dates. No payment now.`
+            : `Free request, no payment now. ${item.vendor} confirms the price and dates.`}
         </p>
         <div id="enquire" className="mt-4 scroll-mt-24">
           <EnquireButton listingId={item.id} />
@@ -155,7 +190,7 @@ export default function HotelListing({ item, vendorSlug, vendorOffers, moreOffer
 
       {/* About */}
       <section id="about" className="mt-8 scroll-mt-24">
-        <h2 className="text-2xl font-extrabold text-slate-900">About {item.vendor}</h2>
+        <h2 className="text-2xl font-extrabold text-slate-900">About this stay</h2>
         {paragraphs.length ? (
           <div className="mt-3 space-y-3 leading-relaxed text-slate-700">
             {paragraphs.map((p, i) => (
