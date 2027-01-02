@@ -255,6 +255,11 @@ const d = {
       "name": "Umurage Eco Safaris",
       "text": "Gorilla trekking and day tours in Rwanda.",
       "href": "/safari/umurage-eco-safaris-rwanda-gorilla-trekking-and-day-tours-309ea479"
+    },
+    {
+      "name": "KRB Safaris",
+      "text": "2 day gorilla trek to Bwindi from Kigali.",
+      "href": "/safari/krb-safaris-ltd-2-day-gorilla-trek-in-uganda-from-kigali-9f35eafe"
     }
   ],
   "wildlife": [
@@ -443,7 +448,7 @@ export default function Page() {
               These vendors list this kind of trip. Open a listing to see the
               details and send an enquiry.
             </p>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {d.vendors.map((v) => (
                 <Link
                   key={v.href}
