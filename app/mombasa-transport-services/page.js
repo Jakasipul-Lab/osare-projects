@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { query } from '@/lib/db'
+import { cachedQuery } from '@/lib/db'
 import { buildMetadata } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
@@ -13,14 +13,16 @@ const BASE_META = {
 
 async function getMombasaRoutes() {
   try {
-    const result = await query(
+    const result = await cachedQuery(
       `SELECT id, operator, from_city, to_city, boarding_point, landmark, departure_info,
        fare_label, whatsapp, website, booking_method, confirmed, image
        FROM local_routes
        WHERE published = true
          AND (from_city ILIKE '%mombasa%' OR to_city ILIKE '%mombasa%')
        ORDER BY confirmed DESC, operator ASC
-       LIMIT 100`
+       LIMIT 100`,
+      [],
+      600
     )
     return result && result.rows ? result.rows : []
   } catch (e) {
