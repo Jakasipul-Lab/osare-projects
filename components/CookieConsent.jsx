@@ -32,7 +32,7 @@ export default function CookieConsent() {
         boxShadow: '0 -4px 20px rgba(0,0,0,0.2)'
       }}>
         <p style={{ margin: 0, fontSize: '14px', maxWidth: '600px' }}>
-          We use cookies for advertising (Google AdSense) and essential site function.{' '}
+          We use cookies for advertising (Google AdSense), anonymous usage analytics (Microsoft Clarity) and essential site function.{' '}
           <a href="/cookie-policy" style={{ color: '#f97316', textDecoration: 'underline' }}>
             Learn more
           </a>
