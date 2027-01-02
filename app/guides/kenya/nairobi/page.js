@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo'
 import GuideTripCta from '../../GuideTripCta'
+import { HeroSlider, SwipeStrip } from '@/components/PhotoSlider'
 
 export const metadata = buildMetadata({
   title:
@@ -9,6 +10,45 @@ export const metadata = buildMetadata({
     'Explore Nairobi, Kenya with practical travel information covering wildlife, attractions, city areas, food, accommodation, transport, safari connections and journeys across East Africa.',
   path: '/guides/kenya/nairobi',
 })
+
+
+const U = (id, w) => `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`
+const C = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=${w}`
+const SKYLINE = 'photo-1741991110666-88115e724741'
+const GIRAFFE1 = 'photo-1683435299487-12296f884718'
+const GIRAFFE2 = 'photo-1634662101368-fa8021773862'
+const SAVANNAH = 'Nairobi_Skyline_Savannah_Kenya_May19_R1600687.jpg'
+const BUFFALO = 'Buffalo_Nairobi_Skyline_Savannah_Kenya_May19_R1600769.jpg'
+const LASCAR = 'Lascar_Giraffes_-_Nairobi_National_Park_(4540802988).jpg'
+const CITY = 'City_of_Nairobi.jpg'
+const NIGHT = 'Nairobi_CBD_at_night.jpg'
+const RHINO = 'Diceros_bicornis_Mbagathi.jpg'
+
+const SLIDES = [
+  { src: U(SKYLINE, 1600), alt: 'Nairobi city skyline', caption: 'Nairobi skyline' },
+  { src: C(SAVANNAH, 1600), alt: 'Nairobi skyline seen across the savannah of Nairobi National Park', caption: 'The skyline from Nairobi National Park. Photo: Wikimedia Commons' },
+  { src: U(GIRAFFE1, 1600), alt: 'Giraffes standing in a field with Nairobi’s skyline behind them', caption: 'Giraffes in Nairobi National Park' },
+  { src: C(BUFFALO, 1600), alt: 'Buffalo and the Nairobi skyline in Nairobi National Park', caption: 'Buffalo and the skyline. Photo: Wikimedia Commons' },
+]
+
+const BANDS = [
+  { src: U(GIRAFFE2, 1600), alt: 'A giraffe in Nairobi National Park with the city skyline in the background', kicker: 'Wildlife in the city', title: 'The only capital city built around a national park' },
+  { src: C(BUFFALO, 1600), alt: 'Buffalo on the plains of Nairobi National Park with the skyline in the distance', kicker: 'Nairobi National Park', title: 'Buffalo on the plains, skyline in the distance' },
+  { src: C(CITY, 1600), alt: 'The city of Nairobi', kicker: 'The city', title: 'A modern African capital and gateway to East Africa' },
+  { src: C(LASCAR, 1600), alt: 'Giraffes in Nairobi National Park', kicker: 'Giraffes', title: 'Giraffes just minutes from the city' },
+]
+
+const GALLERY = [
+  { src: U(SKYLINE, 1200), alt: 'Nairobi city skyline', caption: 'Nairobi skyline' },
+  { src: C(SAVANNAH, 1200), alt: 'Nairobi skyline across the savannah', caption: 'The skyline from the park. Photo: Wikimedia Commons' },
+  { src: U(GIRAFFE1, 1200), alt: 'Giraffes with Nairobi’s skyline behind them', caption: 'Giraffes in Nairobi National Park, city skyline behind' },
+  { src: U(GIRAFFE2, 1200), alt: 'A giraffe in Nairobi National Park', caption: 'The only capital city built around a national park' },
+  { src: C(BUFFALO, 1200), alt: 'Buffalo and the Nairobi skyline', caption: 'Buffalo and the skyline. Photo: Wikimedia Commons' },
+  { src: C(LASCAR, 1200), alt: 'Giraffes in Nairobi National Park', caption: 'Giraffes in the park. Photo: Jorge Láscar, Wikimedia Commons' },
+  { src: C(CITY, 1200), alt: 'The city of Nairobi', caption: 'The city of Nairobi. Photo: Wikimedia Commons' },
+  { src: C(NIGHT, 1200), alt: 'Nairobi city centre at night', caption: 'Nairobi city centre at night. Photo: Wikimedia Commons' },
+  { src: C(RHINO, 1200), alt: 'A black rhino in Nairobi National Park', caption: 'A black rhino in Nairobi National Park. Photo: Wikimedia Commons' },
+]
 
 const AREAS = [
   {
@@ -168,18 +208,9 @@ export default function NairobiGuidePage() {
     <main className="min-h-screen bg-amber-50 text-slate-800">
 
       {/* HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-green-800 to-amber-700 text-white">
-               <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1741991110666-88115e724741?q=80&w=1600&auto=format&fit=crop"
-            alt="Nairobi city skyline"
-            className="h-full w-full object-cover opacity-30"
-          />
-        </div>
-        <div className="absolute -right-32 -top-32 h-80 w-80 rounded-full bg-yellow-400/20 blur-3xl" />
-        <div className="absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-orange-400/20 blur-3xl" />
+      <HeroSlider slides={SLIDES}>
 
-        <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28">
+        <div className="relative mx-auto max-w-7xl px-6 pb-12 pt-32">
           <div className="max-w-5xl">
 
             <div className="mb-6 flex flex-wrap gap-3">
@@ -261,7 +292,7 @@ export default function NairobiGuidePage() {
             </div>
           </div>
         </div>
-      </section>
+      </HeroSlider>
 
       {/* INTRO */}
       <section className="bg-orange-100">
@@ -344,6 +375,18 @@ export default function NairobiGuidePage() {
         </div>
       </section>
 
+      {/* TRIPS AND STAYS (near the top) */}
+      <div id="trips-stays" className="mx-auto max-w-6xl scroll-mt-6 px-6 py-10">
+        <GuideTripCta
+          country="Kenya"
+          links={[
+            { label: 'Magical Kenya (Kenya Tourism Board)', href: 'https://www.magicalkenya.com' },
+            { label: 'Kenya eTA — entry authorisation', href: 'https://www.etakenya.go.ke' },
+            { label: 'Kenya Wildlife Service', href: 'https://www.kws.go.ke' },
+          ]}
+        />
+      </div>
+
       {/* WHY NAIROBI */}
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
@@ -411,30 +454,8 @@ export default function NairobiGuidePage() {
         </div>
       </section>
 
-                 {/* PHOTO GALLERY */}
-      <section className="mx-auto max-w-7xl px-6 py-16">
-        <p className="text-sm font-bold uppercase tracking-wider text-emerald-700">
-          Nairobi in pictures
-        </p>
+      <CinemaBand band={BANDS[0]} />
 
-        <h2 className="mt-2 text-3xl font-bold text-green-950">
-          Where the city meets the wild
-        </h2>
-
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
-          <PhotoCard
-            src="https://images.unsplash.com/photo-1683435299487-12296f884718?q=80&w=800&auto=format&fit=crop"
-            alt="Giraffes standing in a field with Nairobi's skyline behind them"
-            caption="Giraffes in Nairobi National Park, city skyline behind"
-          />
-          <PhotoCard
-            src="https://images.unsplash.com/photo-1634662101368-fa8021773862?q=80&w=800&auto=format&fit=crop"
-            alt="A giraffe in Nairobi National Park with the city skyline in the background"
-            caption="The only capital city built around a national park"
-          />
-        </div>
-      </section>
-  
             {/* AREAS */}
       <section className="bg-green-950 text-white">
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
@@ -535,6 +556,8 @@ export default function NairobiGuidePage() {
         </div>
       </section>
 
+      <CinemaBand band={BANDS[1]} />
+
       {/* EXPERIENCES */}
       <section className="bg-orange-50">
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
@@ -629,6 +652,8 @@ export default function NairobiGuidePage() {
           </div>
         </div>
       </section>
+
+      <CinemaBand band={BANDS[2]} />
 
       {/* TRANSPORT */}
       <section className="bg-sky-100">
@@ -861,93 +886,9 @@ export default function NairobiGuidePage() {
         </div>
       </section>
 
-      {/* SAFETY */}
-      <section className="bg-red-50">
-        <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
+      <CinemaBand band={BANDS[3]} />
 
-          <div className="max-w-3xl">
-            <p className="font-bold uppercase tracking-widest text-red-700">
-              Travel smart
-            </p>
 
-            <h2 className="mt-3 text-4xl font-black text-green-950">
-              Practical safety information
-            </h2>
-
-            <p className="mt-5 text-lg leading-8 text-slate-700">
-              Nairobi is a large and busy city. Travellers should use sensible
-              precautions and check current local travel advice before their
-              journey.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-
-            {[
-              'Keep valuables secure and avoid displaying large amounts of cash unnecessarily.',
-              'Use reputable transport providers and confirm your destination before travelling.',
-              'Stay aware of your surroundings, particularly in crowded areas.',
-              'Keep important travel documents and emergency contacts accessible.',
-            ].map((tip, index) => (
-              <div
-                key={tip}
-                className="flex gap-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-red-100"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-600 font-black text-white">
-                  {index + 1}
-                </div>
-
-                <p className="leading-7 text-slate-700">
-                  {tip}
-                </p>
-              </div>
-            ))}
-
-          </div>
-        </div>
-      </section>
-
-            {/* EMERGENCY CONTACTS */}
-      <section className="mx-auto max-w-7xl px-6 pb-16">
-        <div className="rounded-3xl border border-red-200 bg-red-50 p-8 lg:p-10">
-          <p className="text-sm font-bold uppercase tracking-wider text-red-700">
-            Stay safe
-          </p>
-
-          <h2 className="mt-2 text-3xl font-bold text-red-950">
-            Emergency contacts in Nairobi
-          </h2>
-
-          <p className="mt-3 max-w-3xl leading-7 text-gray-700">
-            Save these numbers before you arrive. They cover the same
-            national services used across Kenya.
-          </p>
-
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <EmergencyCard
-              title="Police / General Emergency"
-              value="999 or 112"
-              icon="🚔"
-            />
-            <EmergencyCard
-              title="Kenya Red Cross"
-              value="1199"
-              icon="➕"
-            />
-            <EmergencyCard
-              title="St. John Ambulance"
-              value="020 221 0000"
-              icon="🚑"
-            />
-            <EmergencyCard
-              title="Fire & Rescue (Nairobi)"
-              value="020 222 2181"
-              icon="🚒"
-            />
-          </div>
-        </div>
-      </section>
-                
 {/* ROUTES */}
       <section className="bg-green-950 text-white">
         <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
@@ -1011,6 +952,29 @@ export default function NairobiGuidePage() {
             </Link>
           </div>
 
+        </div>
+      </section>
+
+      {/* ALL PHOTOS: slide to see them */}
+      <section id="photos" className="scroll-mt-6 bg-gradient-to-br from-violet-700 via-fuchsia-700 to-orange-600 text-white">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <h2 className="text-3xl font-extrabold sm:text-4xl [text-shadow:0_2px_8px_rgba(0,0,0,0.45)]">📸 Nairobi in pictures</h2>
+          <p className="mt-3 text-lg font-semibold">Slide to see them all.</p>
+          <div className="mt-8">
+            <SwipeStrip label="Nairobi photos">
+              {GALLERY.map((p) => (
+                <figure key={p.src} className="w-full overflow-hidden rounded-3xl bg-white text-gray-900 shadow-lg">
+                  <img
+                    src={p.src}
+                    alt={p.alt}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover saturate-[1.2]"
+                  />
+                  <figcaption className="p-4 font-bold">{p.caption}</figcaption>
+                </figure>
+              ))}
+            </SwipeStrip>
+          </div>
         </div>
       </section>
 
@@ -1101,16 +1065,6 @@ export default function NairobiGuidePage() {
         </div>
       </section>
 
-      <GuideTripCta
-        country="Kenya"
-        wide
-        links={[
-          { label: 'Magical Kenya (Kenya Tourism Board)', href: 'https://www.magicalkenya.com' },
-          { label: 'Kenya eTA — entry authorisation', href: 'https://www.etakenya.go.ke' },
-          { label: 'Kenya Wildlife Service', href: 'https://www.kws.go.ke' },
-        ]}
-      />
-
     </main>
   )
 }
@@ -1132,18 +1086,23 @@ function PhotoCard({ src, alt, caption }) {
   )
 }
 
-function EmergencyCard({ title, value, icon }) {
+function CinemaBand({ band }) {
   return (
-    <div className="rounded-2xl bg-white p-5 shadow-sm">
-      <div className="text-2xl">{icon}</div>
-
-      <p className="mt-3 text-sm font-semibold uppercase tracking-wide text-gray-500">
-        {title}
-      </p>
-
-      <p className="mt-1 text-lg font-bold text-red-800">
-        {value}
-      </p>
-    </div>
+    <section className="relative isolate flex h-[55vh] min-h-[360px] items-end overflow-hidden bg-green-950">
+      <img
+        src={band.src}
+        alt={band.alt}
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-6 pb-12 text-white">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">
+          {band.kicker}
+        </p>
+        <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-5xl">
+          {band.title}
+        </h2>
+      </div>
+    </section>
   )
 }
