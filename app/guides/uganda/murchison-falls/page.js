@@ -122,6 +122,8 @@ const d = {
   bands: [
     { src: U(GIRAFFE, 1600), alt: 'Giraffes on the savannah of Murchison Falls National Park', kicker: 'Game drives', title: 'Giraffes and big game north of the Nile' },
     { src: C(RAINBOW2, 1600), alt: 'The Nile squeezing through the gap at Murchison Falls', kicker: 'The falls', title: 'The Nile squeezed through a narrow gap' },
+    { src: C(FISH, 1600), alt: 'Fishermen on the Nile in Murchison Falls National Park', kicker: 'The river', title: 'Life along the Nile' },
+    { src: C(WATERS, 1600), alt: 'The Victoria Nile seen from a boat', kicker: 'Boat cruise', title: 'A cruise to the base of the falls' },
   ],
   gallery: [
     { src: U(FALLS, 1200), alt: 'The Nile at Murchison Falls', caption: 'Murchison Falls on the Nile' },
@@ -384,6 +386,12 @@ export default function Page() {
           </div>
         </section>
 
+      </div>
+
+      <CinemaBand band={d.bands[2]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
+
         {/* Wildlife */}
         <section className="mb-14">
           <SectionHeading icon="🐒" title="Wildlife in Murchison Falls" description="Animals and birds often seen in the park. Sightings are never guaranteed." />
@@ -416,6 +424,12 @@ export default function Page() {
             ))}
           </div>
         </section>
+
+      </div>
+
+      <CinemaBand band={d.bands[3]} />
+
+      <div className="mx-auto max-w-6xl px-6 py-12">
 
         {/* Health and packing */}
         <section className="mb-14">
