@@ -13,6 +13,37 @@ const clean = (t) => String(t || '').replace(/\*\*/g, '').trim()
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const MONTHS = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 }
 
+
+// Small icon for each "included" item, chosen from the words in it.
+const ICONS = [
+  [/welcome drink|cocktail|drink/i, '🍹'],
+  [/breakfast|lunch|dinner|meal|board|food|buffet/i, '🍽️'],
+  [/game drive/i, '🦁'],
+  [/guide/i, '🧭'],
+  [/transfer|transport|shuttle|pick.?up|driver|landcruiser|land cruiser|4x4/i, '🚐'],
+  [/train|sgr|railway/i, '🚆'],
+  [/flight|airport|airfare/i, '✈️'],
+  [/accommodation|night|room|stay|suite|cottage|tent/i, '🛏️'],
+  [/beach/i, '🏖️'],
+  [/pool|swim/i, '🏊'],
+  [/wi-?fi|internet/i, '📶'],
+  [/spa|massage|sauna/i, '💆'],
+  [/gym|fitness/i, '🏋️'],
+  [/park fee|entry|ticket|permit/i, '🎟️'],
+  [/facilit/i, '🏨'],
+]
+const iconFor = (text) => {
+  const hit = ICONS.find(([re]) => re.test(text))
+  return hit ? hit[1] : '✓'
+}
+
+// Reads the "Excludes: ..." sentence from the description, if there is one.
+function excludedItems(description) {
+  const m = clean(description).match(/excludes?:\s*(.+?)(?:\.\s|\.$|$)/i)
+  if (!m) return []
+  return m[1].split(',').map((s) => s.trim()).filter(Boolean).slice(0, 8)
+}
+
 // Finds the last date after the word "valid" in the offer text. Returns { label, ended } or null.
 function offerEnd(...texts) {
   const text = texts.filter(Boolean).join(' ')
@@ -37,6 +68,7 @@ export default function HotelListing({ item, vendorSlug, vendorOffers, moreOffer
   const reviews = getIndependentReviews(item.vendor)
   const paragraphs = clean(item.description).split(/\n+/).filter(Boolean)
   const includes = Array.isArray(item.includes) ? item.includes.filter(Boolean) : []
+  const excluded = excludedItems(item.description)
   const end = offerEnd(item.priceLabel, item.season)
   const ended = Boolean(end && end.ended)
 
@@ -166,15 +198,31 @@ export default function HotelListing({ item, vendorSlug, vendorOffers, moreOffer
         </div>
 
         {includes.length ? (
-          <div className="mt-5">
-            <p className="text-sm font-semibold text-slate-800">Included</p>
-            <div className="mt-2 flex flex-wrap gap-2">
+          <div className="mt-6">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-slate-700">What is included</h3>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {includes.map((inc, i) => (
-                <span key={i} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
-                  ✓ {inc}
-                </span>
+                <li key={i} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2 text-sm font-medium text-slate-800 ring-1 ring-slate-200">
+                  <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-lg">
+                    {iconFor(inc)}
+                  </span>
+                  {inc}
+                </li>
               ))}
-            </div>
+            </ul>
+          </div>
+        ) : null}
+
+        {excluded.length ? (
+          <div className="mt-5">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-slate-700">Not included</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {excluded.map((ex, i) => (
+                <li key={i} className="rounded-full bg-white px-3 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
+                  ✗ {ex}
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
 
