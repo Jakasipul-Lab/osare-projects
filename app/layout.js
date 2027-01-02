@@ -8,6 +8,7 @@ import SiteChrome from '@/components/SiteChrome'
 import ChatWidget from '@/components/ChatWidget'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import SiteTracker from '@/components/SiteTracker'
+import ClarityTracker from '@/components/ClarityTracker'
 
 export const metadata = {
     metadataBase: new URL('https://www.easafariroutes.com'),
@@ -70,6 +71,7 @@ export default function RootLayout({ children }) {
   <ChatWidget />
   <WhatsAppButton />
   <SiteTracker />
+  <ClarityTracker />
 </body>
     </html>
   )
