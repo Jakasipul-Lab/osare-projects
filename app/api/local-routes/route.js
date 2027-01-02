@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { query } from '@/lib/db';
+import { cachedQuery } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,14 +29,15 @@ export async function GET(request) {
       conditions.push(`${haystack} ILIKE $${params.length}`);
     }
 
-   const result = await query(
+    const result = await cachedQuery(
       `SELECT id, operator, from_city, to_city, boarding_point, landmark, departure_info,
        fare_label, whatsapp, website, booking_method, confirmed, image
        FROM local_routes
        WHERE ${conditions.join(' AND ')}
        ORDER BY confirmed DESC, operator ASC
        LIMIT 100`,
-      params
+      params,
+      600
     );
 
     const routes = result.rows.map((row) => ({
@@ -51,7 +52,8 @@ export async function GET(request) {
       whatsapp: row.whatsapp,
       website: row.website,
       bookingMethod: row.booking_method,
-      confirmed: row.confirmed,image: row.image,
+      confirmed: row.confirmed,
+      image: row.image,
     }));
 
     return NextResponse.json(routes);
