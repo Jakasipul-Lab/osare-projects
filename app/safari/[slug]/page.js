@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { AdSense } from '@/components/AdSense'
 import LocationMap from '@/components/LocationMap'
 import EnquireButton from '@/components/EnquireButton'
+import HotelListing from '@/components/HotelListing'
 import { getIndependentReviews } from '@/lib/independentReviews'
 import { buildMetadata, buildProductSchema } from '@/lib/seo'
 export async function generateMetadata({ params }) {
@@ -76,6 +77,21 @@ export default async function VendorDetailPage({ params }) {
   // Build JSON-LD structured data from the same `item` object already
   // powering the visible page — no extra data fetching required.
    const jsonLd = buildProductSchema(item, `/safari/${item.slug}`)
+
+  // Hotels, resorts and spas get their own layout (Deals, About, Location, Reviews).
+  const isStay = /\b(hotel|resort|spa|lodge|villa|apartment|accommodation)/i.test(String(item.category || ''))
+  if (isStay) {
+    return (
+      <HotelListing
+        item={item}
+        vendorSlug={vendorSlug}
+        vendorOffers={vendorOffers}
+        moreOffers={moreOffers}
+        jsonLd={jsonLd}
+      />
+    )
+  }
+
   return (
     <div className="mx-auto max-w-4xl px-5 py-12">
       <AdSense />
